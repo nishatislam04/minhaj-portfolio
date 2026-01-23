@@ -1,14 +1,14 @@
 import Link from "next/link";
-import GmailIcon from "@/assets/icons/minified/Gmail.svg";
-import LinkedInIcon from "@/assets/icons/minified/Linkedin.svg";
-import MessengerIcon from "@/assets/icons/minified/Messenger.svg";
-import WhatsAppIcon from "@/assets/icons/minified/Whatsapp.svg";
+import GmailIcon from "@/assets/icons/minified/gmail-icon";
+import LinkedInIcon from "@/assets/icons/minified/linkedin-icon";
+import MessengerIcon from "@/assets/icons/minified/messenger-icon";
+import WhatsAppIcon from "@/assets/icons/minified/whatsapp-icon";
 import { PERSONAL_INFO } from "@/constants/personal-info";
 
 export default function ContactSocialLinks() {
 	return (
-		<div className="mt-2 pt-4 px-4 border-t border-gray-700/50">
-			<h4 className="font-semibold text-white mb-4">Connect With Me</h4>
+		<div className="mt-2 border-gray-700/50 border-t px-4 pt-4">
+			<h4 className="mb-4 font-semibold text-white">Connect With Me</h4>
 			<div className="grid grid-cols-2 gap-3">
 				{PERSONAL_INFO.SOCIAL_LINKS.map((social) => {
 					const getIcon = () => {
@@ -16,7 +16,7 @@ export default function ContactSocialLinks() {
 							case "gmail":
 								return (
 									<GmailIcon
-										className="w-5 h-5"
+										className="h-5 w-5"
 										aria-hidden="true"
 										focusable="false"
 									/>
@@ -24,7 +24,7 @@ export default function ContactSocialLinks() {
 							case "linkedin":
 								return (
 									<LinkedInIcon
-										className="w-5 h-5 text-blue-500"
+										className="h-5 w-5 text-blue-500"
 										aria-hidden="true"
 										focusable="false"
 									/>
@@ -32,7 +32,7 @@ export default function ContactSocialLinks() {
 							case "whatsapp":
 								return (
 									<WhatsAppIcon
-										className="w-5 h-5 text-green-500"
+										className="h-5 w-5 text-green-500"
 										aria-hidden="true"
 										focusable="false"
 									/>
@@ -40,7 +40,7 @@ export default function ContactSocialLinks() {
 							case "messenger":
 								return (
 									<MessengerIcon
-										className="w-5 h-5 text-blue-400"
+										className="h-5 w-5 text-blue-400"
 										aria-hidden="true"
 										focusable="false"
 									/>
@@ -48,7 +48,7 @@ export default function ContactSocialLinks() {
 							default:
 								return (
 									<GmailIcon
-										className="w-5 h-5"
+										className="h-5 w-5"
 										aria-hidden="true"
 										focusable="false"
 									/>
@@ -62,10 +62,10 @@ export default function ContactSocialLinks() {
 							href={social.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="flex items-center gap-3 p-3 bg-gray-800/50 rounded-xl border border-gray-700/50 hover:border-emerald-500/30 transition-all duration-300 group"
+							className="group flex items-center gap-3 rounded-xl border border-gray-700/50 bg-gray-800/50 p-3 transition-all duration-300 hover:border-emerald-500/30"
 						>
 							{getIcon()}
-							<span className="text-sm text-gray-300 group-hover:text-white transition-colors duration-300">
+							<span className="text-gray-300 text-sm transition-colors duration-300 group-hover:text-white">
 								{social.name}
 							</span>
 						</Link>

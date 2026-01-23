@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
-import GithubIcon from "@/assets/icons/minified/github.svg";
-import PlayIcon from "@/assets/icons/minified/play.svg";
+import ArrowUpRightIcon from "@/assets/icons/arrow-up-right-icon";
+import GithubIcon from "@/assets/icons/minified/github-icon";
+import PlayIcon from "@/assets/icons/minified/play-icon";
 import {
 	Carousel,
 	CarouselContent,
@@ -29,7 +29,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
 	return (
 		<Dialog open={isOpen} onOpenChange={onClose}>
-			<DialogContent className="w-full max-w-7xl max-h-[85vh] md:max-h-[90vh] p-0 bg-gray-900/95 border border-white/10 sm:rounded-2xl overflow-y-auto overflow-x-hidden overscroll-contain">
+			<DialogContent className="max-h-[85vh] w-full max-w-7xl overflow-y-auto overflow-x-hidden overscroll-contain border border-white/10 bg-gray-900/95 p-0 sm:rounded-2xl md:max-h-[90vh]">
 				{/* Hero Section */}
 				<div className="relative h-80 md:h-96 lg:h-112">
 					<Image
@@ -42,41 +42,41 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 					<div className="absolute inset-0 bg-linear-to-t from-gray-900 via-gray-900/50 to-transparent" />
 
 					{/* Project Title Overlay */}
-					<div className="absolute -bottom-28 left-8 right-20 w-full">
-						<div className="absolute -top-10 right-10 flex items-center gap-4 mb-3">
-							<span className="px-2 py-1 lg:px-4 lg:py-2 text-sm bg-emerald-500/20 text-emerald-300 rounded-full border border-emerald-500/30 font-medium">
+					<div className="absolute right-20 -bottom-28 left-8 w-full">
+						<div className="absolute -top-10 right-10 mb-3 flex items-center gap-4">
+							<span className="rounded-full border border-emerald-500/30 bg-emerald-500/20 px-2 py-1 font-medium text-emerald-300 text-sm lg:px-4 lg:py-2">
 								{project.category}
 							</span>
-							<span className="px-2 py-1 lg:px-4 lg:py-2 text-sm bg-gray-500/20 text-gray-300 rounded-full border border-gray-500/30">
+							<span className="rounded-full border border-gray-500/30 bg-gray-500/20 px-2 py-1 text-gray-300 text-sm lg:px-4 lg:py-2">
 								{project.year}
 							</span>
 						</div>
-						<DialogTitle className="mb-2 font-sans text-2xl md:text-4xl lg:text-5xl font-bold text-white w-fit">
+						<DialogTitle className="mb-2 w-fit font-bold font-sans text-2xl text-white md:text-4xl lg:text-5xl">
 							{project.title}
 						</DialogTitle>
-						<p className="text-emerald-400 font-medium text-lg w-fit">
+						<p className="w-fit font-medium text-emerald-400 text-lg">
 							{project.company}
 						</p>
 					</div>
 				</div>
 
 				{/* Content */}
-				<div className="p-8 md:p-10 lg:p-12 space-y-10 mt-20">
+				<div className="mt-20 space-y-10 p-8 md:p-10 lg:p-12">
 					{/* Action Buttons */}
 					{project.links && project.links.length > 0 && (
-						<div className="flex justify-start flex-wrap gap-3">
+						<div className="flex flex-wrap justify-start gap-3">
 							{project.links.map((link, index) => (
 								<Button
 									key={`${index}-${crypto.randomUUID}`}
 									onClick={() => window.open(link.url, "_blank")}
-									className="flex items-center gap-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-white"
+									className="flex items-center gap-2 border border-emerald-500/30 bg-emerald-500/20 text-white hover:bg-emerald-500/30"
 								>
 									{link.type === "github" ? (
-										<GithubIcon className="w-4 h-4" />
+										<GithubIcon className="h-4 w-4" />
 									) : link.type === "demo" ? (
-										<PlayIcon className="w-4 h-4" />
+										<PlayIcon className="h-4 w-4" />
 									) : (
-										<ArrowUpRightIcon className="w-4 h-4" />
+										<ArrowUpRightIcon className="h-4 w-4" />
 									)}
 									{link.label}
 								</Button>
@@ -86,10 +86,10 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
 					{/* Description */}
 					<div className="">
-						<h2 className="text-2xl font-semibold text-white mb-3">
+						<h2 className="mb-3 font-semibold text-2xl text-white">
 							Project Overview
 						</h2>
-						<p className="text-gray-300 leading-relaxed text-base lg:text-lg max-w-4xl font-sans">
+						<p className="max-w-4xl font-sans text-base text-gray-300 leading-relaxed lg:text-lg">
 							{project.fullDescription || project.shortDescription}
 						</p>
 					</div>
@@ -97,16 +97,16 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 					{/* Key Features */}
 					{project.keyFeatures && project.keyFeatures.length > 0 && (
 						<div>
-							<h2 className="text-2xl font-semibold text-white mb-6">
+							<h2 className="mb-6 font-semibold text-2xl text-white">
 								Key Features
 							</h2>
 							<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 								{project.keyFeatures.map((feature, index) => (
 									<div
 										key={`${index}-${crypto.randomUUID}`}
-										className="flex items-start gap-4 p-4 bg-gray-800/30 rounded-lg border border-gray-700/30 hover:border-gray-600/50 transition-colors"
+										className="flex items-start gap-4 rounded-lg border border-gray-700/30 bg-gray-800/30 p-4 transition-colors hover:border-gray-600/50"
 									>
-										<span className="w-2 h-2 bg-emerald-400 rounded-full mt-2 shrink-0"></span>
+										<span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
 										<span className="text-gray-300">{feature}</span>
 									</div>
 								))}
@@ -116,7 +116,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
 					{/* Technologies */}
 					<div>
-						<h2 className="text-2xl font-semibold text-white mb-6">
+						<h2 className="mb-6 font-semibold text-2xl text-white">
 							Technologies Used
 						</h2>
 						<TechBadges items={project.technologies} size="md" />
@@ -127,23 +127,23 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 						project.challenges ||
 						project.solutions) && (
 						<div>
-							<h2 className="text-2xl font-semibold text-white mb-6">
+							<h2 className="mb-6 font-semibold text-2xl text-white">
 								Technical Details
 							</h2>
 							<div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 								{project.architecture && (
-									<div className="bg-gray-800/20 p-6 rounded-xl border border-gray-700/30">
-										<h3 className="text-xl font-medium text-white mb-4 flex items-center gap-2">
-											<span className="w-2 h-2 bg-blue-400 rounded-full"></span>
+									<div className="rounded-xl border border-gray-700/30 bg-gray-800/20 p-6">
+										<h3 className="mb-4 flex items-center gap-2 font-medium text-white text-xl">
+											<span className="h-2 w-2 rounded-full bg-blue-400"></span>
 											Architecture
 										</h3>
 										<ul className="space-y-3">
 											{project.architecture.map((item, index) => (
 												<li
 													key={`${index}-${crypto.randomUUID}`}
-													className="text-gray-300 flex items-start gap-3"
+													className="flex items-start gap-3 text-gray-300"
 												>
-													<span className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 shrink-0"></span>
+													<span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400"></span>
 													{item}
 												</li>
 											))}
@@ -152,18 +152,18 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 								)}
 
 								{project.challenges && (
-									<div className="bg-gray-800/20 p-6 rounded-xl border border-gray-700/30">
-										<h3 className="text-xl font-medium text-white mb-4 flex items-center gap-2">
-											<span className="w-2 h-2 bg-red-400 rounded-full"></span>
+									<div className="rounded-xl border border-gray-700/30 bg-gray-800/20 p-6">
+										<h3 className="mb-4 flex items-center gap-2 font-medium text-white text-xl">
+											<span className="h-2 w-2 rounded-full bg-red-400"></span>
 											Challenges
 										</h3>
 										<ul className="space-y-3">
 											{project.challenges.map((item, index) => (
 												<li
 													key={`${index}-${crypto.randomUUID}`}
-													className="text-gray-300 flex items-start gap-3"
+													className="flex items-start gap-3 text-gray-300"
 												>
-													<span className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0"></span>
+													<span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-400"></span>
 													{item}
 												</li>
 											))}
@@ -172,18 +172,18 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 								)}
 
 								{project.solutions && (
-									<div className="bg-gray-800/20 p-6 rounded-xl border border-gray-700/30">
-										<h3 className="text-xl font-medium text-white mb-4 flex items-center gap-2">
-											<span className="w-2 h-2 bg-green-400 rounded-full"></span>
+									<div className="rounded-xl border border-gray-700/30 bg-gray-800/20 p-6">
+										<h3 className="mb-4 flex items-center gap-2 font-medium text-white text-xl">
+											<span className="h-2 w-2 rounded-full bg-green-400"></span>
 											Solutions
 										</h3>
 										<ul className="space-y-3">
 											{project.solutions.map((item, index) => (
 												<li
 													key={`${index}-${crypto.randomUUID}`}
-													className="text-gray-300 flex items-start gap-3"
+													className="flex items-start gap-3 text-gray-300"
 												>
-													<span className="w-1.5 h-1.5 bg-green-400 rounded-full mt-2 shrink-0"></span>
+													<span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-400"></span>
 													{item}
 												</li>
 											))}
@@ -197,20 +197,20 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 					{/* Results & Impact */}
 					{project.results && project.results.length > 0 && (
 						<div>
-							<h2 className="text-2xl font-semibold text-white mb-6">
+							<h2 className="mb-6 font-semibold text-2xl text-white">
 								Results & Impact
 							</h2>
 							<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 								{project.results.map((result, index) => (
 									<div
 										key={`${index}-${crypto.randomUUID}`}
-										className="p-6 bg-linear-to-r from-emerald-500/10 to-sky-500/10 rounded-xl border border-emerald-500/20 hover:border-emerald-500/30 transition-colors"
+										className="rounded-xl border border-emerald-500/20 bg-linear-to-r from-emerald-500/10 to-sky-500/10 p-6 transition-colors hover:border-emerald-500/30"
 									>
-										<h4 className="text-white font-semibold mb-3 text-lg">
+										<h4 className="mb-3 font-semibold text-lg text-white">
 											{result.title}
 										</h4>
 										{result.impact && (
-											<p className="text-emerald-400 font-medium mb-2">
+											<p className="mb-2 font-medium text-emerald-400">
 												{result.impact}
 											</p>
 										)}
@@ -233,7 +233,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 							orientation="horizontal"
 							className="w-full overflow-x-hidden"
 						>
-							<h2 className="text-2xl font-semibold text-white mb-8">
+							<h2 className="mb-8 font-semibold text-2xl text-white">
 								Project Gallery
 							</h2>
 							<CarouselContent className="mx-1">
@@ -242,7 +242,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 										className="md:basis-full lg:basis-full"
 										key={`${index}-${crypto.randomUUID}`}
 									>
-										<div className="relative w-full h-64 md:h-80 lg:h-96 bg-gray-800/20 rounded-lg overflow-hidden">
+										<div className="relative h-64 w-full overflow-hidden rounded-lg bg-gray-800/20 md:h-80 lg:h-96">
 											<Image
 												src={image.src}
 												alt={image.alt}
@@ -263,14 +263,14 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 					{/* Video Demo */}
 					{project.videoUrl && (
 						<div>
-							<h2 className="text-2xl font-semibold text-white mb-8">
+							<h2 className="mb-8 font-semibold text-2xl text-white">
 								Demo Video
 							</h2>
-							<div className="aspect-video rounded-lg overflow-hidden border border-gray-700/30">
+							<div className="aspect-video overflow-hidden rounded-lg border border-gray-700/30">
 								<iframe
 									src={project.videoUrl}
 									title={`${project.title} Demo`}
-									className="w-full h-full"
+									className="h-full w-full"
 								/>
 							</div>
 						</div>

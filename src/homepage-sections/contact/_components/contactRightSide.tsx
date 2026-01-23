@@ -1,11 +1,11 @@
 import Link from "next/link";
-import AvailabilityIcon from "@/assets/icons/availability.svg";
-import EmailIcon from "@/assets/icons/email.svg";
-import GithubIcon from "@/assets/icons/github.svg";
-import LocationIcon from "@/assets/icons/location.svg";
+import AvailabilityIcon from "@/assets/icons/availability-icon";
+import EmailIcon from "@/assets/icons/email-icon";
+import GithubIcon from "@/assets/icons/github-icon";
+import LocationIcon from "@/assets/icons/location-icon";
 
-import PhoneIcon from "@/assets/icons/phone.svg";
-import ResponseTimeIcon from "@/assets/icons/response-time.svg";
+import PhoneIcon from "@/assets/icons/phone-icon";
+import ResponseTimeIcon from "@/assets/icons/response-time-icon";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PERSONAL_INFO } from "@/constants/personal-info";
 import ContactAdditional from "./contactAdditional";

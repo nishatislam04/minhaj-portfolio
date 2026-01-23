@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "concurrently --names \"Prisma,Next.js,Warm Admin\" --prefix \"[{name}]\" --prefix-colors \"yellow.bold,blue.bold,green.bold\" \"bunx --bun prisma generate --watch\" \"bun --bun next dev -H 192.168.1.108\" \"sleep 13 && bun run warm:admin\"",
+    "simple:dev": "bun --bun next dev -H 192.168.1.108",
     "warm:admin": "bun scripts/warm-admin.mjs",
     "analyze:dev": "ANALYZE=true bun run dev",
     "analyze:build": "ANALYZE=true bun run build",

@@ -1,7 +1,7 @@
 import { BriefcaseIcon } from "lucide-react";
-import CalendarIcon from "@/assets/icons/calendar.svg";
-import CheckCircleIcon from "@/assets/icons/check-circle.svg";
-import MapPinIcon from "@/assets/icons/map-pin.svg";
+import CalendarIcon from "@/assets/icons/calendar-icon";
+import CheckCircleIcon from "@/assets/icons/check-circle-icon";
+import MapPinIcon from "@/assets/icons/map-pin-icon";
 import { workExperience } from "@/constants/personal-info";
 
 export default function WorkExperienceCard() {

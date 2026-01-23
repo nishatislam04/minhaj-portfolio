@@ -27,7 +27,7 @@ import TailwindCssIcon from "@/assets/icons/stacks/tailwindcss.png";
 import TiptapIcon from "@/assets/icons/stacks/tiptap.jpeg";
 import TypeScriptIcon from "@/assets/icons/stacks/typescript.png";
 import ZodIcon from "@/assets/icons/stacks/zod.png";
-import ZustandIcon from "@/assets/icons/stacks/zustand.svg";
+import ZustandIcon from "@/assets/icons/stacks/zustand-icon";
 import { cn } from "@/lib/utils";
 
 interface ToolboxItem {

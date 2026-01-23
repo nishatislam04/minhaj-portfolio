@@ -28,7 +28,9 @@ export default function Home() {
 			<ContactSection />
 			<CTASection />
 			<MyStats />
-			<Footer />
+			<Suspense fallback={null}>
+				<Footer />
+			</Suspense>
 		</>
 	);
 }

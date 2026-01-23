@@ -25,13 +25,7 @@ export function TechStackCard({
 	index: number;
 }) {
 	return (
-		<motion.div
-			initial={{ opacity: 0, scale: 0.8 }}
-			whileInView={{ opacity: 1, scale: 1 }}
-			viewport={{ once: true }}
-			transition={{ duration: 0.5, delay: index * 0.1 }}
-			whileHover={{ scale: 1.05, y: -5 }}
-		>
+		<div>
 			<Card
 				variant="glass"
 				className="group relative overflow-hidden p-4 text-center transition-all duration-300 hover:border-emerald-500/30"
@@ -40,7 +34,7 @@ export function TechStackCard({
 				<div className="absolute inset-0 bg-linear-to-r from-emerald-500/5 to-sky-500/5 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
 				{/* Enhanced infinite border animations */}
-				<motion.div
+				{/* <motion.div
 					className="absolute inset-0 rounded-xl border border-emerald-500/20"
 					animate={{
 						boxShadow: [
@@ -55,10 +49,10 @@ export function TechStackCard({
 						ease: "easeInOut",
 						delay: index * 0.5,
 					}}
-				/>
+				/> */}
 
 				{/* Animated border gradient */}
-				<motion.div
+				{/* <motion.div
 					className="absolute inset-0 rounded-xl"
 					style={{
 						background:
@@ -74,10 +68,10 @@ export function TechStackCard({
 						ease: "linear",
 						delay: index * 0.3,
 					}}
-				/>
+				/> */}
 
 				{/* Pulsing border highlight */}
-				<motion.div
+				{/* <motion.div
 					className="absolute inset-0 rounded-xl border-2 border-emerald-500/0"
 					animate={{
 						borderColor: [
@@ -93,10 +87,10 @@ export function TechStackCard({
 						ease: "easeInOut",
 						delay: index * 0.7,
 					}}
-				/>
+				/> */}
 
 				{/* Infinite subtle background shimmer */}
-				<motion.div
+				{/* <motion.div
 					className="absolute inset-0 bg-linear-to-r from-transparent via-emerald-500/5 to-transparent"
 					animate={{
 						x: ["-100%", "100%"],
@@ -107,7 +101,7 @@ export function TechStackCard({
 						ease: "linear",
 						delay: index * 0.3,
 					}}
-				/>
+				/> */}
 
 				<div className="relative z-10">
 					<div className="mb-3 flex justify-center transition-transform duration-300 group-hover:scale-110">
@@ -118,6 +112,6 @@ export function TechStackCard({
 					</p>
 				</div>
 			</Card>
-		</motion.div>
+		</div>
 	);
 }

@@ -19,7 +19,7 @@ help:
 
 # Development
 dev: docker-up
-	bun run dev
+	bun run simple:dev
 
 # Production
 build:

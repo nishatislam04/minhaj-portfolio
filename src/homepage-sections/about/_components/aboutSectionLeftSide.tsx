@@ -1,4 +1,4 @@
-import CheckCircleIcon from "@/assets/icons/check-circle.svg";
+import CheckCircleIcon from "@/assets/icons/check-circle-icon";
 import { PERSONAL_INFO } from "@/constants/personal-info";
 
 export default function AboutSectionLeftSide() {

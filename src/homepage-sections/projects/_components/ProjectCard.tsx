@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
-import ClockIcon from "@/assets/icons/minified/clock.svg";
-import LockIcon from "@/assets/icons/minified/lock.svg";
-import PlayIcon from "@/assets/icons/minified/play.svg";
+import ArrowUpRightIcon from "@/assets/icons/arrow-up-right-icon";
+import ClockIcon from "@/assets/icons/minified/clock-icon";
+import LockIcon from "@/assets/icons/minified/lock-icon";
+import PlayIcon from "@/assets/icons/minified/play-icon";
 import { Card, CardContent } from "@/components/ui/card";
 import { TechBadges } from "@/components/ui/TechBadges";
 import type { Project } from "@/types/project";
