@@ -29,7 +29,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
 	return (
 		<Dialog open={isOpen} onOpenChange={onClose}>
-			<DialogContent className="max-h-[85vh] w-full max-w-7xl overflow-y-auto overflow-x-hidden overscroll-contain border border-white/10 bg-gray-900/95 p-0 sm:rounded-2xl md:max-h-[90vh]">
+			<DialogContent className="max-h-[85vh] w-full max-w-[85vw]! overflow-y-auto overflow-x-hidden overscroll-contain border border-white/10 bg-gray-900/95 p-0 sm:rounded-2xl md:max-h-[90vh]">
 				{/* Hero Section */}
 				<div className="relative h-80 md:h-96 lg:h-112">
 					<Image
