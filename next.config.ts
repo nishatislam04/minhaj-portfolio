@@ -18,6 +18,34 @@ const nextConfig: NextConfig = {
 			edgeLimit: 100,
 		},
 	},
+	turbopack: {
+		rules: {
+			"*.svg": {
+				loaders: [
+					{
+						loader: "@svgr/webpack",
+						options: {
+							icon: true,
+							svgo: true,
+							svgoConfig: {
+								plugins: [
+									{
+										name: "preset-default",
+										params: {
+											overrides: {
+												removeViewBox: false, // 👈 Needed for responsiveness
+											},
+										},
+									},
+								],
+							},
+						},
+					},
+				],
+				as: "*.js", // Treat output as JS component
+			},
+		},
+	},
 };
 
 export default nextConfig;
