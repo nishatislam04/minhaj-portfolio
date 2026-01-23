@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import "./globals.css";
 import { fontClassName } from "./fonts";
+import "./globals.css";
 
 export default function RootLayout({
 	children,

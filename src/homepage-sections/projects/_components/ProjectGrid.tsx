@@ -47,7 +47,7 @@ export function ProjectGrid({
 					</h3>
 					<div className="grid gap-8 lg:grid-cols-2">
 						{featuredProjects.slice(0, 2).map((project, index) => (
-							<div key={project.id}>
+							<div key={project.id} className="h-full w-full">
 								<ProjectCard
 									project={project}
 									variant="featured"
@@ -70,8 +70,7 @@ export function ProjectGrid({
 						{regularProjects.map((project, index) => (
 							<div
 								key={project.id}
-								className={`
-                      ${index === 0 ? "md:col-span-2 lg:col-span-2" : ""}
+								className={`h-full w-full ${index === 0 ? "md:col-span-2 lg:col-span-2" : ""}
                       ${index === 3 ? "lg:col-span-2" : ""}
                     `}
 							>

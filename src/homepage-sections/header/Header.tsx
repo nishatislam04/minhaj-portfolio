@@ -19,7 +19,7 @@ export default function Header() {
 						<Link
 							key={item.name}
 							href={item.href}
-							className={`${index === 3 ? "bg-white text-gray-900 hover:bg-white/70 hover:text-gray-900" : ""} nav-item`}
+							className={`${index === 3 ? "bg-white text-slate-900! hover:bg-white/70 hover:text-slate-900" : ""} rounded-full px-4 py-1.5 font-sans font-semibold text-sm text-white/70 transition-colors duration-300 hover:bg-white/10 hover:text-white`}
 							onDoubleClick={() => {
 								if (item.name === "Home") {
 									router.push("/admin");

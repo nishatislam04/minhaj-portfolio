@@ -7,7 +7,6 @@ export default function WorkExperienceSection() {
 	return (
 		<Section id="experience" className="relative">
 			<div className="relative z-10">
-				{/* <StaggerContainer> */}
 				{/* Section Header */}
 				<WorkExperienceHeader />
 
@@ -16,7 +15,6 @@ export default function WorkExperienceSection() {
 
 				{/* Bottom CTA */}
 				<WorkExperienceBottom />
-				{/* </StaggerContainer> */}
 			</div>
 		</Section>
 	);

@@ -19,10 +19,8 @@ const TechIcon = ({ icon }: { icon: React.ReactNode }) => {
 
 export function TechStackCard({
 	tech,
-	index,
 }: {
 	tech: { name: string; icon: React.ReactNode };
-	index: number;
 }) {
 	return (
 		<div>
@@ -34,74 +32,23 @@ export function TechStackCard({
 				<div className="absolute inset-0 bg-linear-to-r from-emerald-500/5 to-sky-500/5 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
 				{/* Enhanced infinite border animations */}
-				{/* <motion.div
-					className="absolute inset-0 rounded-xl border border-emerald-500/20"
-					animate={{
-						boxShadow: [
-							"0 0 0 0 rgba(16, 185, 129, 0.1)",
-							"0 0 15px 3px rgba(16, 185, 129, 0.3)",
-							"0 0 0 0 rgba(16, 185, 129, 0.1)",
-						],
-					}}
-					transition={{
-						duration: 3,
-						repeat: Infinity,
-						ease: "easeInOut",
-						delay: index * 0.5,
-					}}
-				/> */}
+				<div className="absolute inset-0 animate-border-pulse rounded-xl border border-emerald-500/20" />
 
 				{/* Animated border gradient */}
-				{/* <motion.div
-					className="absolute inset-0 rounded-xl"
+				<div
+					className="absolute inset-0 animate-gradient-move rounded-xl opacity-20"
 					style={{
 						background:
 							"linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.1), transparent)",
 						backgroundSize: "200% 200%",
 					}}
-					animate={{
-						backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"],
-					}}
-					transition={{
-						duration: 4,
-						repeat: Infinity,
-						ease: "linear",
-						delay: index * 0.3,
-					}}
-				/> */}
+				/>
 
 				{/* Pulsing border highlight */}
-				{/* <motion.div
-					className="absolute inset-0 rounded-xl border-2 border-emerald-500/0"
-					animate={{
-						borderColor: [
-							"rgba(16, 185, 129, 0)",
-							"rgba(16, 185, 129, 0.2)",
-							"rgba(56, 189, 248, 0.2)",
-							"rgba(16, 185, 129, 0)",
-						],
-					}}
-					transition={{
-						duration: 5,
-						repeat: Infinity,
-						ease: "easeInOut",
-						delay: index * 0.7,
-					}}
-				/> */}
+				<div className="absolute inset-0 animate-border-color-pulse rounded-xl border-2 border-transparent" />
 
 				{/* Infinite subtle background shimmer */}
-				{/* <motion.div
-					className="absolute inset-0 bg-linear-to-r from-transparent via-emerald-500/5 to-transparent"
-					animate={{
-						x: ["-100%", "100%"],
-					}}
-					transition={{
-						duration: 4,
-						repeat: Infinity,
-						ease: "linear",
-						delay: index * 0.3,
-					}}
-				/> */}
+				<div className="absolute inset-0 animate-shimmer bg-linear-to-r from-transparent via-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100" />
 
 				<div className="relative z-10">
 					<div className="mb-3 flex justify-center transition-transform duration-300 group-hover:scale-110">

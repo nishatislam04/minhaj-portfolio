@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import AboutSection from "@/homepage-sections/about/About";
 import ContactSection from "@/homepage-sections/contact/Contact";
 import CTASection from "@/homepage-sections/cta/CTA";
@@ -21,16 +20,12 @@ export default function Home() {
 			<EducationSection />
 			<WorkExperienceSection />
 			<ToolboxSection />
-			<Suspense fallback={null}>
-				<TapeSection />
-			</Suspense>
+			<TapeSection />
 			<ProjectsSection />
 			<ContactSection />
 			<CTASection />
 			<MyStats />
-			<Suspense fallback={null}>
-				<Footer />
-			</Suspense>
+			<Footer />
 		</>
 	);
 }

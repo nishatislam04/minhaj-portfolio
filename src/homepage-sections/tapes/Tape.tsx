@@ -21,7 +21,6 @@ const tapeWords = [
 ];
 
 export default async function TapeSection() {
-	"use cache";
 	return (
 		<section className="py-16">
 			<div className="-mx-1 -rotate-3 overflow-x-clip bg-linear-to-r from-emerald-300 to-sky-400">

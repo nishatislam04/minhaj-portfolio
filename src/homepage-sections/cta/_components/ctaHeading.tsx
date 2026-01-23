@@ -5,7 +5,7 @@ import ContactButton from "@/homepage-sections/contact/_components/contactButton
 export default function CtaHeading() {
 	return (
 		<>
-			<div className="flex flex-col items-center gap-8 md:flex-row md:gap-16">
+			<div className="flex flex-col items-center justify-between gap-8 md:flex-row md:gap-16">
 				<div className="">
 					<h2 className="font-serif text-2xl md:text-3xl">
 						Let's create something amazing together

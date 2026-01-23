@@ -4,7 +4,6 @@ import { PERSONAL_INFO } from "@/constants/personal-info";
 import CurrentYear from "./_components/currentYear";
 
 export default async function Footer() {
-	"use cache";
 	return (
 		<footer className="relative z-20 overflow-x-clip">
 			<div className="mask-[radial-gradient(50%_50%_at_bottom_center,black,transparent)] absolute bottom-0 left-1/2 -z-10 h-[300px] w-[1600px] -translate-x-1/2 bg-emerald-300/40"></div>

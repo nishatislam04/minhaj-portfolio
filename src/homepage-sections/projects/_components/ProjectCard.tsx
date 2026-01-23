@@ -99,20 +99,20 @@ export function ProjectCard({
 
 	if (variant === "featured") {
 		return (
-			<button
-				type="button"
-				className="group cursor-pointer"
+			<div
+				role="button"
+				tabIndex={0}
+				className="group block cursor-pointer"
 				onClick={handleClick}
 				onKeyDown={(e) => {
 					if (e.key === "Enter" || e.key === " ") {
 						handleClick();
 					}
 				}}
-				tabIndex={0}
 				aria-label={`View project: ${project.title}`}
 				aria-describedby={`project-description-${project.id}`}
 			>
-				<Card className="h-full overflow-hidden transition-all duration-500 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-500/10">
+				<Card className="h-full w-full min-w-full overflow-hidden transition-all duration-500 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-500/10">
 					{/* Featured Project Image */}
 					<div className="relative h-64 overflow-hidden md:h-80">
 						<Image
@@ -193,22 +193,22 @@ export function ProjectCard({
 						</div>
 					</CardContent>
 				</Card>
-			</button>
+			</div>
 		);
 	}
 
 	if (variant === "detailed") {
 		return (
-			<button
-				type="button"
-				className="group cursor-pointer"
+			<div
+				role="button"
+				tabIndex={0}
+				className="group block cursor-pointer"
 				onClick={handleClick}
 				onKeyDown={(e) => {
 					if (e.key === "Enter" || e.key === " ") {
 						handleClick();
 					}
 				}}
-				tabIndex={0}
 				aria-label={`View project: ${project.title}`}
 				aria-describedby={`project-description-${project.id}`}
 			>
@@ -285,22 +285,22 @@ export function ProjectCard({
 						)}
 					</CardContent>
 				</Card>
-			</button>
+			</div>
 		);
 	}
 
 	// Compact variant (default)
 	return (
-		<button
-			type="button"
-			className="group cursor-pointer"
+		<div
+			role="button"
+			tabIndex={0}
+			className="group block cursor-pointer"
 			onClick={handleClick}
 			onKeyDown={(e) => {
 				if (e.key === "Enter" || e.key === " ") {
 					handleClick();
 				}
 			}}
-			tabIndex={0}
 			aria-label={`View project: ${project.title}`}
 			aria-describedby={`project-description-${project.id}`}
 		>
@@ -359,6 +359,6 @@ export function ProjectCard({
 					</div>
 				</CardContent>
 			</Card>
-		</button>
+		</div>
 	);
 }

@@ -53,6 +53,7 @@ export default function ContactForm() {
 							placeholder="Please enter your name"
 							required
 							disabled={isPending}
+							suppressHydrationWarning
 						/>
 					</div>
 

@@ -8,8 +8,6 @@ export default function ToolboxSection() {
 	return (
 		<Section className="relative overflow-hidden">
 			<div className="relative z-10">
-				{/* <StaggerContainer> */}
-				{/* Section header */}
 				<ToolboxHeader />
 
 				{/* Horizontal Toolbox Rows */}
@@ -27,7 +25,6 @@ export default function ToolboxSection() {
 
 				{/* Additional info */}
 				<ToolboxAdditional />
-				{/* </StaggerContainer> */}
 			</div>
 		</Section>
 	);
