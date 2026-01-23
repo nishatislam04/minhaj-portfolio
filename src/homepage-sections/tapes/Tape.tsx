@@ -25,7 +25,7 @@ export default async function TapeSection() {
 		<section className="py-16">
 			<div className="-mx-1 -rotate-3 overflow-x-clip bg-linear-to-r from-emerald-300 to-sky-400">
 				<div className="mask-[linear-gradient(to_right,transparent,black_10%,black90%,transparent)] flex">
-					<div className="flex flex-none animate-move-left gap-4 py-3 pr-4 animation-duration:[30s]">
+					<div className="flex flex-none animate-move-left gap-4 py-3 pr-4">
 						{[...new Array(2)].map((_, index) =>
 							tapeWords.map((word, wordIndex) => (
 								<div

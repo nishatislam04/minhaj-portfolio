@@ -14,7 +14,7 @@
 
 	/* Used animations */
 	--animate-ping-large: pingLarge 1s ease-in-out infinite;
-	--animate-move-left: moveLeft 1s linear infinite;
+	--animate-move-left: moveLeft 30s linear infinite;
 
 	@keyframes pingLarge {
 		75%,
