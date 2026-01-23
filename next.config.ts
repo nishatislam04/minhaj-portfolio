@@ -10,16 +10,6 @@ const nextConfig: NextConfig = {
 		qualities: [20, 25, 50, 75],
 	},
 	cacheComponents: true,
-	experimental: {
-		authInterrupts: true,
-		viewTransition: true,
-	},
-	logging: {
-		browserToTerminal: {
-			depthLimit: 5,
-			edgeLimit: 100,
-		},
-	},
 };
 
 export default nextConfig;
