@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "teabyii.ayu",
+    "aaron-bond.better-comments",
+    "biomejs.biome",
+    "vincaslt.highlight-matching-tag",
+    "PKief.material-icon-theme",
+    "zhuangtongfa.material-theme",
+    "christian-kohler.path-intellisense",
+    "YoavBls.pretty-ts-errors",
+    "Prisma.prisma",
+    "TimsExperiments.vscode-tailwindcss",
+    "mattpocock.ts-error-translator"
+  ]
+}
