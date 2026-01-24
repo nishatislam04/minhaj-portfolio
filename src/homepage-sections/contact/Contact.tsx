@@ -1,5 +1,5 @@
 import { Section } from "@/components/ui/Section";
-import ContactForm from "./_components/ContactForm";
+import { ContactFormShell } from "./_components/contact-form-shell";
 import ContactHeader from "./_components/contactHeader";
 import ContactRightSide from "./_components/contactRightSide";
 
@@ -10,10 +10,7 @@ export default function ContactSection() {
 				<ContactHeader />
 
 				<div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-					{/* Contact Form */}
-					<ContactForm />
-
-					{/* Contact Right Side */}
+					<ContactFormShell />
 					<ContactRightSide />
 				</div>
 			</div>

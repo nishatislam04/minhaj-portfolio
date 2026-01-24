@@ -2,7 +2,7 @@ import { Section } from "@/components/ui/Section";
 import { PERSONAL_INFO } from "@/constants/personal-info";
 import type { Project } from "@/types/project";
 import ProjectCTA from "./_components/ProjectCTA";
-import { ProjectGrid } from "./_components/ProjectGrid";
+import { ProjectListingShell } from "./_components/project-listing-shell";
 import ProjectHeader from "./_components/projectHeader";
 
 export default function ProjectsSection() {
@@ -46,13 +46,10 @@ export default function ProjectsSection() {
 			containerSize="xl"
 		>
 			<div className="relative z-10">
-				{/* Section header */}
 				<ProjectHeader />
 
-				{/* New Flexible Project Grid */}
-				<ProjectGrid projects={projects} showFeatured={true} />
+				<ProjectListingShell projects={projects} showFeatured={true} />
 
-				{/* Call-to-action */}
 				<ProjectCTA />
 			</div>
 		</Section>

@@ -28,7 +28,7 @@ export default function ContactForm() {
 		});
 	};
 	return (
-		<Card className="h-auto p-8">
+		<Card className="h-fit p-8">
 			<form
 				ref={formRef}
 				action={handleSubmit}
@@ -72,6 +72,7 @@ export default function ContactForm() {
 							placeholder="Please enter your email"
 							required
 							disabled={isPending}
+							suppressHydrationWarning
 						/>
 					</div>
 
@@ -90,6 +91,7 @@ export default function ContactForm() {
 							placeholder="Please enter your message"
 							required
 							disabled={isPending}
+							suppressHydrationWarning
 						/>
 					</div>
 				</div>
