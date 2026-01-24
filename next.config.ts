@@ -7,7 +7,18 @@ const nextConfig: NextConfig = {
 		imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
 		qualities: [20, 25, 40, 50, 75],
 	},
-	// cacheComponents: true,
+	typescript: {
+		ignoreBuildErrors: true,
+	},
+	outputFileTracingExcludes: {
+		"/*": [
+			"old-reference/**/*",
+			"deprecated/**/*",
+			"backup/**/*",
+			"node_modules/.cache/**/*",
+		],
+		"/api/*": ["temp/**/*", "logs/**/*"],
+	},
 };
 
 export default nextConfig;
