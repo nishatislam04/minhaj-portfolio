@@ -16,7 +16,14 @@ export interface Technology {
 }
 
 export interface ProjectLink {
-	type: "live" | "github" | "case-study" | "demo" | "documentation" | "preview";
+	type:
+		| "live"
+		| "github"
+		| "case-study"
+		| "demo"
+		| "documentation"
+		| "preview"
+		| "private";
 	url: string;
 	label: string;
 	icon?: string;
@@ -56,11 +63,6 @@ export interface Project {
 	isComingSoon?: boolean;
 	isPrivate?: boolean;
 	videoUrl?: string;
-
-	// Legacy support (for backward compatibility)
-	link?: string;
-	image?: StaticImageData;
-	description?: string;
 }
 
 export interface ProjectGridProps {

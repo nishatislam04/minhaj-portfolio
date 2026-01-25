@@ -14,18 +14,26 @@ const ProjectGrid = dynamic(
 
 export function ProjectListingShell({
 	projects,
-	clientProjects,
-	showFeatured,
+	clientProjectsList,
 }: {
 	projects: Project[];
-	clientProjects?: Project[];
-	showFeatured?: boolean;
+	clientProjectsList?: Project[];
 }) {
+	const sortByPriority = (arr: Project[]) =>
+		[...arr].sort((a, b) => {
+			const pa = a.priority ?? 999;
+			const pb = b.priority ?? 999;
+			return pa - pb;
+		});
+
+	const featuredProjects = sortByPriority(projects.filter((p) => p.featured));
+	const clientProjects = sortByPriority(clientProjectsList ?? []);
+	const regularProjects = sortByPriority(projects.filter((p) => !p.featured));
 	return (
 		<ProjectGrid
-			projects={projects}
+			featuredProjects={featuredProjects}
 			clientProjects={clientProjects}
-			showFeatured={showFeatured}
+			regularProjects={regularProjects}
 		/>
 	);
 }

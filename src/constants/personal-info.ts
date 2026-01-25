@@ -240,10 +240,11 @@ export const PERSONAL_INFO = {
 	portfolioProjects: [
 		{
 			id: "team-docs-platform",
+			slug: "team-docs-platform",
 			company: "Personal Project",
 			year: "2025",
 			title: "Team-Docs - Collaborative Documentation Platform",
-			status: "completed" as const,
+			status: "in-progress" as const,
 			category: "SaaS Platform",
 			tags: ["Next.js", "Collaboration", "Documentation", "Enterprise"],
 			featured: true,
@@ -290,8 +291,6 @@ export const PERSONAL_INFO = {
 				src: projectImages.teamDocsCover,
 				alt: "Team-Docs Collaborative Platform Interface",
 				priority: true,
-				width: 708,
-				height: 384,
 			},
 			images: [
 				{
@@ -361,20 +360,16 @@ export const PERSONAL_INFO = {
 					label: "View Live Demo",
 				},
 			],
-			// Legacy support
-			link: "https://team-docs-new.vercel.app/",
-			image: projectImages.teamDocsCover,
-			description:
-				"A modern, enterprise-grade collaborative documentation platform featuring Notion-like editing experience, multi-tenant architecture, and advanced workspace management designed for efficient team knowledge sharing.",
-			hasLiveDemo: true,
-			isComingSoon: false,
+			isPrivate: false,
 		},
 		{
 			id: "institution-management-suite",
+			slug: "institution-management-suite",
 			company: "Collaborative Project",
 			year: "2024",
+			isPrivate: true,
 			title: "Institution Management Suite",
-			status: "completed" as const,
+			status: "private" as const,
 			category: "Education Management",
 			tags: [
 				"Laravel",
@@ -427,8 +422,6 @@ export const PERSONAL_INFO = {
 				"Lando",
 			],
 			links: [],
-			// Legacy support
-			link: "#",
 			images: [
 				{
 					src: projectImages.institutionCover,
@@ -479,105 +472,14 @@ export const PERSONAL_INFO = {
 					width: 500,
 				},
 			],
-			description:
-				"Dockerized (Lando) Laravel app with Blade frontend for institution, teacher, and student management including assignments, presets, notifications, and robust CRUD.",
-			hasLiveDemo: false,
-			isPrivate: true,
 		},
-		// {
-		// 	id: "multi-vendor-ecommerce",
-		// 	company: "Personal Project",
-		// 	year: "2025",
-		// 	title: "Multi‑Vendor E‑Commerce Platform",
-		// 	status: "in-progress" as const,
-		// 	category: "E‑Commerce",
-		// 	tags: [
-		// 		"Laravel",
-		// 		"Laravel 12",
-		// 		"React",
-		// 		"Inertia.js",
-		// 		"Docker",
-		// 		"RBAC",
-		// 		"OTP",
-		// 		"Real‑time",
-		// 		"E‑Commerce",
-		// 	],
-		// 	featured: false,
-		// 	priority: 1,
-		// 	shortDescription:
-		// 		"Dockerized Laravel 12 + React (Inertia) multi‑vendor marketplace with role hierarchy, approvals, OTP auth, and real‑time updates.",
-		// 	fullDescription:
-		// 		"An ongoing Dockerized Laravel 12 e‑commerce application using Inertia.js and React for a SPA‑like experience. Supports multi‑vendor operations with a clear role hierarchy (Super Admin, Vendor, Staff, Customer), product and vendor approval workflows, OTP‑backed authentication with email verification and authorization (Spatie), real‑time notifications, advanced product listings, reviews and ratings, seller chat, cart, and live delivery state tracking.",
-		// 	keyFeatures: [
-		// 		"Multi‑vendor system with role hierarchy (Super Admin, Vendor, Staff, Customer)",
-		// 		"Product and vendor approval workflows",
-		// 		"Manual authentication with email verification and OTP",
-		// 		"RBAC using policies and permissions (Spatie)",
-		// 		"Real‑time notifications and delivery state updates",
-		// 		"Product CRUD with media, variants, and inventory basics",
-		// 		"Advanced product listings: search, filters, sort, pagination",
-		// 		"Product reviews and rating system",
-		// 		"Buyer‑seller chat",
-		// 		"Cart and checkout foundation",
-		// 	],
-		// 	results: [
-		// 		{
-		// 			title:
-		// 				"Secure role hierarchy established with fine‑grained permissions",
-		// 		},
-		// 		{ title: "Operational vendor onboarding with approval pipeline" },
-		// 		{ title: "Real‑time notification and delivery tracking implemented" },
-		// 	],
-		// 	coverImage: {
-		// 		src: projectImages.organizationCover,
-		// 		alt: "Multi‑Vendor E‑Commerce Platform Dashboard",
-		// 		caption: "Marketplace overview (placeholder image, will be updated)",
-		// 	},
-		// 	technologies: [
-		// 		"Laravel 12",
-		// 		"Inertia.js",
-		// 		"React",
-		// 		"TailwindCSS",
-		// 		"MySQL",
-		// 		"Docker",
-		// 		"Spatie Permission",
-		// 		"Laravel Sanctum",
-		// 		"Laravel Notifications",
-		// 	],
-		// 	architecture: [
-		// 		"Laravel monolith with Inertia SPA pattern",
-		// 		"React front‑end via Inertia.js",
-		// 		"RBAC with role hierarchy and policies",
-		// 		"Real‑time broadcasting for notifications and delivery state",
-		// 	],
-		// 	challenges: [
-		// 		"Designing scalable role hierarchy across vendors",
-		// 		"Building auditable approval workflows",
-		// 		"Maintaining responsive product listings with complex filters",
-		// 		"Ensuring consistent auth with OTP + email verification",
-		// 	],
-		// 	solutions: [
-		// 		"Leveraged Spatie Permission with policies/gates for granular RBAC",
-		// 		"Modeled approval states with clear transitions and audit trails",
-		// 		"Server‑side filtering/sorting with indexed queries and pagination",
-		// 		"Combined Sanctum session auth with OTP and verified email flow",
-		// 	],
-		// 	links: [],
-		// 	// Legacy support
-		// 	link: "#",
-		// 	image: projectImages.organizationCover,
-		// 	description:
-		// 		"Dockerized Laravel 12 + Inertia React multi‑vendor marketplace with RBAC, approvals, OTP auth, real‑time notifications, reviews, chat, cart, and live delivery tracking.",
-		// 	hasLiveDemo: false,
-		// 	isComingSoon: true,
-		// 	isPrivate: true,
-		// },
 		{
 			id: "blogstream-cms",
+			slug: "blogstream-cms",
 			company: "Personal Project",
 			year: "2025",
 			title: "BlogStream CMS – Modern Multi-Author Publishing",
-			status: "in-progress" as const,
+			status: "coming-soon" as const,
 			category: "Content Platform",
 			tags: [
 				"Next.js 16",
@@ -676,20 +578,15 @@ export const PERSONAL_INFO = {
 					label: "Vercel Preview (Coming Soon)",
 				},
 			],
-			link: "#",
-			image: projectImages.bloggishCover,
-			description:
-				"BlogStream CMS is a private Next.js 16 publishing platform pairing live blog feeds, rich text authoring, Better Auth security, and environment-aware media uploads—now gearing up for admin moderation and Vercel release.",
-			hasLiveDemo: false,
-			isComingSoon: true,
 			isPrivate: true,
 		},
 		{
 			id: "org-management-system",
+			slug: "org-management-system",
 			company: "SoftBd LTD",
 			year: "2024",
 			title: "Organization Management System",
-			status: "completed" as const,
+			status: "private" as const,
 			category: "Enterprise Software",
 			tags: ["Laravel", "Enterprise", "Management", "Authentication"],
 			featured: false,
@@ -759,18 +656,20 @@ export const PERSONAL_INFO = {
 				"Gmail API",
 				"Google OAuth",
 			],
-			links: [],
-			// Legacy support
-			link: "#",
-			image: projectImages.organizationCover,
-			description:
-				"A comprehensive organization management system where Super users manage organizations and subscriptions, Admins handle assigned organizations, and Members join organizations with automated payment tracking and penalty management.",
-			hasLiveDemo: false,
-			isPrivate: true,
+			links: [
+				{
+					type: "private" as const,
+					url: "https://github.com/nishatislam04/organizations",
+					label: "View Source",
+				},
+			],
+			isPrivate: false,
 		},
 		{
 			id: "jukto-news-platform",
+			slug: "jukto-news-platform",
 			company: "SoftBd LTD",
+			isPrivate: false,
 			year: "2024",
 			title: "Jukto News Platform",
 			status: "completed" as const,
@@ -831,18 +730,12 @@ export const PERSONAL_INFO = {
 					label: "View Live",
 				},
 			],
-			// Legacy support
-			link: "https://news.jukto.com",
-			image: projectImages.juktonewsCover,
-			description:
-				"A dynamic news aggregation platform offering up-to-date articles from various categories with real-time updates, content management, and interactive user interface for enhanced engagement.",
-			hasLiveDemo: true,
-			isPrivate: false,
 		},
 	],
 	clientProjects: [
 		{
 			id: "quick-fix-global",
+			slug: "quick-fix-global",
 			company: "Client Project – Quick Fix Global",
 			year: "2025",
 			title: "Quick Fix Global – Warranty & QR Code Management",
@@ -997,13 +890,6 @@ export const PERSONAL_INFO = {
 					label: "View Live (Hostinger)",
 				},
 			],
-			// Legacy support
-			link: "https://quick-fix-global.example.com",
-			image: projectImages.quickFixGlobalCover,
-			description:
-				"Client project that manages QR-based warranty activation and tracking. Customers scan a QR code on their product to activate coverage and receive a confirmation email, while admins use a dashboard to filter, edit, export, and monitor codes with automated expiry and notifications.",
-			hasLiveDemo: true,
-			isPrivate: true,
 		},
 	],
 };

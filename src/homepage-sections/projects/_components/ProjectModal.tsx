@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import ArrowUpRightIcon from "@/assets/icons/arrow-up-right-icon";
 import GithubIcon from "@/assets/icons/minified/github-icon";
@@ -25,8 +23,6 @@ interface ProjectModalProps {
 export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 	if (!project) return null;
 
-	// Technologies are rendered via shared TechBadges component
-
 	return (
 		<Dialog open={isOpen} onOpenChange={onClose}>
 			<DialogContent className="max-h-[85vh] w-full max-w-[85vw]! overflow-y-auto overflow-x-hidden overscroll-contain border border-white/10 bg-gray-900/95 p-0 sm:rounded-2xl md:max-h-[90vh]">
@@ -36,8 +32,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 						src={project.coverImage?.src || ""}
 						alt={project.coverImage?.alt || ""}
 						fill
-						className={"object-contain object-center"}
-						priority
+						className={"object-fill object-center"}
 					/>
 					<div className="absolute inset-0 bg-linear-to-t from-gray-900 via-gray-900/50 to-transparent" />
 
@@ -258,22 +253,6 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 							<CarouselPrevious />
 							<CarouselNext />
 						</Carousel>
-					)}
-
-					{/* Video Demo */}
-					{project.videoUrl && (
-						<div>
-							<h2 className="mb-8 font-semibold text-2xl text-white">
-								Demo Video
-							</h2>
-							<div className="aspect-video overflow-hidden rounded-lg border border-gray-700/30">
-								<iframe
-									src={project.videoUrl}
-									title={`${project.title} Demo`}
-									className="h-full w-full"
-								/>
-							</div>
-						</div>
 					)}
 				</div>
 			</DialogContent>
