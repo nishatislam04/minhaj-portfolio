@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/a11y/useSemanticElements: <explanation> */
 "use client";
 
 import Image from "next/image";
@@ -118,13 +119,11 @@ export function ProjectCard({
 						<Image
 							src={project.coverImage?.src || ""}
 							alt={project.coverImage?.alt || ""}
-							fill
 							className="object-contain object-top"
 							priority={project.coverImage?.priority}
 							width={project.coverImage?.width || 708}
 							height={project.coverImage?.height || 384}
-							// sizes="(min-width: 1024px) 50vw, 100vw"
-							sizes="(max-width: 768px) 665px, 100vw"
+							sizes="(min-width: 1024px) 50vw, 100vw"
 						/>
 						<div className="absolute inset-0 bg-linear-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -221,7 +220,6 @@ export function ProjectCard({
 						<Image
 							src={project.coverImage?.src || ""}
 							alt={project.coverImage?.alt || ""}
-							fill
 							className={
 								project.id === "multi-vendor-ecommerce"
 									? "object-cover object-top"
@@ -315,7 +313,6 @@ export function ProjectCard({
 					<Image
 						src={project.coverImage?.src || ""}
 						alt={project.coverImage?.alt || ""}
-						fill
 						className={
 							project.id === "multi-vendor-ecommerce"
 								? "object-contain object-top"

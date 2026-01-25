@@ -1,9 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
+import { HeaderSkeleton } from "./header-skeleton";
 
 const HeaderDynamic = dynamic(() => import("../Header"), {
 	ssr: false,
-	loading: () => <div>Loading...</div>,
+	loading: () => <HeaderSkeleton />,
 });
 
 export function HeaderShell() {

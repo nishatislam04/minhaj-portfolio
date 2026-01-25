@@ -2,12 +2,13 @@
 
 import dynamic from "next/dynamic";
 import type { Project } from "@/types/project";
+import { ProjectListingSkeleton } from "./project-listings-skeleton";
 
 const ProjectGrid = dynamic(
 	() => import("./ProjectGrid").then((mod) => ({ default: mod.ProjectGrid })),
 	{
 		ssr: false,
-		loading: () => <div>Loading...</div>,
+		loading: () => <ProjectListingSkeleton />,
 	},
 );
 

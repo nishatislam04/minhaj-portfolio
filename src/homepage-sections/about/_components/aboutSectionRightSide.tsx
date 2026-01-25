@@ -18,7 +18,7 @@ export default function AboutSectionRightSide() {
 							height={256}
 							loading="lazy"
 							quality={85}
-							sizes="(max-width: 768px) 256px, 256px"
+							sizes="(max-width: 768px) 256px, 100vw"
 						/>
 					</div>
 				</div>

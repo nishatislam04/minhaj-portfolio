@@ -45,6 +45,8 @@ export function ProjectGrid({
 						<span className="h-2 w-2 rounded-full bg-emerald-400"></span>
 						Featured Projects
 					</h3>
+					{/* <div className="grid gap-8 lg:grid-cols-2"> */}
+
 					<div className="grid gap-8 lg:grid-cols-2">
 						{featuredProjects.slice(0, 2).map((project, index) => (
 							<div key={project.id} className="h-full w-full">
