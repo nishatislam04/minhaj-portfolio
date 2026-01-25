@@ -18,7 +18,7 @@ export default function NotFound() {
 				{/* Error message */}
 				<div className="space-y-2">
 					<h2 className="font-bold text-3xl text-white">Page Not Found</h2>
-					<p className="mx-auto max-w-md text-gray-400">
+					<p className="mx-auto mt-6 font-mono text-2xl text-gray-400">
 						Sorry, the page you are looking for doesn't exist or has been moved.
 					</p>
 				</div>
@@ -26,27 +26,14 @@ export default function NotFound() {
 				{/* Navigation buttons */}
 				<div className="flex flex-col justify-center gap-4 sm:flex-row">
 					<Link href="/">
-						<Button>Go to Homepage</Button>
+						<Button
+							variant="default"
+							size="lg"
+							className="mt-8 cursor-pointer px-6 py-3 font-mono"
+						>
+							Go to Homepage
+						</Button>
 					</Link>
-
-					<Link href="/#projects">
-						<Button variant="secondary">View Projects</Button>
-					</Link>
-				</div>
-
-				{/* Decorative elements */}
-				<div className="mt-12 opacity-20">
-					<div className="flex justify-center space-x-4">
-						<div className="h-2 w-2 animate-bounce rounded-full bg-emerald-400"></div>
-						<div
-							className="h-2 w-2 animate-bounce rounded-full bg-sky-400"
-							style={{ animationDelay: "0.1s" }}
-						></div>
-						<div
-							className="h-2 w-2 animate-bounce rounded-full bg-emerald-400"
-							style={{ animationDelay: "0.2s" }}
-						></div>
-					</div>
 				</div>
 			</div>
 		</div>
