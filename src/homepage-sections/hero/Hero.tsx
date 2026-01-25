@@ -18,11 +18,13 @@ export default function HeroSection() {
 						src={grainImage}
 						alt="Grain texture"
 						className="object-cover"
-						loading="lazy"
-						decoding="async"
-						placeholder="blur"
+						loading="eager"
+						decoding="sync"
+						placeholder="empty"
 						fill
-						sizes="100vw"
+						sizes="(max-width: 768px) 174px, 100vw"
+						quality={20}
+						preload={true}
 					/>
 				</div>
 				{/* orbit */}

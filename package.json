@@ -14,7 +14,7 @@
     "lint:fix": "biome check --write .",
     "type-check": "tsc --noEmit",
     "build:analyze": "ANALYZE=true bun run build",
-    "preview": "NODE_ENV=production bun --bun run build && bun --bun run start",
+    "preview": "NODE_ENV=production bun --bun run build && NODE_ENV=production bun --bun run start",
     "db:seed": "tsx prisma/seed.ts",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push",

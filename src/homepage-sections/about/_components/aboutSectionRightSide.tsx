@@ -14,10 +14,10 @@ export default function AboutSectionRightSide() {
 							src={profilePicture}
 							alt="About me"
 							className="object-contain p-4"
-							width={1920}
-							height={1080}
+							width={256}
+							height={256}
 							loading="lazy"
-							quality={40}
+							quality={85}
 							sizes="(max-width: 768px) 256px, 256px"
 						/>
 					</div>

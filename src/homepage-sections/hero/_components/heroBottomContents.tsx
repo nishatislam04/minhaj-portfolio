@@ -13,8 +13,8 @@ export default function HeroBottomContents() {
 					src={memojiImage}
 					className="size-[100px]"
 					alt="Person peeking behind from computer"
-					width={100}
-					height={100}
+					width={128}
+					height={128}
 					fetchPriority="high"
 					priority
 					sizes="(max-width: 768px) 100px, 100px"

@@ -230,6 +230,7 @@ export default function ToolboxRow({ category, index }: ToolboxRowProps) {
 											unoptimized
 											decoding="async"
 											loading="lazy"
+											sizes="(max-width: 768px) 69px, 48px"
 										/>
 									) : (
 										(() => {

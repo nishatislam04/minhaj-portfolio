@@ -121,7 +121,10 @@ export function ProjectCard({
 							fill
 							className="object-contain object-top"
 							priority={project.coverImage?.priority}
-							sizes="(min-width: 1024px) 50vw, 100vw"
+							width={project.coverImage?.width || 708}
+							height={project.coverImage?.height || 384}
+							// sizes="(min-width: 1024px) 50vw, 100vw"
+							sizes="(max-width: 768px) 665px, 100vw"
 						/>
 						<div className="absolute inset-0 bg-linear-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -224,6 +227,8 @@ export function ProjectCard({
 									? "object-cover object-top"
 									: "object-cover object-top"
 							}
+							width={project.coverImage?.width || 708}
+							height={project.coverImage?.height || 384}
 							sizes="(min-width: 1024px) 66vw, (min-width: 768px) 50vw, 100vw"
 						/>
 						<div className="absolute inset-0 bg-linear-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -318,6 +323,8 @@ export function ProjectCard({
 									? "object-contain object-top"
 									: "object-cover object-top"
 						}
+						width={project.coverImage?.width || 708}
+						height={project.coverImage?.height || 384}
 						sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
 					/>
 					<div className="absolute inset-0 bg-linear-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
