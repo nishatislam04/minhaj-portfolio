@@ -65,6 +65,7 @@ export interface Project {
 
 export interface ProjectGridProps {
 	projects: Project[];
+	clientProjects?: Project[];
 	featuredProject?: Project;
 	showFeatured?: boolean;
 	layout?: "grid" | "masonry" | "bento";

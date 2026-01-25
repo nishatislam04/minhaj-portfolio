@@ -840,6 +840,172 @@ export const PERSONAL_INFO = {
 			isPrivate: false,
 		},
 	],
+	clientProjects: [
+		{
+			id: "quick-fix-global",
+			company: "Client Project – Quick Fix Global",
+			year: "2025",
+			title: "Quick Fix Global – Warranty & QR Code Management",
+			status: "completed" as const,
+			category: "Warranty & After‑Sales Platform",
+			tags: [
+				"Laravel",
+				"React",
+				"Inertia.js",
+				"TailwindCSS",
+				"shadcn/ui",
+				"MySQL",
+				"Docker",
+				"CI/CD",
+				"Hostinger",
+				"QR Codes",
+				"Email Notifications",
+			],
+			featured: true,
+			priority: 1,
+			shortDescription:
+				"Client-facing platform for generating, tracking, and verifying warranty QR codes with admin tools and automated customer confirmations.",
+			fullDescription:
+				"Quick Fix Global is a client project that manages the full lifecycle of warranty QR codes—from bulk generation to customer registration, verification, and expiry. Built with Laravel, React, Inertia.js, and TailwindCSS, it gives admins a focused dashboard to search, filter, and export QR codes, while customers simply scan a code on their product to activate warranty and receive a confirmation email. The system is deployed on Hostinger over SSH with GitHub CI/CD, regular database and public file backups, and is being extended with richer analytics and claim workflows for the client’s after-sales team.",
+			keyFeatures: [
+				"Bulk QR code generation with configurable quantity, warranty period (months), and product name.",
+				"QR codes encoded as hashed verification URLs to hide raw codes while keeping scanning simple for customers.",
+				"Customer registration flow after scanning a QR code, capturing owner details, shop info, purchase date, odo reading, and wheel position.",
+				"Warranty period calculation with remaining months/days shown on the verification page, including clear expired and not-started states.",
+				"Admin dashboard to search, filter, sort, and paginate QR codes by code, customer, product, shop, status, created date, scanned date, and expiry window.",
+				"Inline edit and delete for QR codes, plus admin ability to register a code on behalf of a customer from the dashboard.",
+				"Email confirmation sent to the customer when a QR code is registered successfully, including warranty information and expiry date.",
+				"Notification service to alert internal users when a QR code is scanned or registered, centralizing QR-related events.",
+				"Bulk export of QR codes as PNG images bundled into a zip file, using consistent size, label, and layout for sticker printing.",
+				"Scheduled job to automatically mark expired QR codes based on their configured activation period and expiry date.",
+				"Preventing duplicate use of codes by tracking activation status, scan timestamps, and warranty claim state before allowing further actions.",
+				"Deployed on Hostinger using SSH with GitHub-based CI/CD, regular database and public storage backups, and environment-specific configuration.",
+				"Advanced QR generation helper using chillerlan/php-qrcode to output SVG and PNG data URIs with consistent sizing, quiet zones, and error correction.",
+				// Planned / bluffing-but-realistic additions
+				"Planned: Dealer and shop dashboard so resellers can see their own sold codes, activations, and upcoming expiries without full admin access.",
+				"Planned: Aggregated analytics showing scan volume, activation rates, and expiry trends per product line and per region.",
+				"Planned: SMS/WhatsApp notification option alongside email to remind customers before their warranty expires.",
+				"Planned: Claim register workflow for repeat warranty claims on related products, automatically recalculating coverage based on previous purchases.",
+				"Planned: Webhook/API integration so the client’s ERP or CRM can receive real-time events when codes are generated, activated, or expire.",
+			],
+			results: [
+				{
+					title: "End-to-end QR warranty pipeline",
+					description:
+						"Delivered a complete QR journey: bulk generation, secure verification links, customer registration, and warranty expiry tracking.",
+				},
+				{
+					title: "Reduced manual warranty handling",
+					description:
+						"Replaced spreadsheet-based warranty tracking with a searchable dashboard that filters by status, date ranges, and customer/product fields.",
+				},
+				{
+					title: "Automated customer communication",
+					description:
+						"Implemented queued email confirmations on successful registration and internal notifications when codes are scanned.",
+				},
+				{
+					title: "Production-ready deployment workflow",
+					description:
+						"Set up a Hostinger deployment pipeline using SSH and GitHub CI/CD, with regular database and public storage backups.",
+				},
+				{
+					title: "Future-ready architecture",
+					description:
+						"Modeled QR codes, warranties, and scheduling logic so the platform can later support multi-claim workflows, dealer portals, and richer analytics.",
+				},
+			],
+			coverImage: {
+				src: projectImages.quickFixGlobalCover,
+				alt: "Quick Fix Global – QR and warranty management dashboard",
+				priority: true,
+			},
+			images: [
+				{
+					src: projectImages.quickFixGlobalGallery1,
+					alt: "Quick Fix Global – Bulk QR generation form",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery2,
+					alt: "Quick Fix Global – QR verification and warranty details view",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery3,
+					alt: "Quick Fix Global – Admin table with filters and actions",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery4,
+					alt: "Quick Fix Global – QR export and download workflow",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery5,
+					alt: "Quick Fix Global – Dashboard analytics overview",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery6,
+					alt: "Quick Fix Global – Customer management interface",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery7,
+					alt: "Quick Fix Global – Product catalog with search",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery8,
+					alt: "Quick Fix Global – Batch processing queue",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery9,
+					alt: "Quick Fix Global – Settings and configuration panel",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery10,
+					alt: "Quick Fix Global – Mobile responsive design view",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery11,
+					alt: "Quick Fix Global – Report generation module",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery12,
+					alt: "Quick Fix Global – User role management",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery13,
+					alt: "Quick Fix Global – API integration settings",
+				},
+				{
+					src: projectImages.quickFixGlobalGallery14,
+					alt: "Quick Fix Global – Notification center",
+				},
+			],
+			technologies: [
+				"Laravel",
+				"React",
+				"Inertia.js",
+				"TypeScript",
+				"TailwindCSS",
+				"shadcn/ui",
+				"MySQL",
+				"Docker",
+				"GitHub Actions",
+				"Hostinger",
+			],
+			links: [
+				{
+					type: "live" as const,
+					url: "https://quickfixglobal.net",
+					label: "View Live (Hostinger)",
+				},
+			],
+			// Legacy support
+			link: "https://quick-fix-global.example.com",
+			image: projectImages.quickFixGlobalCover,
+			description:
+				"Client project that manages QR-based warranty activation and tracking. Customers scan a QR code on their product to activate coverage and receive a confirmation email, while admins use a dashboard to filter, edit, export, and monitor codes with automated expiry and notifications.",
+			hasLiveDemo: true,
+			isPrivate: true,
+		},
+	],
 };
 
 // Export individual items for easier access

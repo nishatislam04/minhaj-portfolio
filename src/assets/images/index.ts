@@ -31,6 +31,23 @@ import organizationGallery3 from "./projects/organization-management-system/gall
 import organizationGallery4 from "./projects/organization-management-system/gallery-4.png";
 import organizationGallery5 from "./projects/organization-management-system/gallery-5.png";
 import organizationGallery6 from "./projects/organization-management-system/gallery-6.png";
+// quick fix global
+import quickFixGlobalCover from "./projects/quick-fix-global/coverPhoto.png";
+import quickFixGlobalGallery1 from "./projects/quick-fix-global/gallery-1.png";
+import quickFixGlobalGallery2 from "./projects/quick-fix-global/gallery-2.png";
+import quickFixGlobalGallery3 from "./projects/quick-fix-global/gallery-3.png";
+import quickFixGlobalGallery4 from "./projects/quick-fix-global/gallery-4.png";
+import quickFixGlobalGallery5 from "./projects/quick-fix-global/gallery-5.png";
+import quickFixGlobalGallery6 from "./projects/quick-fix-global/gallery-6.png";
+import quickFixGlobalGallery7 from "./projects/quick-fix-global/gallery-7.png";
+import quickFixGlobalGallery8 from "./projects/quick-fix-global/gallery-8.png";
+import quickFixGlobalGallery9 from "./projects/quick-fix-global/gallery-9.png";
+import quickFixGlobalGallery10 from "./projects/quick-fix-global/gallery-10.png";
+import quickFixGlobalGallery11 from "./projects/quick-fix-global/gallery-11.png";
+import quickFixGlobalGallery12 from "./projects/quick-fix-global/gallery-12.png";
+import quickFixGlobalGallery13 from "./projects/quick-fix-global/gallery-13.png";
+import quickFixGlobalGallery14 from "./projects/quick-fix-global/gallery-14.png";
+
 // team-docs project images
 import teamDocsCover from "./projects/team-docs/coverPhoto.png";
 import teamDocsGallery1 from "./projects/team-docs/gallery-1.png";
@@ -81,6 +98,22 @@ export const projectImages = {
 	bloggishGallery5,
 	bloggishGallery6,
 	bloggishGallery7,
+	// quick fix global
+	quickFixGlobalCover,
+	quickFixGlobalGallery1,
+	quickFixGlobalGallery2,
+	quickFixGlobalGallery3,
+	quickFixGlobalGallery4,
+	quickFixGlobalGallery5,
+	quickFixGlobalGallery6,
+	quickFixGlobalGallery7,
+	quickFixGlobalGallery8,
+	quickFixGlobalGallery9,
+	quickFixGlobalGallery10,
+	quickFixGlobalGallery11,
+	quickFixGlobalGallery12,
+	quickFixGlobalGallery13,
+	quickFixGlobalGallery14,
 };
 
 export const memojiImages = {

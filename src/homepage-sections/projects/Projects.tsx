@@ -39,6 +39,36 @@ export default function ProjectsSection() {
 		}),
 	);
 
+	const clientProjects: Project[] = (PERSONAL_INFO.clientProjects || []).map(
+		(project) => ({
+			...project,
+			slug: project.id,
+			coverImage: project.coverImage || {
+				src: project.image || "",
+				alt: `${project.title} Screenshot`,
+				priority: project.featured,
+			},
+			links:
+				project.links ||
+				(project.link && project.link !== "#"
+					? [
+							{
+								type: "live" as const,
+								url: project.link,
+								label: "View Project",
+							},
+						]
+					: []),
+			shortDescription: project.shortDescription || project.description || "",
+			keyFeatures: project.keyFeatures || [],
+			tags: project.tags || [],
+			featured: project.featured ?? false,
+			priority: project.priority || 1,
+			status: project.status || ("completed" as const),
+			category: project.category || "Client Project",
+		}),
+	);
+
 	return (
 		<Section
 			id="projects"
@@ -48,7 +78,11 @@ export default function ProjectsSection() {
 			<div className="relative z-10">
 				<ProjectHeader />
 
-				<ProjectListingShell projects={projects} showFeatured={true} />
+				<ProjectListingShell
+					projects={projects}
+					clientProjects={clientProjects}
+					showFeatured={true}
+				/>
 
 				<ProjectCTA />
 			</div>

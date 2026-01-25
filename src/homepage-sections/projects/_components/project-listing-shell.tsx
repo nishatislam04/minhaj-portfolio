@@ -14,10 +14,18 @@ const ProjectGrid = dynamic(
 
 export function ProjectListingShell({
 	projects,
+	clientProjects,
 	showFeatured,
 }: {
 	projects: Project[];
+	clientProjects?: Project[];
 	showFeatured?: boolean;
 }) {
-	return <ProjectGrid projects={projects} showFeatured={showFeatured} />;
+	return (
+		<ProjectGrid
+			projects={projects}
+			clientProjects={clientProjects}
+			showFeatured={showFeatured}
+		/>
+	);
 }
