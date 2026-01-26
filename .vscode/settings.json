@@ -12,7 +12,6 @@
   "[prisma]": {
     "editor.defaultFormatter": "Prisma.prisma"
   },
-  // the main settings pasted here. donno if it will work or not
   "editor.minimap.enabled": false,
   "editor.fontFamily": "FiraCode Nerd Font Mono",
   "editor.lineHeight": 2.5,
@@ -72,10 +71,6 @@
   "workbench.editor.scrollToSwitchTabs": true,
   "workbench.editor.splitSizing": "distribute",
   "workbench.editor.wrapTabs": true,
-  "emmet.excludeLanguages": [
-    "markdown",
-    "php"
-  ],
   "[json]": {
     "editor.defaultFormatter": "vscode.json-language-features"
   },
@@ -108,10 +103,21 @@
     "**/.trunk/*notifications/": true,
     "**/.trunk/*out/": true,
     "**/.trunk/*plugins/": true,
-    "**/node_modules/**": true,
+    "node_modules/**": true,
     "**/public/**": true,
     "**/old-reference": true,
-    "**/old-reference/**": true
+    "**/old-reference/**": true,
+    "**/assets/**": true,
+    ".git/objects": true,
+    ".git/subtree-cache": true,
+    "dist": true,
+    "build": true,
+    ".vscode": true,
+    "coverage": true,
+    "__generated__": true,
+    "tmp": true,
+    ".cache": true,
+    "src/generated/**": true
   },
   "editor.suggest.snippetsPreventQuickSuggestions": true,
   "editor.inlineSuggest.showToolbar": "never",
@@ -191,9 +197,6 @@
   "editor.multiCursorPaste": "full",
   "editor.suggest.preview": true,
   "terminal.integrated.suggest.enabled": true,
-  "emmet.showAbbreviationSuggestions": false,
-  "emmet.showExpandedAbbreviation": "never",
-  "emmet.optimizeStylesheetParsing": false,
   "workbench.editor.enablePreview": false,
   "html.format.indentHandlebars": true,
   "html.format.indentInnerHtml": true,
@@ -260,15 +263,29 @@
   "editor.codeLensFontFamily": "FiraCode Nerd Font Mono",
   "workbench.auxiliaryActivityBar.location": "bottom",
   "editor.mouseWheelScrollSensitivity": 3,
-  "workbench.colorTheme": "One Dark Pro",
+  "workbench.colorTheme": "Two Monokai Darker",
   "workbench.layoutControl.enabled": false,
   "workbench.navigationControl.enabled": false,
   "window.commandCenter": false,
   "search.exclude": {
-    "**/old-reference": true,
-    "**/old-reference/**": true
+    "**/old-reference/**": true,
+    "node_modules": true,
+    ".next": true,
+    ".vscode": true,
+    "src/generated": true,
+    "dist": true,
+    "build": true,
+    "public": true
   },
   "files.associations": {
     "*.css": "tailwindcss"
   },
+  "typescript.tsserver.log": "off",
+  "typescript.disableAutomaticTypeAcquisition": true,
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+  "breadcrumbs.enabled": false,
+  "editor.codeLens": false, // i donno what is this
+  "git.autorefresh": false,
+  "git.autofetchPeriod": 0,
+  "git.autofetch": false,
 }
