@@ -12,7 +12,7 @@ export default async function UserInfoPage(): Promise<ReactElement> {
 		return <UserInfoEdit user={userAlredyExist.data} />;
 
 	return (
-		<AdminPageShell title="User Create Management" description="">
+		<AdminPageShell title="User Create Management">
 			<UserInfoCreate />
 		</AdminPageShell>
 	);

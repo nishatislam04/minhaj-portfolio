@@ -11,11 +11,12 @@ const buttonVariants = cva(
 			variant: {
 				default:
 					"bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg hover:shadow-emerald-500/25",
-				destructive: "bg-red-500 hover:bg-red-600 text-white",
+				destructive:
+					"bg-red-500 hover:bg-red-600 text-white focus:ring-red-500",
 				outline:
-					"border-2 border-gray-300/40 bg-gray-900 shadow-xs hover:bg-gray-800 hover:text-white",
+					"border-2 border-gray-300/40 bg-gray-900 shadow-xs hover:bg-gray-800 hover:text-white focus:ring-gray-500",
 				secondary:
-					"bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/30",
+					"bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/30 focus:ring-white-500",
 				ghost: "text-gray-300 hover:text-white hover:bg-white/5",
 				link: "text-primary underline-offset-4 hover:underline",
 			},

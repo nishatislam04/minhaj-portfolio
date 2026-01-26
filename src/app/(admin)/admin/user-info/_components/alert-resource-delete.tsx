@@ -28,7 +28,12 @@ export default function AlertResourceDelete({
 		<>
 			<AlertDialog>
 				<AlertDialogTrigger asChild>
-					<Button type="button" variant="destructive" size="lg">
+					<Button
+						type="button"
+						variant="destructive"
+						size="lg"
+						className="cursor-pointer focus:outline-red-400"
+					>
 						<Trash2 />
 						Delete Me
 					</Button>

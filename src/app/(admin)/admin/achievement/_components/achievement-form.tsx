@@ -121,10 +121,10 @@ export default function AchievementForm({ items }: AchievementFormProps) {
 					{fieldArray.fields.map((fieldItem, index) => (
 						<div
 							key={fieldItem.id}
-							className="rounded-2xl border border-white/5 bg-gray-900/60 p-4 space-y-4"
+							className="space-y-4 rounded-2xl border border-white/5 bg-gray-900/60 p-4"
 						>
 							<div className="flex items-start justify-between gap-4">
-								<div className="flex-1 grid gap-4 md:grid-cols-3">
+								<div className="grid flex-1 gap-4 md:grid-cols-3">
 									<Controller
 										name={`items.${index}.number`}
 										control={form.control}

@@ -20,14 +20,15 @@ export default function AlertEmailCheck({
 			<AlertDialogTrigger asChild>
 				<Button
 					type="button"
-					className="text-sm text-emerald-400 hover:text-emerald-300 underline -ml-4 mt-2"
+					variant="link"
+					className="mt-2 -ml-4 cursor-pointer text-emerald-400 text-sm"
 				>
 					click here to get the password
 				</Button>
 			</AlertDialogTrigger>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle className="text-xl font-semibold text-white">
+					<AlertDialogTitle className="font-semibold text-white text-xl">
 						Alert
 					</AlertDialogTitle>
 					<AlertDialogDescription className="text-gray-300">
@@ -35,10 +36,10 @@ export default function AlertEmailCheck({
 						Alease check
 					</AlertDialogDescription>
 				</AlertDialogHeader>
-				<AlertDialogFooter className="p-6 flex items-center justify-end">
+				<AlertDialogFooter className="flex items-center justify-end p-6">
 					<AlertDialogAction
 						onClick={() => onOpenChange(false)}
-						className="bg-gray-600 cursor-pointer"
+						className="cursor-pointer bg-gray-600"
 					>
 						OK
 					</AlertDialogAction>

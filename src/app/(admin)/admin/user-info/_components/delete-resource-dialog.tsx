@@ -66,7 +66,7 @@ export default function DeleteResourceDialog({
 			{children && <DialogTrigger asChild>{children}</DialogTrigger>}
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle className="text-xl font-semibold text-white">
+					<DialogTitle className="font-semibold text-white text-xl">
 						Please provide delete resource password below
 					</DialogTitle>
 					<DialogDescription className="text-gray-300">
@@ -89,7 +89,7 @@ export default function DeleteResourceDialog({
 							/>
 						)}
 					/>
-					<div className="flex items-center justify-end gap-3">
+					<div className="mt-4 flex items-center justify-end gap-3">
 						<Button
 							type="button"
 							className="bg-gray-800 hover:bg-gray-700"
@@ -100,8 +100,9 @@ export default function DeleteResourceDialog({
 						<FormSubmitButton
 							isSubmitting={form.formState.isSubmitting}
 							isDirty={form.formState.isDirty}
-							label="delete"
+							label="Delete"
 							labelChange="deleting"
+							className="px-6 py-2"
 						/>
 					</div>
 				</form>

@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
 export default function FormSubmitButton({
@@ -5,14 +6,20 @@ export default function FormSubmitButton({
 	isDirty,
 	label = "save",
 	labelChange = "Saving...",
+	className = "",
 }: {
 	isSubmitting: boolean;
 	isDirty: boolean;
 	label?: string;
 	labelChange?: string;
+	className?: string;
 }) {
 	return (
-		<Button type="submit" disabled={isSubmitting || !isDirty}>
+		<Button
+			className={cn("cursor-pointer px-18 py-6", className)}
+			type="submit"
+			disabled={isSubmitting || !isDirty}
+		>
 			{isSubmitting ? labelChange : label}
 		</Button>
 	);

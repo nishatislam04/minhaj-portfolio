@@ -23,14 +23,14 @@ export default function FormInput({
 	return (
 		<Field className={className} data-invalid={fieldState.invalid}>
 			<FieldLabel
-				className={labelClassName ?? "text-lg text-gray-300/90 -mb-1"}
+				className={labelClassName ?? "-mb-1 text-gray-300/90 text-lg"}
 				htmlFor={field.name}
 			>
 				{label}
 			</FieldLabel>
 			{description ? (
 				<FieldDescription
-					className={descriptionClassName ?? "text-sm text-gray-400"}
+					className={descriptionClassName ?? "text-gray-400 text-sm"}
 				>
 					{description}
 				</FieldDescription>
@@ -43,10 +43,11 @@ export default function FormInput({
 				onChange={field.onChange}
 				onBlur={field.onBlur}
 				name={field.name}
+				suppressHydrationWarning
 			/>
 			{fieldState.invalid && fieldState.error && (
 				<FieldError
-					className={errorClassName ?? "text-red-500 -mt-1"}
+					className={errorClassName ?? "text-red-500"}
 					errors={[fieldState.error]}
 				/>
 			)}

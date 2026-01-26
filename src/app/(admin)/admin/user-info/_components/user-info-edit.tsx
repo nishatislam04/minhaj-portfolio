@@ -5,9 +5,9 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
 import { updateUserInfoForm } from "@/actions/user-info-form-actions";
-import { Button } from "@/components/ui/button";
 import FormInput from "@/components/form/form-input";
 import FormTextArea from "@/components/form/form-textarea";
+import { Button } from "@/components/ui/button";
 import {
 	Field,
 	FieldDescription,
@@ -91,8 +91,8 @@ export default function UserInfoEdit({ user }: UserInfoEditProps) {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex justify-between items-center mb-8">
-				<h2 className="text-3xl font-semibold text-emerald-300/90 capitalize self-center h-full">
+			<div className="mb-8 flex items-center justify-between">
+				<h2 className="h-full self-center font-semibold text-3xl text-emerald-300/90 capitalize">
 					User Edit Management
 				</h2>
 

@@ -35,7 +35,7 @@ export interface FormInputProps extends BaseFormFieldProps {
 export interface FormTextareaProps extends BaseFormFieldProps {
 	textareaProps?: Omit<
 		React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-		"name" | "value" | "onChange" | "onBlur" | "id"
+		"name" | "value" | "onChange" | "onBlur" | "id" | "rows"
 	>;
 }
 

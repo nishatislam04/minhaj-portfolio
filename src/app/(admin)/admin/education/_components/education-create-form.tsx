@@ -5,21 +5,12 @@ import { Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
-
 import { createEducation } from "@/actions/education-actions";
 import FormInput from "@/components/form/form-input";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
 import { Button } from "@/components/ui/button";
-import {
-	Field,
-	FieldDescription,
-	FieldError,
-	FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
 	type EducationFormInput,
 	EducationFormSchema,
@@ -216,8 +207,8 @@ export default function EducationCreateForm() {
 			<section className="space-y-4">
 				<div className="flex items-center justify-between">
 					<div>
-						<h3 className="text-lg font-semibold text-white">Highlights</h3>
-						<p className="text-sm text-gray-400">
+						<h3 className="font-semibold text-lg text-white">Highlights</h3>
+						<p className="text-gray-400 text-sm">
 							Bullet points rendered underneath the card. Add concrete wins or
 							focus areas.
 						</p>

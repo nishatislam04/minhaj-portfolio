@@ -1,5 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -8,18 +9,10 @@ import FormInput from "@/components/form/form-input";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
-import { Button } from "@/components/ui/button";
-import {
-	Field,
-	FieldDescription,
-	FieldError,
-	FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { UserInfoFormSchema } from "@/schema/user-info-form-schema";
 
 export default function UserInfoCreate() {
+	const router = useRouter();
 	const form = useForm<z.infer<typeof UserInfoFormSchema>>({
 		mode: "onBlur",
 		resolver: zodResolver(UserInfoFormSchema),
@@ -68,6 +61,7 @@ export default function UserInfoCreate() {
 		if (result.success) {
 			form.reset();
 			toast.success(result.data.message);
+			router.refresh();
 		}
 	}
 
