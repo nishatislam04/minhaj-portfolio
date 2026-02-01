@@ -1,6 +1,6 @@
 "use server";
 
-import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
+// import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
 
 import prisma from "@/lib/prisma";
 import {
@@ -34,9 +34,9 @@ async function getRootProfileId(): Promise<string> {
 export const getTapeWords = async (): Promise<
 	ActionValidationResult<TapeWordDTO[]>
 > => {
-	"use cache";
-	cacheTag("tape-word");
-	cacheLife("weeks");
+	// "use cache";
+	// cacheTag("tape-word");
+	// cacheLife("weeks");
 
 	try {
 		const profileId = await getRootProfileId();
@@ -162,8 +162,8 @@ export const upsertTapeWords = async (
 			}
 		});
 
-		updateTag("tape-word");
-		revalidateTag("tape-word", "max");
+		// updateTag("tape-word");
+		// revalidateTag("tape-word", "max");
 
 		return {
 			success: true,

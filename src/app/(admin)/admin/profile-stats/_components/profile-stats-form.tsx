@@ -9,8 +9,7 @@ import { createProfileStats } from "@/actions/profile-stats-actions";
 import FormInput from "@/components/form/form-input";
 import FormResetButton from "@/components/form/form-reset-button";
 import FormSubmitButton from "@/components/form/form-submit-button";
-import { Button } from "@/components/ui/button";
-import { FieldError } from "@/components/ui/field";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type ProfileStatsFormInput,
 	ProfileStatsFormSchema,
@@ -39,37 +38,26 @@ export default function ProfileStatsForm({ stats }: ProfileStatsFormProps) {
 		resolver: zodResolver(ProfileStatsFormSchema),
 	});
 
-	async function onSubmit(data: z.infer<typeof ProfileStatsFormSchema>) {
-		const result = await createProfileStats(data);
-
-		if (!result.success) {
-			if (result.type === "validation") {
-				Object.entries(result.fieldErrors).forEach(([field, messages]) => {
-					form.setError(field as keyof ProfileStatsFormInput, {
-						message: messages.join(", "),
-					});
-				});
-			}
-
-			if (result.type === "server-error") {
-				form.setError("root", {
-					message: result.message,
-				});
-			}
-
-			return;
-		}
-
-		form.reset();
-		toast.success(result.data.message);
-		router.refresh();
-	}
-
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => createProfileStats(data),
+		resetOnSuccess: true,
+		onSuccess: (result, { router }) => {
+			toast.success(
+				result.data?.message ?? "Profile stats updated successfully",
+			);
+			router.refresh();
+		},
+		onError: (result) => {
+			toast.error(
+				result.data?.message ??
+					"An error occurred. Please try again later or contact support.",
+			);
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+		<form onSubmit={handleSubmit} className="space-y-8">
 			<Controller
 				name="experienceLabel"
 				control={form.control}
@@ -132,12 +120,12 @@ export default function ProfileStatsForm({ stats }: ProfileStatsFormProps) {
 			/>
 
 			{form.formState.errors.root && (
-				<p className="text-sm text-red-500">
+				<p className="text-red-500 text-sm">
 					{form.formState.errors.root.message}
 				</p>
 			)}
 
-			<div className="flex justify-end items-center gap-3 pt-4">
+			<div className="flex items-center justify-end gap-3 pt-4">
 				<FormResetButton
 					isSubmitting={isSubmitting}
 					isDirty={isDirty}

@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -8,14 +7,7 @@ import { updateUserInfoForm } from "@/actions/user-info-form-actions";
 import FormInput from "@/components/form/form-input";
 import FormTextArea from "@/components/form/form-textarea";
 import { Button } from "@/components/ui/button";
-import {
-	Field,
-	FieldDescription,
-	FieldError,
-	FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import useAdminForm from "@/hooks/use-admin-form";
 import { UserInfoUpdateSchema } from "@/schema/user-info-form-schema";
 import AlertResourceDelete from "./alert-resource-delete";
 
@@ -35,7 +27,6 @@ interface UserInfoEditProps {
 }
 
 export default function UserInfoEdit({ user }: UserInfoEditProps) {
-	const router = useRouter();
 	const form = useForm<z.infer<typeof UserInfoUpdateSchema>>({
 		mode: "onBlur",
 		resolver: zodResolver(UserInfoUpdateSchema),
@@ -53,41 +44,20 @@ export default function UserInfoEdit({ user }: UserInfoEditProps) {
 		},
 	});
 
-	async function onSubmit(data: z.infer<typeof UserInfoUpdateSchema>) {
-		const result = await updateUserInfoForm(data);
-		if (!result.success) {
-			if (result.type === "validation") {
-				// Set field errors from server validation
-				Object.entries(result.fieldErrors).forEach(([field, messages]) => {
-					form.setError(field as Parameters<typeof form.setError>[0], {
-						message: messages.join(", "),
-					});
-				});
-			}
-			if (result.type === "server-error" && result.error.field) {
-				form.setError(
-					result.error.field as keyof z.infer<typeof UserInfoUpdateSchema>,
-					{
-						message: result.message,
-					},
-				);
-			} else {
-				form.setError("root", {
-					message: result.message,
-				});
-			}
-		}
-
-		// success
-		if (result.success) {
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => updateUserInfoForm(data),
+		onSuccess: (result, { router }) => {
+			toast.success(result.data?.message ?? result.message);
 			router.refresh();
-			toast.success(result.data.message);
-		}
-	}
-
-	// Check if form has any validation errors
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
+		},
+		onError: (result) => {
+			form.setError("root", {
+				message:
+					result.message ?? "An error occurred while saving. Please try again.",
+			});
+		},
+	});
 
 	return (
 		<div className="space-y-6">
@@ -100,7 +70,7 @@ export default function UserInfoEdit({ user }: UserInfoEditProps) {
 				<AlertResourceDelete user={user} />
 			</div>
 
-			<form onSubmit={form.handleSubmit(onSubmit)}>
+			<form onSubmit={handleSubmit}>
 				<Controller
 					name="firstName"
 					control={form.control}

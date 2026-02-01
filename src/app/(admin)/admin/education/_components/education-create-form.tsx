@@ -11,6 +11,7 @@ import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
 import { Button } from "@/components/ui/button";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type EducationFormInput,
 	EducationFormSchema,
@@ -51,24 +52,23 @@ export default function EducationCreateForm() {
 		highlightArray.remove(index);
 	}
 
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
-
-	async function onSubmit(data: EducationFormInput) {
-		const result = await createEducation(data);
-
-		if (!result.success) {
-			form.setError("root", { message: result.message });
-			return;
-		}
-
-		form.reset(DEFAULT_VALUES);
-		toast.success(result.data.message);
-		router.refresh();
-	}
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => createEducation(data),
+		resetOnSuccess: true,
+		onSuccess: (result, { router }) => {
+			router.refresh();
+			toast.success(result.data?.message ?? "Education added successfully");
+		},
+		onError: (result, { form }) => {
+			form.setError("root", {
+				message: result.message ?? "Failed to add education",
+			});
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+		<form onSubmit={handleSubmit} className="space-y-8">
 			<div className="grid gap-6 md:grid-cols-2">
 				<Controller
 					name="institution"
@@ -112,7 +112,6 @@ export default function EducationCreateForm() {
 							field={field}
 							fieldState={fieldState}
 							label="Duration label"
-							description="Displayed badge text on the public timeline."
 							descriptionClassName="text-sm text-gray-400"
 							inputProps={{
 								placeholder: "2021 - 2024",
@@ -180,7 +179,6 @@ export default function EducationCreateForm() {
 							field={field}
 							fieldState={fieldState}
 							label="Sort order"
-							description="Lower numbers appear first in the public timeline."
 							descriptionClassName="text-sm text-gray-400"
 							inputProps={{ autoComplete: "off" }}
 						/>
@@ -197,7 +195,6 @@ export default function EducationCreateForm() {
 						fieldState={fieldState}
 						label="Program description (optional)"
 						textareaProps={{
-							rows: 4,
 							placeholder: "Share context about the program or achievements.",
 						}}
 					/>
@@ -243,7 +240,6 @@ export default function EducationCreateForm() {
 												label={`Highlight ${index + 1}`}
 												labelClassName="text-sm text-gray-300"
 												textareaProps={{
-													rows: 2,
 													placeholder: "Describe what you accomplished.",
 												}}
 												errorClassName="text-red-500 -mt-1"
@@ -268,8 +264,10 @@ export default function EducationCreateForm() {
 				</div>
 			</section>
 
-			<div className="grid grid-cols-3 items-center">
-				<FormServerError form={form} />
+			<div className="grid w-full grid-cols-3 items-center">
+				<div className="flex justify-start">
+					<FormServerError form={form} />
+				</div>
 
 				<div className="flex justify-center">
 					<FormSubmitButton isDirty={isDirty} isSubmitting={isSubmitting} />

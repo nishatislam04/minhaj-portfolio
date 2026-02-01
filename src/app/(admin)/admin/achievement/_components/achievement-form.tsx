@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { upsertAchievements } from "@/actions/achievement-actions";
@@ -11,6 +10,7 @@ import FormResetButton from "@/components/form/form-reset-button";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import { Button } from "@/components/ui/button";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type AchievementsFormInput,
 	AchievementsFormSchema,
@@ -46,8 +46,6 @@ function buildDefaults(items: AchievementEntry[]): AchievementsFormInput {
 }
 
 export default function AchievementForm({ items }: AchievementFormProps) {
-	const router = useRouter();
-
 	const form = useForm<AchievementsFormInput>({
 		mode: "onBlur",
 		resolver: zodResolver(AchievementsFormSchema),
@@ -75,34 +73,23 @@ export default function AchievementForm({ items }: AchievementFormProps) {
 		});
 	}
 
-	async function onSubmit(data: AchievementsFormInput) {
-		const result = await upsertAchievements(data);
-
-		if (!result.success) {
-			if (result.type === "validation") {
-				form.setError("root", {
-					message: result.message,
-				});
-			}
-
-			if (result.type === "server-error") {
-				form.setError("root", {
-					message: result.message,
-				});
-			}
-
-			return;
-		}
-
-		toast.success(result.data.message);
-		router.refresh();
-	}
-
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => upsertAchievements(data),
+		resetOnSuccess: true,
+		onSuccess: (result, { router }) => {
+			toast.success(
+				result.data?.message ?? "Achievements updated successfully",
+			);
+			router.refresh();
+		},
+		onError: (result) => {
+			toast.error(result.data?.message ?? "Failed to update achievements");
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+		<form onSubmit={handleSubmit} className="space-y-8">
 			<section className="space-y-4">
 				<div className="flex items-center justify-end">
 					<Button

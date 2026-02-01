@@ -1,6 +1,6 @@
 "use server";
 
-import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
+// import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
 
 import prisma from "@/lib/prisma";
 import {
@@ -59,9 +59,9 @@ function normalizeHighlights(json: unknown): { value: string }[] {
 export const getEducation = async (): Promise<
 	ActionValidationResult<EducationDTO | null>
 > => {
-	"use cache";
-	cacheTag("education");
-	cacheLife("weeks");
+	// "use cache";
+	// cacheTag("education");
+	// cacheLife("weeks");
 
 	try {
 		const profileId = await getRootProfileId();
@@ -159,7 +159,7 @@ export const createEducation = async (
 			},
 		});
 
-		revalidateTag("education", "max");
+		// revalidateTag("education", "max");
 
 		return {
 			success: true,
@@ -196,7 +196,7 @@ export const updateEducation = async (
 			},
 		});
 
-		updateTag("education");
+		// updateTag("education");
 
 		return {
 			success: true,

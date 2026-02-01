@@ -1,7 +1,7 @@
 "use server";
 
 import { put } from "@vercel/blob";
-import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
+// import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import {
@@ -106,9 +106,9 @@ function normalizeTechnologies(json: unknown): WorkExperienceTechnology[] {
 export const getWorkExperiences = async (): Promise<
 	ActionValidationResult<WorkExperienceDTO[]>
 > => {
-	"use cache";
-	cacheTag("work-experience");
-	cacheLife("weeks");
+	// "use cache";
+	// cacheTag("work-experience");
+	// cacheLife("weeks");
 
 	try {
 		const profileId = await getRootProfileId();
@@ -236,7 +236,7 @@ export const createWorkExperience = async (
 			},
 		});
 
-		revalidateTag("work-experience", "max");
+		// revalidateTag("work-experience", "max");
 
 		return {
 			success: true,
@@ -336,7 +336,7 @@ export const updateWorkExperience = async (
 			},
 		});
 
-		updateTag("work-experience");
+		// updateTag("work-experience");
 
 		return {
 			success: true,
@@ -369,7 +369,7 @@ export const deleteWorkExperience = async (
 ): Promise<ActionValidationResult<WorkExperienceMutationResult>> => {
 	try {
 		await prisma.workExperience.delete({ where: { id } });
-		updateTag("work-experience");
+		// updateTag("work-experience");
 
 		return {
 			success: true,

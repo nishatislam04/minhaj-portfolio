@@ -8,7 +8,7 @@ export default function CreateWorkExperiencePage() {
 			description="Add a new work experience entry to your professional timeline."
 		>
 			<div className="space-y-8">
-				<p className="text-sm text-gray-400 max-w-2xl">
+				<p className="max-w-2xl text-gray-400 text-sm">
 					Create your first work experience entry. You can add achievements and
 					technologies now, and support for multiple entries will come later
 					without changing this UI.

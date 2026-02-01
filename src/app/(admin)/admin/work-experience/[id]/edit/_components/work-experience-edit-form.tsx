@@ -19,6 +19,7 @@ import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
 import { Button } from "@/components/ui/button";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type WorkExperienceFormInput,
 	WorkExperienceFormSchema,
@@ -93,28 +94,27 @@ export function WorkExperienceEditForm({
 		control: form.control,
 	});
 
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
-
-	async function onSubmit(data: WorkExperienceFormInput) {
-		const result = await updateWorkExperience(experience.id, data);
-
-		if (!result.success) {
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => updateWorkExperience(experience.id, data),
+		onSuccess: (result, { router }) => {
+			router.refresh();
+			toast.success(
+				result.data?.message ?? "Work experience updated successfully",
+			);
+		},
+		onError: (result, { form }) => {
 			form.setError("root", {
-				message: result.message,
+				message: result.message ?? "Failed to update work experience",
 			});
-			return;
-		}
-
-		router.push("/admin/work-experience");
-		toast.success(result.data.message);
-	}
+		},
+	});
 
 	return (
 		<div className="space-y-6">
 			{/* Header with title and delete action */}
-			<div className="flex items-center justify-between mb-4">
-				<h2 className="text-2xl font-semibold text-emerald-300/90">
+			<div className="mb-4 flex items-center justify-between">
+				<h2 className="font-semibold text-2xl text-emerald-300/90">
 					Edit work experience
 				</h2>
 
@@ -122,7 +122,7 @@ export function WorkExperienceEditForm({
 			</div>
 
 			{/* Main edit form */}
-			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+			<form onSubmit={handleSubmit} className="space-y-8">
 				<div className="grid gap-6 md:grid-cols-2">
 					{/* Company */}
 					<Controller
@@ -244,7 +244,6 @@ export function WorkExperienceEditForm({
 							className="mb-4"
 							textareaProps={{
 								placeholder: "Describe your responsibilities and impact.",
-								rows: 4,
 							}}
 						/>
 					)}
@@ -285,7 +284,7 @@ export function WorkExperienceEditForm({
 				{/* Achievements */}
 				<section className="space-y-4">
 					<div className="flex items-center justify-between">
-						<h3 className="text-lg font-semibold text-gray-100">
+						<h3 className="font-semibold text-gray-100 text-lg">
 							Key achievements
 						</h3>
 						<Button
@@ -297,7 +296,7 @@ export function WorkExperienceEditForm({
 							Add achievement
 						</Button>
 					</div>
-					<p className="text-sm text-gray-400">
+					<p className="text-gray-400 text-sm">
 						Each achievement is rendered as a separate bullet in the public
 						section. You can add as many as you need.
 					</p>
@@ -317,7 +316,6 @@ export function WorkExperienceEditForm({
 												fieldState={fieldState}
 												label={`Achievement ${index + 1}`}
 												textareaProps={{
-													rows: 2,
 													placeholder:
 														"Describe a concrete result or highlight.",
 												}}
@@ -344,7 +342,7 @@ export function WorkExperienceEditForm({
 				{/* Technologies */}
 				<section className="space-y-4">
 					<div className="flex items-center justify-between">
-						<h3 className="text-lg font-semibold text-gray-100">
+						<h3 className="font-semibold text-gray-100 text-lg">
 							Technologies
 						</h3>
 						<Button
@@ -362,7 +360,7 @@ export function WorkExperienceEditForm({
 							Add technology
 						</Button>
 					</div>
-					<p className="text-sm text-gray-400">
+					<p className="text-gray-400 text-sm">
 						Each technology can optionally have an icon upload. Icons are stored
 						in Vercel Blob and referenced by URL in the database.
 					</p>
@@ -372,7 +370,7 @@ export function WorkExperienceEditForm({
 							<div
 								// eslint-disable-next-line react/no-array-index-key
 								key={fieldItem.id}
-								className="rounded-2xl border border-white/5 bg-gray-900/60 p-4 space-y-3"
+								className="space-y-3 rounded-2xl border border-white/5 bg-gray-900/60 p-4"
 							>
 								<div className="flex items-start gap-3">
 									<div className="flex-1 space-y-2">
@@ -402,7 +400,7 @@ export function WorkExperienceEditForm({
 											)}
 										/>
 										{form.watch(`technologies.${index}.existingIconUrl`) && (
-											<p className="text-xs text-gray-500">
+											<p className="text-gray-500 text-xs">
 												Existing icon will be kept unless a new file is
 												uploaded.
 											</p>
@@ -426,7 +424,7 @@ export function WorkExperienceEditForm({
 				</section>
 
 				{/* Root-level error and submit button */}
-				<div className="grid grid-cols-3 items-center w-full">
+				<div className="grid w-full grid-cols-3 items-center">
 					<div className="flex justify-start">
 						<FormServerError form={form} />
 					</div>

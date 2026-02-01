@@ -10,7 +10,7 @@ export default function FormServerError<T extends FieldValues = FieldValues>({
 }: FormServerErrorProps<T>) {
 	return (
 		form.formState.errors.root && (
-			<Field className="text-sm text-red-500" data-invalid>
+			<Field className="text-red-500 text-sm" data-invalid>
 				<FieldError errors={[form.formState.errors.root]} />
 			</Field>
 		)

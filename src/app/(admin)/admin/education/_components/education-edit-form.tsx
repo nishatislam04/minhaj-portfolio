@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type EducationFormInput,
 	EducationFormSchema,
@@ -68,23 +69,22 @@ export default function EducationEditForm({
 		highlightArray.remove(index);
 	}
 
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
-
-	async function onSubmit(data: EducationFormInput) {
-		const result = await updateEducation(education.id, data);
-
-		if (!result.success) {
-			form.setError("root", { message: result.message });
-			return;
-		}
-
-		toast.success(result.data.message);
-		router.refresh();
-	}
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => updateEducation(education.id, data),
+		onSuccess: (result, { router }) => {
+			router.refresh();
+			toast.success(result.data?.message ?? "Education updated successfully");
+		},
+		onError: (result, { form }) => {
+			form.setError("root", {
+				message: result.message ?? "Failed to update education",
+			});
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+		<form onSubmit={handleSubmit} className="space-y-8">
 			<div className="grid gap-6 md:grid-cols-2">
 				<Controller
 					name="institution"
@@ -211,7 +211,6 @@ export default function EducationEditForm({
 						fieldState={fieldState}
 						label="Program description (optional)"
 						textareaProps={{
-							rows: 4,
 							placeholder: "Share context about the program or achievements.",
 						}}
 					/>
@@ -221,8 +220,8 @@ export default function EducationEditForm({
 			<section className="space-y-4">
 				<div className="flex items-center justify-between">
 					<div>
-						<h3 className="text-lg font-semibold text-white">Highlights</h3>
-						<p className="text-sm text-gray-400">
+						<h3 className="font-semibold text-lg text-white">Highlights</h3>
+						<p className="text-gray-400 text-sm">
 							Bullet points rendered underneath the card. Update concrete wins
 							or focus areas.
 						</p>
@@ -256,7 +255,6 @@ export default function EducationEditForm({
 												fieldState={fieldState}
 												label={`Highlight ${index + 1}`}
 												textareaProps={{
-													rows: 2,
 													placeholder: "Describe what you accomplished.",
 												}}
 											/>
@@ -280,8 +278,10 @@ export default function EducationEditForm({
 				</div>
 			</section>
 
-			<div className="grid grid-cols-3 items-center">
-				<FormServerError form={form} />
+			<div className="grid w-full grid-cols-3 items-center">
+				<div className="flex justify-start">
+					<FormServerError form={form} />
+				</div>
 				<div className="flex justify-center">
 					<FormSubmitButton isSubmitting={isSubmitting} isDirty={isDirty} />
 				</div>

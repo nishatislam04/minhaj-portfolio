@@ -283,7 +283,6 @@
   "typescript.tsserver.log": "off",
   "typescript.disableAutomaticTypeAcquisition": true,
   "typescript.tsserver.experimental.enableProjectDiagnostics": false,
-  "breadcrumbs.enabled": false,
   "editor.codeLens": false, // i donno what is this
   "git.autorefresh": false,
   "git.autofetchPeriod": 0,

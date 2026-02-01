@@ -9,15 +9,14 @@ import FormFileInput from "@/components/form/form-file-input";
 import FormInput from "@/components/form/form-input";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
-import { Button } from "@/components/ui/button";
 import {
 	FieldDescription,
-	FieldError,
 	FieldGroup,
 	FieldLegend,
 	FieldSeparator,
 	FieldSet,
 } from "@/components/ui/field";
+import useAdminForm from "@/hooks/use-admin-form";
 import { SocialLinksFormSchema } from "@/schema/social-links-schema";
 
 interface SocialLink {
@@ -29,36 +28,11 @@ interface SocialLink {
 	profileId?: string | null;
 }
 
-/**
- * Social Links Edit Form Component
- *
- * This component provides a form for editing existing social links with file upload support.
- * It uses React Hook Form for validation and state management,
- * and shadcn/ui components for consistent styling.
- *
- * Features:
- * - Fetches existing data from database
- * - File upload to Vercel Blob storage with overwrite capability
- * - Real-time validation with Zod schema
- * - Error handling with toast notifications
- * - Shows existing icon information and allows updates
- * - Responsive design with proper accessibility
- *
- * @returns JSX element for the social links editing form
- */
 export default function SocialLinksEdit({
 	socialLinks,
 }: {
 	socialLinks: SocialLink[];
 }) {
-	/**
-	 * Initialize React Hook Form with Zod validation
-	 *
-	 * Configuration:
-	 * - mode: "onBlur" - Validates on field blur
-	 * - resolver: Uses Zod schema for validation
-	 * - defaultValues: Will be populated with existing data
-	 */
 	const form = useForm<z.infer<typeof SocialLinksFormSchema>>({
 		mode: "onBlur",
 		resolver: zodResolver(SocialLinksFormSchema),
@@ -116,40 +90,24 @@ export default function SocialLinksEdit({
 		},
 	});
 
-	/**
-	 * Form submission handler
-	 *
-	 * Process:
-	 * 1. Validates form data with React Hook Form
-	 * 2. Calls server action for file upload and database update
-	 * 3. Handles success/error responses
-	 * 4. Shows toast notifications
-	 *
-	 * @param data - Validated form data matching SocialLinksFormSchema
-	 */
-	async function onSubmit(data: z.infer<typeof SocialLinksFormSchema>) {
-		const result = await updateSocialLinks(data, socialLinks);
-		if (!result.success) {
-			// Show server error as root-level form error
+	const { handleSubmit, isSubmitting, isDirty } = useAdminForm({
+		form,
+		action: (data) => updateSocialLinks(data, socialLinks),
+		onSuccess: (result) => {
+			toast.success(result.data?.message ?? result.message);
+		},
+		onError: (result) => {
 			form.setError("root", {
-				message: result.message,
+				message:
+					result.message ?? "An error occurred while saving. Please try again.",
 			});
-		}
-
-		// success
-		if (result.success) {
-			toast.success(result.data.message); // Show success notification
-		}
-	}
-
-	// Check if form has any validation errors
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
+		},
+	});
 
 	return (
 		<>
 			<h1>Edit Social link</h1>
-			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+			<form onSubmit={handleSubmit} className="space-y-8">
 				<FieldSet className="mt-8">
 					<FieldLegend>Gmail</FieldLegend>
 					<FieldDescription>
@@ -459,7 +417,7 @@ export default function SocialLinksEdit({
 				</FieldSet>
 
 				{/* Server error and button layout */}
-				<div className="grid grid-cols-3 items-center w-full">
+				<div className="grid w-full grid-cols-3 items-center">
 					{/* Left column: error */}
 					<div className="flex justify-start">
 						<FormServerError form={form} />

@@ -15,6 +15,7 @@ import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
 import { Button } from "@/components/ui/button";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type WorkExperienceFormInput,
 	WorkExperienceFormSchema,
@@ -70,26 +71,25 @@ export function WorkExperienceCreateForm() {
 		control: form.control,
 	});
 
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
-
-	async function onSubmit(data: WorkExperienceFormInput) {
-		const result = await createWorkExperience(data);
-
-		if (!result.success) {
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => createWorkExperience(data),
+		resetOnSuccess: true,
+		onSuccess: (result, { router }) => {
+			router.refresh();
+			toast.success(
+				result.data?.message ?? "Work experience created successfully",
+			);
+		},
+		onError: (result, { form }) => {
 			form.setError("root", {
-				message: result.message,
+				message: result.message ?? "Failed to create work experience",
 			});
-			return;
-		}
-
-		form.reset();
-		router.push("/admin/work-experience");
-		toast.success(result.data.message);
-	}
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+		<form onSubmit={handleSubmit} className="space-y-8">
 			<div className="grid gap-6 md:grid-cols-2">
 				{/* Company */}
 				<Controller
@@ -177,7 +177,6 @@ export function WorkExperienceCreateForm() {
 								placeholder: "July 2024 - Current",
 								autoComplete: "off",
 							}}
-							description="Display-only label for the timeline."
 						/>
 					)}
 				/>
@@ -229,7 +228,6 @@ export function WorkExperienceCreateForm() {
 						className="mb-4"
 						textareaProps={{
 							placeholder: "Describe your responsibilities and impact.",
-							rows: 4,
 							autoComplete: "off",
 						}}
 					/>
@@ -271,7 +269,7 @@ export function WorkExperienceCreateForm() {
 			{/* Achievements */}
 			<section className="space-y-4">
 				<div className="flex items-center justify-between">
-					<h3 className="text-lg font-semibold text-gray-100">
+					<h3 className="font-semibold text-gray-100 text-lg">
 						Key achievements
 					</h3>
 					<Button
@@ -283,7 +281,7 @@ export function WorkExperienceCreateForm() {
 						Add achievement
 					</Button>
 				</div>
-				<p className="text-sm text-gray-400">
+				<p className="text-gray-400 text-sm">
 					Each achievement is rendered as a separate bullet in the public
 					section. You can add as many as you need.
 				</p>
@@ -303,7 +301,6 @@ export function WorkExperienceCreateForm() {
 											fieldState={fieldState}
 											label={`Achievement ${index + 1}`}
 											textareaProps={{
-												rows: 2,
 												placeholder: "Describe a concrete result or highlight.",
 												autoComplete: "off",
 											}}
@@ -330,7 +327,7 @@ export function WorkExperienceCreateForm() {
 			{/* Technologies */}
 			<section className="space-y-4">
 				<div className="flex items-center justify-between">
-					<h3 className="text-lg font-semibold text-gray-100">Technologies</h3>
+					<h3 className="font-semibold text-gray-100 text-lg">Technologies</h3>
 					<Button
 						type="button"
 						variant="secondary"
@@ -346,7 +343,7 @@ export function WorkExperienceCreateForm() {
 						Add technology
 					</Button>
 				</div>
-				<p className="text-sm text-gray-400">
+				<p className="text-gray-400 text-sm">
 					Each technology can optionally have an icon upload. Icons are stored
 					in Vercel Blob and referenced by URL in the database.
 				</p>
@@ -356,7 +353,7 @@ export function WorkExperienceCreateForm() {
 						<div
 							// eslint-disable-next-line react/no-array-index-key
 							key={fieldItem.id}
-							className="rounded-2xl border border-white/5 bg-gray-900/60 p-4 space-y-3"
+							className="space-y-3 rounded-2xl border border-white/5 bg-gray-900/60 p-4"
 						>
 							<div className="flex items-start gap-3">
 								<div className="flex-1 space-y-2">
@@ -388,7 +385,7 @@ export function WorkExperienceCreateForm() {
 										)}
 									/>
 									{form.watch(`technologies.${index}.existingIconUrl`) && (
-										<p className="text-xs text-gray-500">
+										<p className="text-gray-500 text-xs">
 											Existing icon will be kept unless a new file is uploaded.
 										</p>
 									)}
@@ -411,7 +408,7 @@ export function WorkExperienceCreateForm() {
 			</section>
 
 			{/* Root-level error and submit button */}
-			<div className="grid grid-cols-3 items-center w-full">
+			<div className="grid w-full grid-cols-3 items-center">
 				<div className="flex justify-start">
 					<FormServerError form={form} />
 				</div>

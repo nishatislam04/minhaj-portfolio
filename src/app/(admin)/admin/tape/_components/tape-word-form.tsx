@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -11,13 +10,7 @@ import FormInput from "@/components/form/form-input";
 import FormResetButton from "@/components/form/form-reset-button";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import { Button } from "@/components/ui/button";
-import {
-	Field,
-	FieldDescription,
-	FieldError,
-	FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type TapeWordsFormInput,
 	TapeWordsFormSchema,
@@ -51,8 +44,6 @@ function buildDefaults(items: TapeWordEntry[]): TapeWordsFormInput {
 }
 
 export default function TapeWordForm({ items }: TapeWordFormProps) {
-	const router = useRouter();
-
 	const form = useForm<TapeWordsFormInput>({
 		mode: "onBlur",
 		resolver: zodResolver(TapeWordsFormSchema),
@@ -79,39 +70,26 @@ export default function TapeWordForm({ items }: TapeWordFormProps) {
 		});
 	}
 
-	async function onSubmit(data: TapeWordsFormInput) {
-		const result = await upsertTapeWords(data);
-
-		if (!result.success) {
-			if (result.type === "validation") {
-				form.setError("root", {
-					message: result.message,
-				});
-			}
-
-			if (result.type === "server-error") {
-				form.setError("root", {
-					message: result.message,
-				});
-			}
-
-			return;
-		}
-
-		toast.success(result.data.message);
-		router.refresh();
-	}
-
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
+	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
+		form,
+		action: (data) => upsertTapeWords(data),
+		resetOnSuccess: true,
+		onSuccess: (result, { router }) => {
+			toast.success(result.data?.message ?? "Tape words updated successfully");
+			router.refresh();
+		},
+		onError: (result) => {
+			toast.error(result.data?.message ?? "Failed to update tape words");
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+		<form onSubmit={handleSubmit} className="space-y-8">
 			<section className="space-y-4">
 				<div className="flex items-center justify-between">
 					<div>
-						<h3 className="text-lg font-semibold text-white">Tape words</h3>
-						<p className="text-sm text-gray-400 max-w-2xl">
+						<h3 className="font-semibold text-lg text-white">Tape words</h3>
+						<p className="max-w-2xl text-gray-400 text-sm">
 							These words power the scrolling tape in your hero section. Keep
 							them short, impactful, and brand-aligned.
 						</p>
@@ -132,10 +110,10 @@ export default function TapeWordForm({ items }: TapeWordFormProps) {
 					{fieldArray.fields.map((fieldItem, index) => (
 						<div
 							key={fieldItem.id}
-							className="rounded-2xl border border-white/5 bg-gray-900/60 p-4 space-y-4"
+							className="space-y-4 rounded-2xl border border-white/5 bg-gray-900/60 p-4"
 						>
 							<div className="flex items-start justify-between gap-4">
-								<div className="flex-1 grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
+								<div className="grid flex-1 gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
 									<Controller
 										name={`items.${index}.value`}
 										control={form.control}
@@ -181,7 +159,7 @@ export default function TapeWordForm({ items }: TapeWordFormProps) {
 			</section>
 
 			{form.formState.errors.root && (
-				<p className="text-sm text-red-500">
+				<p className="text-red-500 text-sm">
 					{form.formState.errors.root.message}
 				</p>
 			)}

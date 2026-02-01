@@ -1,7 +1,7 @@
 "use server";
 
 import { put } from "@vercel/blob";
-import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
+// import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import {
 	type SocialLinkItemInput,
@@ -121,7 +121,7 @@ export async function createSocialLinks(formData: SocialLinksFormInput) {
 			skipDuplicates: true, // Prevents duplicate entries
 		});
 
-		revalidateTag("social-links", "max");
+		// revalidateTag("social-links", "max");
 
 		/**
 		 * Return success response
@@ -158,9 +158,9 @@ export async function createSocialLinks(formData: SocialLinksFormInput) {
  * @returns Promise resolving to array of social links or error response
  */
 export async function getSocialLinks() {
-	"use cache";
-	cacheTag("social-links");
-	cacheLife("weeks");
+	// "use cache";
+	// cacheTag("social-links");
+	// cacheLife("weeks");
 	try {
 		const socialLinks = await prisma.socialLink.findMany({
 			orderBy: {
@@ -332,8 +332,8 @@ export async function updateSocialLinks(
 			});
 		});
 
-		revalidateTag("social-links", "max");
-		updateTag("social-links");
+		// revalidateTag("social-links", "max");
+		// updateTag("social-links");
 
 		/**
 		 * Return success response

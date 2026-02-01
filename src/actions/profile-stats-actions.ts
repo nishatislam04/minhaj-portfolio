@@ -1,6 +1,6 @@
 "use server";
 
-import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
+// import { cacheLife, cacheTag, revalidateTag, updateTag } from "next/cache";
 
 import prisma from "@/lib/prisma";
 import {
@@ -34,9 +34,9 @@ export type ProfileStatsMutationResult = {
 export const getProfileStats = async (): Promise<
 	ActionValidationResult<ProfileStatsDTO>
 > => {
-	"use cache";
-	cacheTag("profile-stats");
-	cacheLife("weeks");
+	// "use cache";
+	// cacheTag("profile-stats");
+	// cacheLife("weeks");
 
 	try {
 		const profileId = await getRootProfileId();
@@ -121,7 +121,7 @@ export const createProfileStats = async (
 			},
 		});
 
-		revalidateTag("profile-stats", "max");
+		// revalidateTag("profile-stats", "max");
 
 		return {
 			success: true,

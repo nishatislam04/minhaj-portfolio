@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -9,10 +8,10 @@ import FormInput from "@/components/form/form-input";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
+import useAdminForm from "@/hooks/use-admin-form";
 import { UserInfoFormSchema } from "@/schema/user-info-form-schema";
 
 export default function UserInfoCreate() {
-	const router = useRouter();
 	const form = useForm<z.infer<typeof UserInfoFormSchema>>({
 		mode: "onBlur",
 		resolver: zodResolver(UserInfoFormSchema),
@@ -29,48 +28,28 @@ export default function UserInfoCreate() {
 		},
 	});
 
-	async function onSubmit(data: z.infer<typeof UserInfoFormSchema>) {
-		const result = await submitUserInfoForm(data);
-		if (!result.success) {
-			if (result.type === "validation") {
-				// Set field errors from server validation
-				Object.entries(result.fieldErrors).forEach(([field, messages]) => {
-					form.setError(field as Parameters<typeof form.setError>[0], {
-						message: messages.join(", "),
-					});
-				});
-			}
-			if (result.type === "server-error" && result.error.field) {
-				form.setError(
-					result.error.field as keyof z.infer<typeof UserInfoFormSchema>,
-					{
-						message: result.message,
-					},
-				);
-			} else {
-				form.setError("root", {
-					message:
-						result.message === "slug already exists"
-							? "Slug already exists. Please change your name and phone number"
-							: result.message,
-				});
-			}
-		}
-
-		// success
-		if (result.success) {
-			form.reset();
-			toast.success(result.data.message);
+	const { handleSubmit, isSubmitting, isDirty } = useAdminForm({
+		form,
+		action: submitUserInfoForm,
+		resetOnSuccess: true,
+		onSuccess: (result, { router }) => {
+			const message =
+				result.data?.message ??
+				result.message ??
+				"User info submitted successfully";
+			toast.success(message);
 			router.refresh();
-		}
-	}
-
-	// Check if form has any validation errors
-	const isSubmitting = form.formState.isSubmitting;
-	const isDirty = form.formState.isDirty;
+		},
+		onError: (result, { form }) => {
+			form.setError("root", {
+				message:
+					result.message ?? "An error occurred while saving. Please try again.",
+			});
+		},
+	});
 
 	return (
-		<form onSubmit={form.handleSubmit(onSubmit)}>
+		<form onSubmit={handleSubmit}>
 			<Controller
 				name="firstName"
 				control={form.control}
