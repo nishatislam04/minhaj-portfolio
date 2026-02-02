@@ -55,7 +55,7 @@ model Profile {
   socialLinks       SocialLink[]
   workExperiences   WorkExperience[]
   educationEntries  Education[]
-  toolboxCategories ToolboxCategory[]
+  // toolboxCategories ToolboxCategory[]
   portfolioProjects PortfolioProject[]
   achievements      Achievement[]
   stats             ProfileStats?
@@ -149,8 +149,8 @@ model Education {
 /// Horizontal toolbox rows with nested items like { title, icon }.
 /// Mirrors PERSONAL_INFO.toolboxCategories.
 model ToolboxCategory {
-  id        String @id @default(cuid())
-  profileId String
+  id String @id @default(cuid())
+  // profileId String
 
   /// Stable identifier used in the app (e.g. "languages", "frontend").
   title String
@@ -165,9 +165,9 @@ model ToolboxCategory {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  // profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 
-  @@index([profileId])
+  // @@index([profileId])
 }
 
 /// Detailed project/case-study representation for the Projects section.
