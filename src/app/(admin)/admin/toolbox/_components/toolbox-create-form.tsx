@@ -71,7 +71,20 @@ export default function ToolboxCreateForm() {
 	});
 
 	function addCategory() {
-		categoriesArray.append(buildDefaultCategory());
+		const maxSort = categoriesArray.fields.reduce((max, field) => {
+			const sortOrder = Number(field.sortOrder);
+			return sortOrder > max ? sortOrder : max;
+		}, 0);
+		categoriesArray.append({
+			title: "",
+			color: "emerald",
+			sortOrder: String(maxSort + 1),
+			items: [
+				{
+					...DEFAULT_ITEM,
+				},
+			],
+		});
 	}
 
 	function removeCategory(index: number) {
@@ -79,31 +92,45 @@ export default function ToolboxCreateForm() {
 		categoriesArray.remove(index);
 	}
 
+	function addItem(categoryIndex: number) {
+		const categories = form.getValues("categories") ?? [];
+		const target = categories[categoryIndex];
+		if (!target) return;
+
+		const nextItems = [...(target.items ?? []), { ...DEFAULT_ITEM }];
+		form.setValue(`categories.${categoryIndex}.items`, nextItems, {
+			shouldDirty: true,
+			shouldValidate: true,
+		});
+	}
+
+	function removeItem(categoryIndex: number, itemIndex: number) {
+		const categories = form.getValues("categories") ?? [];
+		const target = categories[categoryIndex];
+		if (!target || !target.items || target.items.length <= 1) return;
+
+		const nextItems = target.items.filter((_, idx) => idx !== itemIndex);
+		form.setValue(`categories.${categoryIndex}.items`, nextItems, {
+			shouldDirty: true,
+			shouldValidate: true,
+		});
+	}
+
+	const categories = form.watch("categories") ?? [];
+
 	return (
 		<form onSubmit={handleSubmit} className="space-y-8">
 			<div className="space-y-6">
 				{categoriesArray.fields.map((categoryField, categoryIndex) => {
-					const itemsArray = useFieldArray({
-						name: `categories.${categoryIndex}.items` as const,
-						control: form.control,
-					});
-
-					function addItem() {
-						itemsArray.append({ ...DEFAULT_ITEM });
-					}
-
-					function removeItem(index: number) {
-						if (itemsArray.fields.length <= 1) return;
-						itemsArray.remove(index);
-					}
+					const items = categories[categoryIndex]?.items ?? [];
 
 					return (
 						<section
 							key={categoryField.id}
-							className="rounded-2xl border border-white/5 p-6 space-y-6"
+							className="space-y-6 rounded-2xl border border-white/5 p-6"
 						>
 							<div className="flex items-start justify-between gap-4">
-								<div className="grid gap-4 md:grid-cols-3 flex-1">
+								<div className="grid flex-1 gap-4 md:grid-cols-3">
 									<Controller
 										name={`categories.${categoryIndex}.title` as const}
 										control={form.control}
@@ -175,7 +202,7 @@ export default function ToolboxCreateForm() {
 										variant="secondary"
 										size="sm"
 										className="gap-2"
-										onClick={addItem}
+										onClick={() => addItem(categoryIndex)}
 									>
 										<Plus className="h-4 w-4" />
 										Add item
@@ -183,14 +210,16 @@ export default function ToolboxCreateForm() {
 								</div>
 
 								<div className="space-y-4">
-									{itemsArray.fields.map((itemField, itemIndex) => (
+									{items.map((_, itemIndex) => (
 										<div
-											key={itemField.id}
+											key={crypto.randomUUID()}
 											className="rounded-2xl border border-white/5 p-4"
 										>
-											<div className="grid gap-4 md:grid-cols-3 items-end">
+											<div className="grid items-end gap-4 md:grid-cols-3">
 												<Controller
-													name={`categories.${categoryIndex}.items.${itemIndex}.title` as const}
+													name={
+														`categories.${categoryIndex}.items.${itemIndex}.title` as const
+													}
 													control={form.control}
 													render={({ field, fieldState }) => (
 														<FormInput
@@ -206,7 +235,9 @@ export default function ToolboxCreateForm() {
 												/>
 
 												<Controller
-													name={`categories.${categoryIndex}.items.${itemIndex}.icon` as const}
+													name={
+														`categories.${categoryIndex}.items.${itemIndex}.icon` as const
+													}
 													control={form.control}
 													render={({ field, fieldState }) => (
 														<FormFileInput
@@ -219,7 +250,9 @@ export default function ToolboxCreateForm() {
 												/>
 
 												<Controller
-													name={`categories.${categoryIndex}.items.${itemIndex}.color` as const}
+													name={
+														`categories.${categoryIndex}.items.${itemIndex}.color` as const
+													}
 													control={form.control}
 													render={({ field, fieldState }) => (
 														<FormInput
@@ -234,14 +267,14 @@ export default function ToolboxCreateForm() {
 												/>
 											</div>
 
-											{itemsArray.fields.length > 1 && (
+											{items.length > 1 && (
 												<div className="mt-2 flex justify-end">
 													<Button
 														type="button"
 														variant="ghost"
 														size="icon"
 														className="text-gray-500 hover:text-red-500"
-														onClick={() => removeItem(itemIndex)}
+														onClick={() => removeItem(categoryIndex, itemIndex)}
 													>
 														<Trash2 className="h-4 w-4" />
 													</Button>
@@ -257,7 +290,12 @@ export default function ToolboxCreateForm() {
 			</div>
 
 			<div className="flex justify-start">
-				<Button type="button" variant="secondary" className="gap-2" onClick={addCategory}>
+				<Button
+					type="button"
+					variant="secondary"
+					className="gap-2"
+					onClick={addCategory}
+				>
 					<Plus className="h-4 w-4" />
 					Add category
 				</Button>
