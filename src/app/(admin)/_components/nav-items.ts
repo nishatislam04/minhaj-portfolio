@@ -9,6 +9,7 @@ import {
 	ScrollText,
 	Share2,
 	UserRound,
+	Wrench,
 } from "lucide-react";
 
 export type AdminNavLink = {
@@ -52,6 +53,11 @@ export const secondaryLinks: AdminNavLink[] = [
 		title: "Tape",
 		href: "/admin/tape",
 		icon: ScrollText,
+	},
+	{
+		title: "Toolbox",
+		href: "/admin/toolbox",
+		icon: Wrench,
 	},
 	{
 		title: "Projects",

@@ -269,7 +269,6 @@ model ToolboxCategory {
   id        String   @id @default(cuid())
   profileId String
 
-  slug      String
   title     String
   color     String?
 

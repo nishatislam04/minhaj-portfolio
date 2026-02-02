@@ -153,7 +153,6 @@ model ToolboxCategory {
   profileId String
 
   /// Stable identifier used in the app (e.g. "languages", "frontend").
-  slug  String
   title String
   /// Tailwind-ish color token (e.g. "emerald", "sky").
   color String?
@@ -168,7 +167,6 @@ model ToolboxCategory {
 
   profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 
-  @@unique([profileId, slug])
   @@index([profileId])
 }
 
