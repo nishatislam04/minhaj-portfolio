@@ -1,22 +1,22 @@
-// import { getToolboxCategories } from "@/actions/toolbox-actions";
+import { getToolboxCategories } from "@/actions/toolbox-actions";
 import { AdminPageShell } from "@/app/(admin)/_components/admin-page-shell";
-// import ToolboxCreateForm from "./_components/toolbox-create-form";
-// import ToolboxEditForm from "./_components/toolbox-edit-form";
+import ToolboxCreateForm from "./_components/toolbox-create-form";
+import ToolboxEditForm from "./_components/toolbox-edit-form";
 
 export default async function ToolboxPage() {
-	// const result = await getToolboxCategories();
-	// const categories = result.success ? result.data : [];
+	const result = await getToolboxCategories();
+	const categories = result.success ? result.data : [];
 
 	return (
 		<AdminPageShell
 			title="Toolbox"
 			description="Manage toolbox categories and the tools shown in each row of the homepage."
 		>
-			{/* {categories.length === 0 ? (
+			{categories.length === 0 ? (
 				<ToolboxCreateForm />
 			) : (
 				<ToolboxEditForm categories={categories} />
-			)} */}
+			)}
 		</AdminPageShell>
 	);
 }
