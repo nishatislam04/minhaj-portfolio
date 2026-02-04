@@ -248,6 +248,176 @@ export function ProjectEditForm({ project }: ProjectEditFormProps) {
 					/>
 				</section>
 
+				{/* MEDIA & STRUCTURED DETAILS */}
+				<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
+					<div className="space-y-1">
+						<h3 className="font-semibold text-gray-100 text-lg">
+							Media & details
+						</h3>
+						<p className="max-w-2xl text-gray-400 text-sm">
+							Update the cover image and gallery screenshots used across the
+							public projects UI.
+						</p>
+					</div>
+
+					{/* Cover image upload with existing context */}
+					<div className="grid gap-6 md:grid-cols-2">
+						<div className="space-y-2">
+							<Controller
+								name="coverImageFile"
+								control={form.control}
+								render={({ field, fieldState }) => (
+									<FormFileInput
+										field={field}
+										fieldState={fieldState}
+										label="Cover image"
+										description={
+											project.coverImage?.src
+												? "Existing cover image found. Select a new image to replace it, or clear it below."
+												: "Upload a primary cover image for this project."
+										}
+										inputProps={{ accept: "image/*,image/svg+xml" }}
+										className="mb-2"
+									/>
+								)}
+							/>
+							{project.coverImage?.src ? (
+								<div className="flex items-center justify-between text-gray-400 text-xs">
+									<span>
+										Current cover image will stay unless you replace or clear
+										it.
+									</span>
+									<Button
+										type="button"
+										variant="ghost"
+										size="xs"
+										onClick={() => {
+											form.setValue("coverImageExistingUrl", undefined);
+											form.setValue("coverImageFile", undefined);
+											form.setValue("coverImageAlt", "");
+										}}
+									>
+										Clear cover image
+									</Button>
+								</div>
+							) : null}
+						</div>
+
+						<Controller
+							name="coverImageAlt"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<FormInput
+									field={field}
+									fieldState={fieldState}
+									label="Cover image alt text (optional)"
+									className="mb-2"
+									inputProps={{
+										placeholder: "High-level description for accessibility",
+										autoComplete: "off",
+									}}
+									description="Used for accessibility and SEO. Keep it concise and human readable."
+								/>
+							)}
+						/>
+					</div>
+
+					{/* Gallery images */}
+					<div className="space-y-4">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">
+								Gallery images
+							</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() =>
+									galleryArray.append({
+										file: undefined,
+										existingUrl: undefined,
+										alt: "",
+										caption: "",
+									})
+								}
+							>
+								Add gallery image
+							</Button>
+						</div>
+						<p className="max-w-2xl text-gray-400 text-xs">
+							Existing images will be kept unless you remove the row or upload a
+							new file to replace them.
+						</p>
+
+						<div className="space-y-4">
+							{galleryArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="space-y-3 rounded-2xl border border-white/5 bg-gray-900/60 p-4"
+								>
+									<div className="grid gap-4 md:grid-cols-2">
+										<Controller
+											name={`gallery.${index}.file`}
+											control={form.control}
+											render={({ field, fieldState }) => (
+												<FormFileInput
+													field={field}
+													fieldState={fieldState}
+													label={`Image ${index + 1}`}
+													inputProps={{ accept: "image/*,image/svg+xml" }}
+												/>
+											)}
+										/>
+										<div className="space-y-2">
+											<Controller
+												name={`gallery.${index}.alt`}
+												control={form.control}
+												render={({ field, fieldState }) => (
+													<FormInput
+														field={field}
+														fieldState={fieldState}
+														label="Alt text"
+														inputProps={{
+															placeholder: "Describe this screenshot",
+															autoComplete: "off",
+														}}
+													/>
+												)}
+											/>
+											<Controller
+												name={`gallery.${index}.caption`}
+												control={form.control}
+												render={({ field, fieldState }) => (
+													<FormInput
+														field={field}
+														fieldState={fieldState}
+														label="Caption (optional)"
+														inputProps={{
+															placeholder: "Short label for this view",
+															autoComplete: "off",
+														}}
+													/>
+												)}
+											/>
+										</div>
+									</div>
+									<div className="flex justify-end">
+										<Button
+											type="button"
+											variant="ghost"
+											size="sm"
+											onClick={() => galleryArray.remove(index)}
+										>
+											Remove
+										</Button>
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
+				</section>
+
 				<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
 					<div className="space-y-1">
 						<h3 className="font-semibold text-gray-100 text-lg">

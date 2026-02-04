@@ -442,106 +442,6 @@ export function ProjectCreateForm() {
 				</div>
 			</section>
 
-			{/* FLAGS & ORDERING */}
-			<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
-				<div className="space-y-1">
-					<h3 className="font-semibold text-gray-100 text-lg">
-						Visibility & ordering
-					</h3>
-					<p className="max-w-2xl text-gray-400 text-sm">
-						Featured and ordering fields control how this project appears in
-						your portfolio grid. Private projects are kept in admin but can be
-						hidden from the public site.
-					</p>
-				</div>
-
-				<div className="grid gap-8 md:grid-cols-2">
-					<div className="space-y-4">
-						<Controller
-							name="featured"
-							control={form.control}
-							render={({ field, fieldState }) => (
-								<FormCheckbox
-									field={field}
-									fieldState={fieldState}
-									label="Featured project"
-									checkboxLabel="Highlight this project in the featured section."
-									className="mb-2"
-								/>
-							)}
-						/>
-
-						<Controller
-							name="isPrivate"
-							control={form.control}
-							render={({ field, fieldState }) => (
-								<FormCheckbox
-									field={field}
-									fieldState={fieldState}
-									label="Private project"
-									checkboxLabel="Keep this project hidden from the public portfolio."
-									className="mb-2"
-								/>
-							)}
-						/>
-
-						<Controller
-							name="isComingSoon"
-							control={form.control}
-							render={({ field, fieldState }) => (
-								<FormCheckbox
-									field={field}
-									fieldState={fieldState}
-									label="Coming soon"
-									checkboxLabel="Mark this project as coming soon in the UI."
-									className="mb-2"
-								/>
-							)}
-						/>
-					</div>
-
-					<div className="grid gap-6 md:grid-cols-2">
-						<Controller
-							name="priority"
-							control={form.control}
-							render={({ field, fieldState }) => (
-								<FormInput
-									field={field}
-									fieldState={fieldState}
-									label="Priority"
-									className="mb-4"
-									inputProps={{
-										placeholder: "1",
-										type: "text",
-										autoComplete: "off",
-									}}
-									description="Higher priority projects can be surfaced more prominently in the UI."
-								/>
-							)}
-						/>
-
-						<Controller
-							name="sortOrder"
-							control={form.control}
-							render={({ field, fieldState }) => (
-								<FormInput
-									field={field}
-									fieldState={fieldState}
-									label="Sort order"
-									className="mb-4"
-									inputProps={{
-										placeholder: "0",
-										type: "text",
-										autoComplete: "off",
-									}}
-									description="Controls the deterministic ordering within the projects list (0 first)."
-								/>
-							)}
-						/>
-					</div>
-				</div>
-			</section>
-
 			{/* STACK & TAXONOMY */}
 			<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
 				<div className="space-y-1">
@@ -934,6 +834,106 @@ export function ProjectCreateForm() {
 								</Button>
 							</div>
 						))}
+					</div>
+				</div>
+			</section>
+
+			{/* FLAGS & ORDERING */}
+			<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
+				<div className="space-y-1">
+					<h3 className="font-semibold text-gray-100 text-lg">
+						Visibility & ordering
+					</h3>
+					<p className="max-w-2xl text-gray-400 text-sm">
+						Featured and ordering fields control how this project appears in
+						your portfolio grid. Private projects are kept in admin but can be
+						hidden from the public site.
+					</p>
+				</div>
+
+				<div className="grid gap-8 md:grid-cols-2">
+					<div className="space-y-4">
+						<Controller
+							name="featured"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<FormCheckbox
+									field={field}
+									fieldState={fieldState}
+									label="Featured project"
+									checkboxLabel="Highlight this project in the featured section."
+									className="mb-2"
+								/>
+							)}
+						/>
+
+						<Controller
+							name="isPrivate"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<FormCheckbox
+									field={field}
+									fieldState={fieldState}
+									label="Private project"
+									checkboxLabel="Keep this project hidden from the public portfolio."
+									className="mb-2"
+								/>
+							)}
+						/>
+
+						<Controller
+							name="isComingSoon"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<FormCheckbox
+									field={field}
+									fieldState={fieldState}
+									label="Coming soon"
+									checkboxLabel="Mark this project as coming soon in the UI."
+									className="mb-2"
+								/>
+							)}
+						/>
+					</div>
+
+					<div className="grid gap-6 md:grid-cols-2">
+						<Controller
+							name="priority"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<FormInput
+									field={field}
+									fieldState={fieldState}
+									label="Priority"
+									className="mb-4"
+									inputProps={{
+										placeholder: "1",
+										type: "text",
+										autoComplete: "off",
+									}}
+									description="Higher priority projects can be surfaced more prominently in the UI."
+								/>
+							)}
+						/>
+
+						<Controller
+							name="sortOrder"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<FormInput
+									field={field}
+									fieldState={fieldState}
+									label="Sort order"
+									className="mb-4"
+									inputProps={{
+										placeholder: "0",
+										type: "text",
+										autoComplete: "off",
+									}}
+									description="Controls the deterministic ordering within the projects list (0 first)."
+								/>
+							)}
+						/>
 					</div>
 				</div>
 			</section>
