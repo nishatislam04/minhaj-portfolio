@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import {
@@ -9,11 +9,13 @@ import {
 	updateProject,
 } from "@/actions/project-actions";
 import FormCheckbox from "@/components/form/form-checkbox";
+import FormFileInput from "@/components/form/form-file-input";
 import FormInput from "@/components/form/form-input";
 import FormSelect from "@/components/form/form-select";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
+import { Button } from "@/components/ui/button";
 import useAdminForm from "@/hooks/use-admin-form";
 import {
 	PROJECT_STATUS_OPTIONS,
@@ -48,6 +50,25 @@ function buildEditDefaults(project: ProjectDetailDTO): ProjectFormInput {
 		sortOrder: String(project.sortOrder ?? 0),
 		isPrivate: Boolean(project.isPrivate),
 		isComingSoon: Boolean(project.isComingSoon),
+		// Media defaults from existing project
+		coverImageFile: undefined,
+		coverImageExistingUrl: project.coverImage?.src,
+		coverImageAlt: project.coverImage?.alt ?? "",
+		gallery:
+			project.images?.map((img) => ({
+				file: undefined,
+				existingUrl: typeof img.src === "string" ? img.src : "",
+				alt: img.alt ?? "",
+				caption: img.caption ?? "",
+			})) ?? [],
+		// Taxonomy & narrative defaults
+		technologies: project.technologies ?? [],
+		tags: project.tags ?? [],
+		architecture: project.architecture ?? [],
+		keyFeatures: project.keyFeatures ?? [],
+		results: project.results ?? [],
+		challenges: project.challenges ?? [],
+		solutions: project.solutions ?? [],
 	};
 }
 
@@ -60,6 +81,46 @@ export function ProjectEditForm({ project }: ProjectEditFormProps) {
 		mode: "onBlur",
 		resolver: zodResolver(ProjectFormSchema),
 		defaultValues: buildEditDefaults(project),
+	});
+
+	const galleryArray = useFieldArray({
+		name: "gallery",
+		control: form.control,
+	});
+
+	const technologiesArray = useFieldArray({
+		name: "technologies",
+		control: form.control,
+	});
+
+	const tagsArray = useFieldArray({
+		name: "tags",
+		control: form.control,
+	});
+
+	const architectureArray = useFieldArray({
+		name: "architecture",
+		control: form.control,
+	});
+
+	const keyFeaturesArray = useFieldArray({
+		name: "keyFeatures",
+		control: form.control,
+	});
+
+	const resultsArray = useFieldArray({
+		name: "results",
+		control: form.control,
+	});
+
+	const challengesArray = useFieldArray({
+		name: "challenges",
+		control: form.control,
+	});
+
+	const solutionsArray = useFieldArray({
+		name: "solutions",
+		control: form.control,
 	});
 
 	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
@@ -254,6 +315,407 @@ export function ProjectEditForm({ project }: ProjectEditFormProps) {
 								/>
 							)}
 						/>
+					</div>
+				</section>
+
+				{/* STACK & TAXONOMY */}
+				<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
+					<div className="space-y-1">
+						<h3 className="font-semibold text-gray-100 text-lg">
+							Stack & taxonomy
+						</h3>
+						<p className="max-w-2xl text-gray-400 text-sm">
+							Refine the technologies, tags, and architecture for this project.
+						</p>
+					</div>
+
+					{/* Technologies */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">
+								Technologies
+							</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() => technologiesArray.append("")}
+							>
+								Add technology
+							</Button>
+						</div>
+						<div className="space-y-2">
+							{technologiesArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="flex items-center gap-3"
+								>
+									<Controller
+										name={`technologies.${index}`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label={index === 0 ? "Technology" : ""}
+												className="flex-1"
+												inputProps={{
+													placeholder: "Next.js 16, PostgreSQL, Prisma ORM",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => technologiesArray.remove(index)}
+									>
+										Remove
+									</Button>
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* Tags */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">Tags</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() => tagsArray.append("")}
+							>
+								Add tag
+							</Button>
+						</div>
+						<div className="space-y-2">
+							{tagsArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="flex items-center gap-3"
+								>
+									<Controller
+										name={`tags.${index}`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label={index === 0 ? "Tag" : ""}
+												className="flex-1"
+												inputProps={{
+													placeholder: "SaaS, Collaboration, Documentation",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => tagsArray.remove(index)}
+									>
+										Remove
+									</Button>
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* Architecture */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">
+								Architecture
+							</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() => architectureArray.append("")}
+							>
+								Add architecture note
+							</Button>
+						</div>
+						<div className="space-y-2">
+							{architectureArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="flex items-center gap-3"
+								>
+									<Controller
+										name={`architecture.${index}`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label={index === 0 ? "Architecture" : ""}
+												className="flex-1"
+												inputProps={{
+													placeholder:
+														"Multi-tenant SaaS, Cache Components, Docker local dev",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => architectureArray.remove(index)}
+									>
+										Remove
+									</Button>
+								</div>
+							))}
+						</div>
+					</div>
+				</section>
+
+				{/* CASE STUDY CONTENT */}
+				<section className="space-y-6 rounded-2xl border border-white/5 bg-gray-950/60 p-6">
+					<div className="space-y-1">
+						<h3 className="font-semibold text-gray-100 text-lg">Case study</h3>
+						<p className="max-w-2xl text-gray-400 text-sm">
+							Key features, results, challenges, and solutions help tell the
+							full story for this project.
+						</p>
+					</div>
+
+					{/* Key features */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">
+								Key features
+							</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() => keyFeaturesArray.append("")}
+							>
+								Add feature
+							</Button>
+						</div>
+						<div className="space-y-2">
+							{keyFeaturesArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="flex items-center gap-3"
+								>
+									<Controller
+										name={`keyFeatures.${index}`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label={index === 0 ? "Feature" : ""}
+												className="flex-1"
+												inputProps={{
+													placeholder:
+														"TipTap editor, workspace isolation, full-text search",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => keyFeaturesArray.remove(index)}
+									>
+										Remove
+									</Button>
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* Results */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">Key results</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() =>
+									resultsArray.append({
+										title: "",
+										description: "",
+										impact: "",
+										metrics: "",
+									})
+								}
+							>
+								Add result
+							</Button>
+						</div>
+						<div className="space-y-4">
+							{resultsArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="space-y-2 rounded-2xl border border-white/5 bg-gray-900/60 p-4"
+								>
+									<Controller
+										name={`results.${index}.title`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label="Result title"
+												className="flex-1"
+												inputProps={{
+													placeholder: "Improved onboarding speed by 40%",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Controller
+										name={`results.${index}.description`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormTextArea
+												field={field}
+												fieldState={fieldState}
+												label="Description (optional)"
+												textareaProps={{
+													placeholder:
+														"Describe what changed or improved for users or the business.",
+													rows: 3,
+												}}
+											/>
+										)}
+									/>
+									<div className="flex justify-end">
+										<Button
+											type="button"
+											variant="ghost"
+											size="sm"
+											onClick={() => resultsArray.remove(index)}
+										>
+											Remove
+										</Button>
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* Challenges */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">Challenges</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() => challengesArray.append("")}
+							>
+								Add challenge
+							</Button>
+						</div>
+						<div className="space-y-2">
+							{challengesArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="flex items-center gap-3"
+								>
+									<Controller
+										name={`challenges.${index}`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label={index === 0 ? "Challenge" : ""}
+												className="flex-1"
+												inputProps={{
+													placeholder:
+														"Legacy data model, performance bottlenecks, unclear UX",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => challengesArray.remove(index)}
+									>
+										Remove
+									</Button>
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* Solutions */}
+					<div className="space-y-3">
+						<div className="flex items-center justify-between">
+							<h4 className="font-medium text-gray-100 text-sm">Solutions</h4>
+							<Button
+								type="button"
+								variant="secondary"
+								size="sm"
+								onClick={() => solutionsArray.append("")}
+							>
+								Add solution
+							</Button>
+						</div>
+						<div className="space-y-2">
+							{solutionsArray.fields.map((fieldItem, index) => (
+								<div
+									// eslint-disable-next-line react/no-array-index-key
+									key={fieldItem.id}
+									className="flex items-center gap-3"
+								>
+									<Controller
+										name={`solutions.${index}`}
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<FormInput
+												field={field}
+												fieldState={fieldState}
+												label={index === 0 ? "Solution" : ""}
+												className="flex-1"
+												inputProps={{
+													placeholder:
+														"Refactored to Prisma, added caching and better UX flows",
+													autoComplete: "off",
+												}}
+											/>
+										)}
+									/>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => solutionsArray.remove(index)}
+									>
+										Remove
+									</Button>
+								</div>
+							))}
+						</div>
 					</div>
 				</section>
 

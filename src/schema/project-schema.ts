@@ -17,6 +17,8 @@ export type ProjectStatus = (typeof PROJECT_STATUS_OPTIONS)[number];
  *   converted to numbers on the server.
  * - Optional text fields accept empty strings, which are normalized to null/undefined
  *   in server actions.
+ * - File inputs (cover image + gallery) are represented as File instances and
+ *   normalized to Blob URLs in server actions before persisting.
  */
 export const ProjectFormSchema = z.object({
 	id: z.string().optional(),
@@ -33,10 +35,7 @@ export const ProjectFormSchema = z.object({
 		.optional()
 		.or(z.literal("")),
 
-	title: z
-		.string()
-		.trim()
-		.min(1, "Project title is required"),
+	title: z.string().trim().min(1, "Project title is required"),
 
 	company: z
 		.string()
@@ -52,11 +51,7 @@ export const ProjectFormSchema = z.object({
 		.optional()
 		.or(z.literal("")),
 
-	status: z
-		.enum(PROJECT_STATUS_OPTIONS, {
-			errorMap: () => ({ message: "Invalid status value" }),
-		})
-		.optional(),
+	status: z.enum(PROJECT_STATUS_OPTIONS).optional(),
 
 	category: z
 		.string()
@@ -105,6 +100,54 @@ export const ProjectFormSchema = z.object({
 
 	isPrivate: z.boolean().default(false),
 	isComingSoon: z.boolean().default(false),
+
+	// Media: cover image + gallery
+	coverImageFile: z.instanceof(File).optional(),
+	coverImageExistingUrl: z.string().url().optional(),
+	coverImageAlt: z
+		.string()
+		.trim()
+		.max(200, "Alt text must be at most 200 characters")
+		.optional()
+		.or(z.literal("")),
+
+	gallery: z
+		.array(
+			z.object({
+				file: z.instanceof(File).optional(),
+				existingUrl: z.string().url().optional(),
+				alt: z.string().trim().optional().or(z.literal("")),
+				caption: z.string().trim().optional().or(z.literal("")),
+			}),
+		)
+		.optional()
+		.default([]),
+
+	// Taxonomy & technical metadata
+	technologies: z.array(z.string().trim()).optional().default([]),
+
+	tags: z.array(z.string().trim()).optional().default([]),
+
+	architecture: z.array(z.string().trim()).optional().default([]),
+
+	// Case-study narrative fields
+	keyFeatures: z.array(z.string().trim()).optional().default([]),
+
+	results: z
+		.array(
+			z.object({
+				title: z.string(),
+				description: z.string().optional().or(z.literal("")),
+				impact: z.string().optional().or(z.literal("")),
+				metrics: z.string().optional().or(z.literal("")),
+			}),
+		)
+		.optional()
+		.default([]),
+
+	challenges: z.array(z.string().trim()).optional().default([]),
+
+	solutions: z.array(z.string().trim()).optional().default([]),
 });
 
 export type ProjectFormInput = z.infer<typeof ProjectFormSchema>;

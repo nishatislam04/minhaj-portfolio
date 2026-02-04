@@ -1,5 +1,6 @@
 "use server";
 
+import { put } from "@vercel/blob";
 import prisma from "@/lib/prisma";
 import type { ProjectFormInput } from "@/schema/project-schema";
 import { ProjectFormSchema } from "@/schema/project-schema";
@@ -66,6 +67,23 @@ function normalizeNumber(value: string | undefined, fallback = 0): number {
 	const parsed = Number.parseInt(value, 10);
 	if (Number.isNaN(parsed)) return fallback;
 	return parsed;
+}
+
+function normalizeStringArray(values: string[] | undefined | null): string[] {
+	if (!values) return [];
+	return values.map((v) => v.trim()).filter((v) => v.length > 0);
+}
+
+async function uploadProjectImage(
+	file: File | undefined,
+	directory: string,
+): Promise<string | undefined> {
+	if (!file || file.size === 0) return undefined;
+
+	const blob = await put(`${directory}/${Date.now()}-${file.name}`, file, {
+		access: "public",
+	});
+	return blob.url;
 }
 
 /**
@@ -150,6 +168,67 @@ export async function createProject(
 				? validated.slug.trim()
 				: slugify(validated.title);
 
+		// Handle cover image upload. If a file is provided we upload to Blob and
+		// store the resulting public URL. Otherwise we fall back to any existing
+		// URL that was passed from the client (mainly relevant for edit flows,
+		// but kept here for symmetry).
+		const coverImageUrl = await uploadProjectImage(
+			validated.coverImageFile,
+			"projects/cover",
+		);
+
+		const effectiveCoverUrl =
+			coverImageUrl ?? validated.coverImageExistingUrl ?? undefined;
+		const normalizedCoverAlt =
+			normalizeText(validated.coverImageAlt ?? null) ?? "";
+
+		const coverImage = effectiveCoverUrl
+			? {
+					src: effectiveCoverUrl,
+					alt: normalizedCoverAlt,
+				}
+			: undefined;
+
+		// Handle gallery images. Each entry may either point to an existing URL
+		// or include a new File to upload. We resolve each to a final URL and
+		// drop any rows that end up without a URL.
+		const galleryInput = validated.gallery ?? [];
+		const galleryImages = await Promise.all(
+			galleryInput.map(async (item) => {
+				const uploadedUrl = await uploadProjectImage(
+					item.file,
+					"projects/gallery",
+				);
+				const finalUrl = uploadedUrl ?? item.existingUrl;
+				if (!finalUrl) return null;
+
+				return {
+					src: finalUrl,
+					alt: normalizeText(item.alt ?? null) ?? "",
+					caption: normalizeText(item.caption ?? null) ?? undefined,
+				};
+			}),
+		);
+
+		const normalizedGallery = galleryImages.filter(
+			(img): img is NonNullable<(typeof galleryImages)[number]> => img !== null,
+		);
+
+		// Normalize narrative arrays
+		const technologies = normalizeStringArray(validated.technologies);
+		const tags = normalizeStringArray(validated.tags);
+		const architecture = normalizeStringArray(validated.architecture);
+		const keyFeatures = normalizeStringArray(validated.keyFeatures);
+		const challenges = normalizeStringArray(validated.challenges);
+		const solutions = normalizeStringArray(validated.solutions);
+
+		const results = (validated.results ?? [])
+			.map((result) => ({
+				...result,
+				title: result.title.trim(),
+			}))
+			.filter((result) => result.title.length > 0);
+
 		const created = await prisma.portfolioProject.create({
 			data: {
 				profileId,
@@ -167,6 +246,15 @@ export async function createProject(
 				isPrivate: validated.isPrivate,
 				isComingSoon: validated.isComingSoon,
 				isPublic: !validated.isPrivate,
+				coverImage,
+				images: normalizedGallery.length > 0 ? normalizedGallery : undefined,
+				technologies: technologies.length > 0 ? technologies : undefined,
+				tags: tags.length > 0 ? tags : undefined,
+				architecture: architecture.length > 0 ? architecture : undefined,
+				keyFeatures: keyFeatures.length > 0 ? keyFeatures : undefined,
+				results: results.length > 0 ? results : undefined,
+				challenges: challenges.length > 0 ? challenges : undefined,
+				solutions: solutions.length > 0 ? solutions : undefined,
 			},
 		});
 
@@ -332,6 +420,63 @@ export async function updateProject(
 				? validated.slug.trim()
 				: existing.slug;
 
+		// Resolve cover image URL for update. If a new file is provided we upload
+		// it and replace the URL; otherwise we keep whatever existing URL the
+		// client passed back.
+		const coverImageUrl = await uploadProjectImage(
+			validated.coverImageFile,
+			"projects/cover",
+		);
+		const effectiveCoverUrl =
+			coverImageUrl ?? validated.coverImageExistingUrl ?? undefined;
+		const normalizedCoverAlt =
+			normalizeText(validated.coverImageAlt ?? null) ?? "";
+		const coverImage = effectiveCoverUrl
+			? {
+					src: effectiveCoverUrl,
+					alt: normalizedCoverAlt,
+				}
+			: undefined;
+
+		// Resolve gallery images similarly to create: each row may either point to
+		// an existing URL or a new file. Removed rows are simply omitted from the
+		// final JSON array.
+		const galleryInput = validated.gallery ?? [];
+		const galleryImages = await Promise.all(
+			galleryInput.map(async (item) => {
+				const uploadedUrl = await uploadProjectImage(
+					item.file,
+					"projects/gallery",
+				);
+				const finalUrl = uploadedUrl ?? item.existingUrl;
+				if (!finalUrl) return null;
+
+				return {
+					src: finalUrl,
+					alt: normalizeText(item.alt ?? null) ?? "",
+					caption: normalizeText(item.caption ?? null) ?? undefined,
+				};
+			}),
+		);
+
+		const normalizedGallery = galleryImages.filter(
+			(img): img is NonNullable<(typeof galleryImages)[number]> => img !== null,
+		);
+
+		const technologies = normalizeStringArray(validated.technologies);
+		const tags = normalizeStringArray(validated.tags);
+		const architecture = normalizeStringArray(validated.architecture);
+		const keyFeatures = normalizeStringArray(validated.keyFeatures);
+		const challenges = normalizeStringArray(validated.challenges);
+		const solutions = normalizeStringArray(validated.solutions);
+
+		const results = (validated.results ?? [])
+			.map((result) => ({
+				...result,
+				title: result.title.trim(),
+			}))
+			.filter((result) => result.title.length > 0);
+
 		await prisma.portfolioProject.update({
 			where: { id: existing.id },
 			data: {
@@ -349,6 +494,15 @@ export async function updateProject(
 				isPrivate: validated.isPrivate,
 				isComingSoon: validated.isComingSoon,
 				isPublic: !validated.isPrivate,
+				coverImage,
+				images: normalizedGallery.length > 0 ? normalizedGallery : undefined,
+				technologies: technologies.length > 0 ? technologies : undefined,
+				tags: tags.length > 0 ? tags : undefined,
+				architecture: architecture.length > 0 ? architecture : undefined,
+				keyFeatures: keyFeatures.length > 0 ? keyFeatures : undefined,
+				results: results.length > 0 ? results : undefined,
+				challenges: challenges.length > 0 ? challenges : undefined,
+				solutions: solutions.length > 0 ? solutions : undefined,
 			},
 		});
 
