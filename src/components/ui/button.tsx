@@ -18,6 +18,8 @@ const buttonVariants = cva(
 				secondary:
 					"bg-white/10 hover:bg-white/20 text-white border border-white/10",
 				ghost: "text-gray-300 hover:text-white hover:bg-white/5",
+				subtle:
+					"bg-transparent text-gray-500 hover:text-gray-200 hover:bg-white/5 border border-transparent",
 				link: "text-teal-400 underline-offset-4 hover:underline",
 			},
 			size: {

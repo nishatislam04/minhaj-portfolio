@@ -90,7 +90,7 @@ export default function AchievementForm({ items }: AchievementFormProps) {
 
 	return (
 		<form onSubmit={handleSubmit} className="space-y-8">
-			<section className="space-y-4">
+			<section className="mt-6 space-y-4">
 				<div className="flex items-center justify-end">
 					<Button
 						type="button"

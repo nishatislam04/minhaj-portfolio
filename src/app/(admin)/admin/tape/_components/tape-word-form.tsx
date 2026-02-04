@@ -86,7 +86,7 @@ export default function TapeWordForm({ items }: TapeWordFormProps) {
 	return (
 		<form onSubmit={handleSubmit} className="space-y-8">
 			<section className="space-y-4">
-				<div className="flex items-center justify-between">
+				<div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
 					<div>
 						<h3 className="font-semibold text-lg text-white">Tape words</h3>
 						<p className="max-w-2xl text-gray-400 text-sm">

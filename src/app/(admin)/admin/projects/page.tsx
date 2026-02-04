@@ -24,7 +24,7 @@ export default async function ProjectsPage(): Promise<ReactElement> {
 			description="Manage portfolio and client projects displayed on the public site."
 		>
 			<div className="space-y-8">
-				<div className="flex items-center justify-between gap-4">
+				<div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
 					<div className="space-y-1">
 						<p className="max-w-2xl text-gray-400 text-sm">
 							Add, reorder, and update your case studies and portfolio entries.

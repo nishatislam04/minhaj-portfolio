@@ -61,7 +61,7 @@ export default function UserInfoEdit({ user }: UserInfoEditProps) {
 
 	return (
 		<div className="space-y-6">
-			<div className="mb-8 flex items-center justify-between">
+			<div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
 				<h2 className="h-full self-center font-semibold text-3xl text-emerald-300/90 capitalize">
 					User Edit Management
 				</h2>
