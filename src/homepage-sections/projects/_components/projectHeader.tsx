@@ -5,9 +5,8 @@ export default function ProjectHeader() {
 				Featured <span className="gradient-text">Projects</span>
 			</h2>
 			<p className="body-large mx-auto max-w-3xl pt-4 text-base text-gray-400">
-				Showcasing my professional contributions and personal projects,
-				featuring comprehensive web applications with real-world impact,
-				advanced functionality, and modern technology stacks.
+				Professional projects and personal applications demonstrating advanced
+				web development skills with real-world business impact.
 			</p>
 		</div>
 	);

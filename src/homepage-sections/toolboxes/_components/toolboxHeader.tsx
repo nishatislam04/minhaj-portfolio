@@ -5,8 +5,8 @@ export default function ToolboxHeader() {
 				My <span className="gradient-text">Toolbox</span>
 			</h2>
 			<p className="body-large mx-auto max-w-2xl text-gray-400">
-				Explore the technologies and tools I use to craft exceptional digital
-				experiences.
+				A comprehensive collection of modern technologies and tools I master to
+				build scalable web applications.
 			</p>
 		</div>
 	);

@@ -77,6 +77,7 @@ export default function WorkExperienceCard() {
 								</div>
 
 								{/* Technologies */}
+								{/* ! randomly color these */}
 								<div className="mt-8 space-y-4">
 									<h4 className="font-semibold text-white">
 										Technologies Learned:

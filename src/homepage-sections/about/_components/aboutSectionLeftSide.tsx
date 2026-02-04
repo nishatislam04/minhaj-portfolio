@@ -6,14 +6,16 @@ export default function AboutSectionLeftSide() {
 		<div className="space-y-8">
 			<div className="space-y-6">
 				<p className="body-base text-gray-300 leading-relaxed">
-					{PERSONAL_INFO.profile}
+					{PERSONAL_INFO.profile} And always eager to learn new technologies and
+					improve my skills.
 				</p>
 
 				<p className="body-base text-gray-300 leading-relaxed">
-					Currently working at {PERSONAL_INFO.workExperience[0].company} as a{" "}
-					{PERSONAL_INFO.workExperience[0].position}, I specialize in modern web
-					technologies including React, Next.js, Laravel, and Vue.js. I believe
-					in writing clean, maintainable code and following best practices.
+					Have one year of professional experience at{" "}
+					{PERSONAL_INFO.workExperience[0].company} as a{" "}
+					{PERSONAL_INFO.workExperience[0].position}. I specialize in modern web
+					technologies including React, Next.js, and Laravel. I believe in
+					writing clean, maintainable code and following best practices.
 				</p>
 			</div>
 

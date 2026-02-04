@@ -5,8 +5,9 @@ export default function AboutSectionHeader() {
 				About <span className="gradient-text">Me</span>
 			</h2>
 			<p className="body-large mx-auto max-w-2xl text-gray-400">
-				Passionate about crafting exceptional digital experiences through clean
-				code and innovative solutions.
+				Full Stack Developer with deep expertise in modern web technologies. I
+				build robust applications using Next.js, Laravel, and cutting-edge
+				tools. Always learning, always building.
 			</p>
 		</div>
 	);
