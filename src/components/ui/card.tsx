@@ -9,9 +9,9 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
 	({ className, variant = "default", ...props }, ref) => {
 		const variants: Record<NonNullable<CardProps["variant"]>, string> = {
-			default: "bg-gray-800/50 border border-gray-700/50",
+			default: "bg-white/5 border border-white/10",
 			glass: "bg-white/5 backdrop-blur-xs border border-white/10",
-			bordered: "bg-gray-800 border border-gray-700 hover:border-gray-600",
+			bordered: "bg-transparent border border-white/10 hover:border-white/20",
 		};
 
 		return (

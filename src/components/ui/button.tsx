@@ -5,20 +5,20 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-	"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-medium transition-all duration-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+	"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-medium transition-all duration-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-teal-500/10 disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 	{
 		variants: {
 			variant: {
 				default:
-					"bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg hover:shadow-emerald-500/25",
+					"bg-teal-500 hover:bg-teal-600 text-white shadow-lg shadow-teal-500/20",
 				destructive:
-					"bg-red-500 hover:bg-red-600 text-white focus:ring-red-500",
+					"bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20",
 				outline:
-					"border-2 border-gray-300/40 bg-gray-900 shadow-xs hover:bg-gray-800 hover:text-white focus:ring-gray-500",
+					"border border-white/10 bg-white/5 hover:bg-white/10 text-gray-200 shadow-sm",
 				secondary:
-					"bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/30 focus:ring-white-500",
+					"bg-white/10 hover:bg-white/20 text-white border border-white/10",
 				ghost: "text-gray-300 hover:text-white hover:bg-white/5",
-				link: "text-primary underline-offset-4 hover:underline",
+				link: "text-teal-400 underline-offset-4 hover:underline",
 			},
 			size: {
 				default: "h-9 px-4 py-2",
