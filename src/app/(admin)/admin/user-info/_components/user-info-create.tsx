@@ -3,18 +3,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
-import { submitUserInfoForm } from "@/actions/user-info-form-actions";
+import { CreateUserInfo } from "@/actions/user-info-form-actions";
 import FormInput from "@/components/form/form-input";
 import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
 import useAdminForm from "@/hooks/use-admin-form";
-import { UserInfoFormSchema } from "@/schema/user-info-form-schema";
+import { UserInfoCreateSchema } from "@/schema/user-info-form-schema";
 
 export default function UserInfoCreate() {
-	const form = useForm<z.infer<typeof UserInfoFormSchema>>({
+	const form = useForm<z.infer<typeof UserInfoCreateSchema>>({
 		mode: "onBlur",
-		resolver: zodResolver(UserInfoFormSchema),
+		resolver: zodResolver(UserInfoCreateSchema),
 		defaultValues: {
 			firstName: "",
 			lastName: "",
@@ -30,7 +30,7 @@ export default function UserInfoCreate() {
 
 	const { handleSubmit, isSubmitting, isDirty } = useAdminForm({
 		form,
-		action: submitUserInfoForm,
+		action: CreateUserInfo,
 		resetOnSuccess: true,
 		onSuccess: (result, { router }) => {
 			const message =

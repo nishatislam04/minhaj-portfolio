@@ -1,31 +1,64 @@
 "use server";
 
-// import { cacheLife, cacheTag, updateTag } from "next/cache";
+import type { ProfileCreateInput } from "@/generated/models/Profile";
 import prisma from "@/lib/prisma";
 import {
 	UserInfoDeleteSchema,
-	UserInfoFormSchema,
 	UserInfoUpdateSchema,
 } from "@/schema/user-info-form-schema";
 import { safeServerAction } from "@/utils/validation";
+import { userValidation } from "@/validation/user-validation";
 
-export const submitUserInfoForm = async (data: unknown) =>
-	safeServerAction(UserInfoFormSchema, data, async (validatedData) => {
-		const slug =
-			`${validatedData.firstName}-${validatedData.lastName}-${validatedData.phone.slice(-4)}`.toLowerCase();
+// export const CreateUserInfo = async (data: unknown) =>
+// 	safeServerAction(UserInfoFormSchema, data, async (validatedData) => {
+// 		const slug =
+// 			`${validatedData.firstName}-${validatedData.lastName}-${validatedData.phone.slice(-4)}`.toLowerCase();
 
-		await prisma.profile.create({
-			data: {
-				...validatedData,
-				slug,
-			},
-		});
+// 		await prisma.profile.create({
+// 			data: {
+// 				...validatedData,
+// 				slug,
+// 			},
+// 		});
 
-		return {
-			success: true,
-			message: "User info submitted successfully",
-		};
-	});
+// 		return {
+// 			success: true,
+// 			message: "User info submitted successfully",
+// 		};
+// 	});
+export const CreateUserInfo = async (data: ProfileCreateInput) => {
+	const validationResults = userValidation.validateCreate(data);
+
+	if (!validationResults.success) return validationResults.error;
+
+	// const validatedData = validationResults.data;
+	// const slug =
+	// 	`${validatedData.firstName}-${validatedData.lastName}-${validatedData.phone.slice(-4)}`.toLowerCase();
+
+	// try {
+	// 	await prisma.profile.create({
+	// 		data: {
+	// 			...validatedData,
+	// 			slug,
+	// 		},
+	// 	});
+
+	// 	return {
+	// 		success: true,
+	// 		message: "User info submitted successfully",
+	// 		data: { slug },
+	// 	};
+	// } catch (error) {
+	// 	console.error("Failed to create user info:", error);
+	// 	return {
+	// 		success: false,
+	// 		type: "server-error",
+	// 		message: "Failed to create user info",
+	// 		error: { type: "database" },
+	// 		data: { message: "Failed to create user info" },
+	// 	};
+	// }
+};
 
 export const updateUserInfoForm = async (data: unknown) =>
 	safeServerAction(UserInfoUpdateSchema, data, async (validatedData) => {
@@ -46,8 +79,6 @@ export const updateUserInfoForm = async (data: unknown) =>
 			},
 		});
 
-		// updateTag("user-info");
-
 		return {
 			success: true,
 			message: "User info updated successfully",
@@ -55,9 +86,6 @@ export const updateUserInfoForm = async (data: unknown) =>
 	});
 
 export const getUserInfo = async () => {
-	// "use cache";
-	// cacheTag("user-info");
-	// cacheLife("weeks");
 	try {
 		const profile = await prisma.profile.findFirst({
 			select: {
