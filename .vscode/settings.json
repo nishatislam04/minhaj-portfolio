@@ -227,7 +227,7 @@
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.format.insertSpaceAfterTypeAssertion": true,
   "typescript.inlayHints.enumMemberValues.enabled": true,
-  "workbench.activityBar.location": "hidden",
+  "workbench.activityBar.location": "bottom",
   "git.autofetch": true,
   "editor.tabSize": 2,
   "terminal.integrated.profiles.linux": {

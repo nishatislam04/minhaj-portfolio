@@ -25,7 +25,7 @@ export class UserRepository extends BaseRepository {
 		super("UserRepository");
 	}
 
-	createProfile(data: CreateProfileArgs): Promise<ProfileSummary> {
+	public createProfile(data: CreateProfileArgs): Promise<ProfileSummary> {
 		return this.runOperation("createProfile", data, async (payload) => {
 			const profile = await prisma.profile.create({
 				data: payload,
@@ -35,7 +35,7 @@ export class UserRepository extends BaseRepository {
 		});
 	}
 
-	updateProfile(
+	public updateProfile(
 		id: string,
 		data: Partial<CreateProfileArgs>,
 	): Promise<ProfileSummary> {
@@ -54,7 +54,7 @@ export class UserRepository extends BaseRepository {
 		);
 	}
 
-	deleteProfile(id: string): Promise<ProfileSummary> {
+	public deleteProfile(id: string): Promise<ProfileSummary> {
 		return this.runOperation("deleteProfile", { id }, async ({ id }) => {
 			const profile = await prisma.profile.delete({
 				where: { id },
@@ -64,7 +64,7 @@ export class UserRepository extends BaseRepository {
 		});
 	}
 
-	findFirstProfile() {
+	public findFirstProfile() {
 		return this.runOperation("findFirstProfile", {}, async () => {
 			return prisma.profile.findFirst();
 		});

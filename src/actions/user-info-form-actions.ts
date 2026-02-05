@@ -34,7 +34,7 @@ export const CreateUserInfo = async (data: ProfileCreateInput) => {
 
 	const serviceResult = await userService.create(validationResults.data);
 
-	console.log(serviceResult);
+	return serviceResult;
 	// const validatedData = validationResults.data;
 	// const slug =
 	// 	`${validatedData.firstName}-${validatedData.lastName}-${validatedData.phone.slice(-4)}`.toLowerCase();

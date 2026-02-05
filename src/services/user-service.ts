@@ -32,7 +32,7 @@ class UserService extends BaseService {
 		super("UserService");
 	}
 
-	async create(
+	public async create(
 		data: CreateUserPayload,
 	): Promise<AdminFormActionResult<CreateUserResult>> {
 		return this.execute<CreateUserPayload, CreateUserResult>(
@@ -57,7 +57,7 @@ class UserService extends BaseService {
 		);
 	}
 
-	async update(
+	public async update(
 		data: UpdateUserPayload,
 	): Promise<AdminFormActionResult<UpdateUserResult>> {
 		return this.execute<UpdateUserPayload, UpdateUserResult>(
@@ -86,7 +86,7 @@ class UserService extends BaseService {
 		);
 	}
 
-	async delete(
+	public async delete(
 		data: DeleteUserPayload,
 	): Promise<AdminFormActionResult<DeleteUserResult>> {
 		return this.execute<DeleteUserPayload, DeleteUserResult>(

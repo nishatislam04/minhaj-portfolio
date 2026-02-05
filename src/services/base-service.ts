@@ -38,12 +38,18 @@ export abstract class BaseService {
 			};
 		} catch (error) {
 			this.logError(`execute:${activity}:error`, error);
+			const clientError = error as ClientError;
 			return {
 				success: false,
 				type: "server-error",
-				message: errorMessage ?? this.errorMessage(activity),
-				error: { type: this.contextLabel },
-				data: { message: errorMessage ?? this.errorMessage(activity) },
+				message: clientError.message,
+				data: { message: clientError.message },
+				error: {
+					type: clientError.type,
+					code: clientError.code,
+					status: clientError.status,
+					field: clientError.field,
+				},
 			};
 		}
 	}
