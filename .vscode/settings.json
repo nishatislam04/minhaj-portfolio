@@ -263,7 +263,7 @@
   "editor.codeLensFontFamily": "FiraCode Nerd Font Mono",
   "workbench.auxiliaryActivityBar.location": "bottom",
   "editor.mouseWheelScrollSensitivity": 3,
-  "workbench.colorTheme": "Two Monokai Darker",
+  "workbench.colorTheme": "Two Monokai",
   "workbench.layoutControl.enabled": false,
   "workbench.navigationControl.enabled": false,
   "window.commandCenter": false,

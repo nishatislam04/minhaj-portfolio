@@ -103,6 +103,10 @@ class UserService extends BaseService {
 		);
 	}
 
+	public async findFirstProfile() {
+		return await userRepository.findFirstProfile();
+	}
+
 	private generateSlug(payload: CreateUserPayload | UpdateUserPayload): string {
 		return `${payload.firstName}-${payload.lastName}-${payload?.phone?.slice(-4)}`.toLowerCase();
 	}

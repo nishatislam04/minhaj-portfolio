@@ -66,7 +66,20 @@ export class UserRepository extends BaseRepository {
 
 	public findFirstProfile() {
 		return this.runOperation("findFirstProfile", {}, async () => {
-			return prisma.profile.findFirst();
+			return prisma.profile.findFirst({
+				select: {
+					id: true,
+					firstName: true,
+					lastName: true,
+					email: true,
+					title: true,
+					bio: true,
+					phone: true,
+					locationLabel: true,
+					locationLink: true,
+					availability: true,
+				},
+			});
 		});
 	}
 }
