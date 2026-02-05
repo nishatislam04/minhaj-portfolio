@@ -3,6 +3,7 @@ import { getWorkExperiences } from "@/actions/work-experience-actions";
 import { AdminPageShell } from "@/app/(admin)/_components/admin-page-shell";
 import ModerateSkeleton from "../../_components/skeletons/moderate-skeleton";
 import WorkExperienceListings from "./_components/work-experience-listings";
+import WorkExperienceListingsSkeleton from "./_components/work-experience-listings-skeleton";
 import CreateWorkExperiencePage from "./create/page";
 
 /**
@@ -24,7 +25,9 @@ export default async function WorkExperiencePage() {
 			title="Work Experience"
 			description="Curate your professional timeline and highlight key accomplishments."
 		>
-			<WorkExperienceListings experiences={experiences} />
+			<Suspense fallback={<WorkExperienceListingsSkeleton />}>
+				<WorkExperienceListings experiences={experiences} />
+			</Suspense>
 		</AdminPageShell>
 	);
 }
