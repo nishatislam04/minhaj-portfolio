@@ -4,7 +4,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
-import type { z } from "zod";
 import { createProfileStats } from "@/actions/profile-stats-actions";
 import FormInput from "@/components/form/form-input";
 import FormResetButton from "@/components/form/form-reset-button";
@@ -26,7 +25,6 @@ interface ProfileStatsFormProps {
 }
 
 export default function ProfileStatsForm({ stats }: ProfileStatsFormProps) {
-	const router = useRouter();
 	const form = useForm<ProfileStatsFormInput>({
 		mode: "onBlur",
 		defaultValues: {

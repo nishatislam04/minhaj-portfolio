@@ -7,7 +7,7 @@ export default function Header() {
 				<SidebarTrigger className="bg-gray-900/80 text-gray-200 hover:bg-white/10">
 					Menu
 				</SidebarTrigger>
-				<div className="ml-2">
+				<div className="mr-auto ml-2">
 					<p className="text-emerald-300 text-sm uppercase tracking-[0.3em]">
 						Control Center
 					</p>

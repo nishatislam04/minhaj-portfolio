@@ -1,5 +1,3 @@
-import type { ToolboxCategoryServerInput } from "@/schema/toolbox-schema";
-
 export interface ToolboxItemDTO {
 	title: string;
 	icon?: string;

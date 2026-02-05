@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -76,8 +75,6 @@ export interface WorkExperienceEditFormProps {
 export function WorkExperienceEditForm({
 	experience,
 }: WorkExperienceEditFormProps) {
-	const router = useRouter();
-
 	const form = useForm<WorkExperienceFormInput>({
 		mode: "onBlur",
 		resolver: zodResolver(WorkExperienceFormSchema),
@@ -112,12 +109,7 @@ export function WorkExperienceEditForm({
 
 	return (
 		<div className="space-y-6">
-			{/* Header with title and delete action */}
-			<div className="mb-4 flex items-center justify-between">
-				<h2 className="font-semibold text-2xl text-emerald-300/90">
-					Edit work experience
-				</h2>
-
+			<div className="mb-4 flex justify-end">
 				<WorkExperienceDeleteAlert experienceId={experience.id} />
 			</div>
 

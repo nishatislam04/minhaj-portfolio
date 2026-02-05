@@ -16,11 +16,11 @@ export function AdminPageShell({
 	return (
 		<div className="space-y-6">
 			<div>
-				<h2 className="text-3xl font-semibold text-emerald-300/90 mb-8 capitalize">
+				<h2 className="mb-8 font-semibold text-3xl text-emerald-300/90 capitalize">
 					{title}
 				</h2>
 				{description ? (
-					<p className="text-sm text-gray-400 mt-2">{description}</p>
+					<p className="mt-2 text-gray-400 text-sm">{description}</p>
 				) : null}
 			</div>
 			{children ? <div className={className}>{children}</div> : null}

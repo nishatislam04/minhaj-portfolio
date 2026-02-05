@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { getAchievements } from "@/actions/achievement-actions";
 import { AdminPageShell } from "@/app/(admin)/_components/admin-page-shell";
+import VerySimpleSkeleton from "../../_components/skeletons/very-simple-skeleton";
 import AchievementForm from "./_components/achievement-form";
 
 export default async function AchievementPage() {
@@ -12,7 +14,17 @@ export default async function AchievementPage() {
 				Each achievement card is made of an info label, a number, and a short
 				text description.
 			</p>
-			<AchievementForm items={items} />
+			<Suspense
+				fallback={
+					<VerySimpleSkeleton
+						showHeaderButton={false}
+						showHeaderDescription={false}
+						showHeader={false}
+					/>
+				}
+			>
+				<AchievementForm items={items} />
+			</Suspense>
 		</AdminPageShell>
 	);
 }
