@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import prisma from "@/lib/prisma";
+import { userRepository } from "@/repository/user-repository";
 import type {
 	UserInfoCreateSchema,
 	UserInfoDeleteSchema,
@@ -39,17 +39,14 @@ class UserService extends BaseService {
 			data,
 			async (payload) => {
 				const slug = this.generateSlug(payload);
-				const profile = await prisma.profile.create({
-					data: {
-						...payload,
-						slug,
-					},
-					select: { id: true },
+				const profile = await userRepository.createProfile({
+					...payload,
+					slug,
 				});
 
 				return {
 					id: profile.id,
-					slug,
+					slug: profile.slug ?? slug,
 				};
 			},
 			{
@@ -69,16 +66,11 @@ class UserService extends BaseService {
 				const { id, ...updateData } = payload;
 				let slug: string | undefined;
 				if (updateData.firstName && updateData.lastName && updateData.phone) {
-					slug =
-						`${updateData.firstName}-${updateData.lastName}-${updateData.phone.slice(-4)}`.toLowerCase();
+					slug = this.generateSlug(payload);
 				}
-
-				await prisma.profile.update({
-					where: { id },
-					data: {
-						...updateData,
-						...(slug && { slug }),
-					},
+				await userRepository.updateProfile(id, {
+					...updateData,
+					...(slug && { slug }),
 				});
 
 				return {
@@ -100,8 +92,8 @@ class UserService extends BaseService {
 		return this.execute<DeleteUserPayload, DeleteUserResult>(
 			data,
 			async ({ id }) => {
-				await prisma.profile.delete({ where: { id } });
-				return { id };
+				const deleted = await userRepository.deleteProfile(id);
+				return { id: deleted.id };
 			},
 			{
 				activity: "delete",
@@ -111,8 +103,8 @@ class UserService extends BaseService {
 		);
 	}
 
-	private generateSlug(payload: CreateUserPayload): string {
-		return `${payload.firstName}-${payload.lastName}-${payload.phone.slice(-4)}`.toLowerCase();
+	private generateSlug(payload: CreateUserPayload | UpdateUserPayload): string {
+		return `${payload.firstName}-${payload.lastName}-${payload?.phone?.slice(-4)}`.toLowerCase();
 	}
 }
 
