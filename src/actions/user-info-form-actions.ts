@@ -6,6 +6,7 @@ import {
 	UserInfoDeleteSchema,
 	UserInfoUpdateSchema,
 } from "@/schema/user-info-form-schema";
+import { userService } from "@/services/user-service";
 import { safeServerAction } from "@/utils/validation";
 import { userValidation } from "@/validation/user-validation";
 
@@ -31,6 +32,9 @@ export const CreateUserInfo = async (data: ProfileCreateInput) => {
 
 	if (!validationResults.success) return validationResults.error;
 
+	const serviceResult = await userService.create(validationResults.data);
+
+	console.log(serviceResult);
 	// const validatedData = validationResults.data;
 	// const slug =
 	// 	`${validatedData.firstName}-${validatedData.lastName}-${validatedData.phone.slice(-4)}`.toLowerCase();
