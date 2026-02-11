@@ -108,7 +108,6 @@ export default function SocialLinksCreate() {
 								field={field}
 								fieldState={fieldState}
 								label="Icon (SVG/PNG)"
-								className="mb-8"
 								inputProps={{ accept: "image/*,image/svg+xml" }}
 							/>
 						)}
@@ -186,7 +185,6 @@ export default function SocialLinksCreate() {
 								field={field}
 								fieldState={fieldState}
 								label="Icon (SVG/PNG)"
-								className="mb-8"
 								inputProps={{ accept: "image/*,image/svg+xml" }}
 							/>
 						)}
@@ -249,7 +247,6 @@ export default function SocialLinksCreate() {
 								field={field}
 								fieldState={fieldState}
 								label="Icon (SVG/PNG)"
-								className="mb-8"
 								inputProps={{ accept: "image/*,image/svg+xml" }}
 							/>
 						)}
@@ -314,7 +311,6 @@ export default function SocialLinksCreate() {
 								field={field}
 								fieldState={fieldState}
 								label="Icon (SVG/PNG)"
-								className="mb-8"
 								inputProps={{ accept: "image/*,image/svg+xml" }}
 							/>
 						)}
