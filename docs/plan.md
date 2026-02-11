@@ -10,6 +10,10 @@
 - [] add our portfolio project itself as all projects section
 - [] update project results section. as newly description is being added alongside with existing title
 
+## features
+
+- [] modify the schema for social links so that we can add any amount of social links from the frontend and not specific amount of social links
+
 ## admin form
 
 - [] add more details plus example on the form inputs so that we dont have any confusion

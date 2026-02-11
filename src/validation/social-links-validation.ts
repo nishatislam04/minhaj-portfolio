@@ -2,7 +2,9 @@ import { SocialLinksFormSchema } from "@/schema/social-links-schema";
 
 import { BaseValidation } from "./base-validation";
 
-class SocialLinksValidation extends BaseValidation<typeof SocialLinksFormSchema> {
+class SocialLinksValidation extends BaseValidation<
+	typeof SocialLinksFormSchema
+> {
 	protected readonly schema = SocialLinksFormSchema;
 
 	constructor() {
@@ -11,6 +13,10 @@ class SocialLinksValidation extends BaseValidation<typeof SocialLinksFormSchema>
 
 	validateCreate(data: unknown) {
 		return this.validateWithSchema("create", SocialLinksFormSchema, data);
+	}
+
+	validateUpdate(data: unknown) {
+		return this.validateWithSchema("update", SocialLinksFormSchema, data);
 	}
 }
 

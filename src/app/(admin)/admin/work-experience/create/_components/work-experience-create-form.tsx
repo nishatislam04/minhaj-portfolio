@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -53,8 +52,6 @@ function buildCreateDefaults(): WorkExperienceFormInput {
 }
 
 export function WorkExperienceCreateForm() {
-	const router = useRouter();
-
 	const form = useForm<WorkExperienceFormInput>({
 		mode: "onBlur",
 		resolver: zodResolver(WorkExperienceFormSchema),
