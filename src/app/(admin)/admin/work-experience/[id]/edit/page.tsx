@@ -15,12 +15,10 @@ export default async function EditWorkExperiencePage({
 	const { id } = await params;
 	const results = await getWorkExperiences();
 
-	console.log(results, "resultaaaa");
-
 	if (!results.success || !results.data || results.data.length === 0)
 		notFound();
 
-	const experience = results.data?.find((exp: { id: string }) => exp.id === id);
+	const experience = results.data.find((exp: { id: string }) => exp.id === id);
 
 	if (!experience) notFound();
 

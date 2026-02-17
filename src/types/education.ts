@@ -1,4 +1,4 @@
-export type EducationEntry = {
+export type EducationDTO = {
 	id: string;
 	institution: string | null;
 	degree: string | null;
@@ -11,6 +11,13 @@ export type EducationEntry = {
 	sortOrder: number;
 };
 
+export type EducationEntry = EducationDTO;
+
 export interface EducationEditFormProps {
-	education: EducationEntry;
+	education: EducationDTO[];
+}
+
+export interface EducationMutationResult {
+	success: true;
+	message: string;
 }

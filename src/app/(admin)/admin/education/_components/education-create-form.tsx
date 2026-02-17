@@ -30,8 +30,6 @@ const DEFAULT_VALUES: EducationFormInput = {
 };
 
 export default function EducationCreateForm() {
-	const router = useRouter();
-
 	const form = useForm<EducationFormInput>({
 		mode: "onBlur",
 		resolver: zodResolver(EducationFormSchema),
@@ -57,7 +55,7 @@ export default function EducationCreateForm() {
 		action: (data) => createEducation(data),
 		resetOnSuccess: true,
 		onSuccess: (result, { router }) => {
-			router.refresh();
+			router.push("/admin/education");
 			toast.success(result.data?.message ?? "Education added successfully");
 		},
 		onError: (result, { form }) => {

@@ -8,12 +8,9 @@ import EducationEditForm from "./_components/education-edit-form";
 export default async function EducationPage() {
 	const result = await getEducation();
 
-	if (result.data === null) {
+	if (!result.success || !result.data || result.data.length === 0) {
 		return (
-			<AdminPageShell
-				title="Education"
-				description="Maintain academic milestones and certifications showcased on the portfolio."
-			>
+			<AdminPageShell title="Education Create">
 				<Suspense
 					fallback={
 						<ModerateSkeleton
@@ -28,16 +25,13 @@ export default async function EducationPage() {
 		);
 	}
 	return (
-		<AdminPageShell
-			title="Education"
-			description="Maintain academic milestones and certifications showcased on the portfolio."
-		>
+		<AdminPageShell title="Education Edit">
 			<Suspense
 				fallback={
 					<ModerateSkeleton showHeader={false} showHeaderDescription={false} />
 				}
 			>
-				<EducationEditForm education={result.data} />
+				<EducationEditForm education={result.data ?? []} />
 			</Suspense>
 		</AdminPageShell>
 	);

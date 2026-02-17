@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -12,45 +11,31 @@ import FormServerError from "@/components/form/form-server-error";
 import FormSubmitButton from "@/components/form/form-submit-button";
 import FormTextArea from "@/components/form/form-textarea";
 import { Button } from "@/components/ui/button";
-import {
-	Field,
-	FieldDescription,
-	FieldError,
-	FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import useAdminForm from "@/hooks/use-admin-form";
 import {
 	type EducationFormInput,
 	EducationFormSchema,
 } from "@/schema/education-schema";
-import type { EducationEntry } from "@/types/education";
-
-interface EducationEditFormProps {
-	education: EducationEntry;
-}
+import type { EducationEditFormProps } from "@/types/education";
 
 export default function EducationEditForm({
 	education,
 }: EducationEditFormProps) {
-	const router = useRouter();
-
 	const form = useForm<EducationFormInput>({
 		mode: "onBlur",
 		resolver: zodResolver(EducationFormSchema),
 		defaultValues: {
-			institution: education.institution ?? "",
-			degree: education.degree ?? "",
-			durationLabel: education.durationLabel ?? "",
-			startDate: education.startDate ?? "",
-			endDate: education.endDate ?? "",
-			gpa: education.gpa ?? "",
-			description: education.description ?? "",
-			sortOrder: education.sortOrder.toString(),
+			institution: education[0]?.institution ?? "",
+			degree: education[0]?.degree ?? "",
+			durationLabel: education[0]?.durationLabel ?? "",
+			startDate: education[0]?.startDate ?? "",
+			endDate: education[0]?.endDate ?? "",
+			gpa: education[0]?.gpa ?? "",
+			description: education[0]?.description ?? "",
+			sortOrder: education[0]?.sortOrder.toString() ?? "0",
 			highlights:
-				education.highlights.length > 0
-					? education.highlights
+				education[0]?.highlights && education[0].highlights.length > 0
+					? education[0].highlights
 					: [{ value: "" }],
 		},
 	});
@@ -71,7 +56,7 @@ export default function EducationEditForm({
 
 	const { handleSubmit, isDirty, isSubmitting } = useAdminForm({
 		form,
-		action: (data) => updateEducation(education.id, data),
+		action: (data) => updateEducation(education[0].id, data),
 		onSuccess: (result, { router }) => {
 			router.refresh();
 			toast.success(result.data?.message ?? "Education updated successfully");
