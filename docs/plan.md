@@ -13,7 +13,12 @@
 ## features
 
 - [] modify the schema for social links so that we can add any amount of social links from the frontend and not specific amount of social links
+- [] fix: work experience edit page loading skeleton
 
 ## admin form
 
 - [] add more details plus example on the form inputs so that we dont have any confusion
+
+## misc
+
+- [] we need to study typescript types more thoroughly. so that we can fix those types error in server and client side

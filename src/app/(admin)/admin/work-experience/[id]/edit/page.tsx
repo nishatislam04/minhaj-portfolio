@@ -13,11 +13,14 @@ export default async function EditWorkExperiencePage({
 	params,
 }: EditWorkExperiencePageProps): Promise<ReactElement> {
 	const { id } = await params;
-	const result = await getWorkExperiences();
+	const results = await getWorkExperiences();
 
-	if (!result.success && result.data.length === 0) notFound();
+	console.log(results, "resultaaaa");
 
-	const experience = result.data.find((exp) => exp.id === id);
+	if (!results.success || !results.data || results.data.length === 0)
+		notFound();
+
+	const experience = results.data?.find((exp: { id: string }) => exp.id === id);
 
 	if (!experience) notFound();
 

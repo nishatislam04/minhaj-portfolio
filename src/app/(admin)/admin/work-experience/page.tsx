@@ -13,7 +13,7 @@ export default async function WorkExperiencePage() {
 	const result = await getWorkExperiences();
 	const experiences = result.success ? result.data : [];
 
-	if (experiences.length === 0)
+	if (experiences?.length === 0)
 		return (
 			<Suspense fallback={<ModerateSkeleton />}>
 				<CreateWorkExperiencePage />
@@ -26,7 +26,7 @@ export default async function WorkExperiencePage() {
 			description="Curate your professional timeline and highlight key accomplishments."
 		>
 			<Suspense fallback={<WorkExperienceListingsSkeleton />}>
-				<WorkExperienceListings experiences={experiences} />
+				<WorkExperienceListings experiences={experiences ?? []} />
 			</Suspense>
 		</AdminPageShell>
 	);

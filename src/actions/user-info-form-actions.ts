@@ -26,11 +26,7 @@ export const updateUserInfoForm = async (data: unknown) => {
 };
 
 export const getUserInfo = async () => {
-	const data = await userService.findFirstProfile();
-	return {
-		success: data !== null,
-		data: data ?? null,
-	};
+	return await userService.findFirstProfile();
 };
 
 export const deleteUserInfo = async (data: unknown) =>

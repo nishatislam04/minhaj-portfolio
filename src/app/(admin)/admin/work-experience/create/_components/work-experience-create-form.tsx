@@ -73,7 +73,7 @@ export function WorkExperienceCreateForm() {
 		action: (data) => createWorkExperience(data),
 		resetOnSuccess: true,
 		onSuccess: (result, { router }) => {
-			router.refresh();
+			router.push("/admin/work-experience");
 			toast.success(
 				result.data?.message ?? "Work experience created successfully",
 			);
