@@ -8,7 +8,9 @@ import SocialLinksEdit from "./_components/social-links-edit";
 export default async function SocialLinksPage() {
 	const result = await getSocialLinks();
 
-	if (result.success && result.data.length > 0) {
+	console.log("social.links.get", result);
+
+	if (result.success && result.data && result.data.length > 0) {
 		return (
 			<AdminPageShell
 				title="Social Links"

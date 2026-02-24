@@ -13,7 +13,7 @@
 ## features
 
 - [] modify the schema for social links so that we can add any amount of social links from the frontend and not specific amount of social links
-- [] fix: work experience edit page loading skeleton
+- [] fix: work experience page and edit page loading skeleton
 
 ## admin form
 

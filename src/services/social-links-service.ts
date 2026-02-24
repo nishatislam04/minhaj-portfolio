@@ -1,9 +1,9 @@
 import type { z } from "zod";
+import type { SocialLink } from "@/generated/client";
 import { socialLinksRepository } from "@/repository/social-links-repository";
 import type { SocialLinksFormSchema } from "@/schema/social-links-schema";
 import type { AdminFormActionResult } from "@/types/admin-form";
 import { uploadPublicFile } from "@/utils/file-upload";
-
 import { BaseService } from "./base-service";
 
 type SocialLinksCreatePayload = z.output<typeof SocialLinksFormSchema>;
@@ -161,16 +161,11 @@ class SocialLinksService extends BaseService {
 	}
 
 	public async getAll() {
-		return this.execute<
-			null,
-			{
-				items: Awaited<ReturnType<typeof socialLinksRepository.findAllOrdered>>;
-			}
-		>(
+		return this.execute(
 			null,
 			async () => {
 				const items = await socialLinksRepository.findAllOrdered();
-				return { items };
+				return items.filter((item): item is SocialLink => item !== null);
 			},
 			{
 				activity: "getAll",
