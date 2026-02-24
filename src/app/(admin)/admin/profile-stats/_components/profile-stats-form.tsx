@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { createProfileStats } from "@/actions/profile-stats-actions";
@@ -13,15 +12,10 @@ import {
 	type ProfileStatsFormInput,
 	ProfileStatsFormSchema,
 } from "@/schema/profile-stats-schema";
+import type { ProfileStatsDTO } from "@/types/profile-stats";
 
 interface ProfileStatsFormProps {
-	stats: {
-		id: string;
-		experienceLabel: string | null;
-		projectsCompletedLabel: string | null;
-		technologiesLabel: string | null;
-		clientSatisfactionLabel: string | null;
-	};
+	stats: ProfileStatsDTO;
 }
 
 export default function ProfileStatsForm({ stats }: ProfileStatsFormProps) {

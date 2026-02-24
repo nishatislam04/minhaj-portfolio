@@ -1,4 +1,5 @@
 import type { AdminFormActionResult } from "@/types/admin-form";
+import type { ClientError } from "@/utils/error";
 
 interface ServiceContext<TInput, TResult extends object> {
 	input: TInput;
@@ -19,7 +20,7 @@ export abstract class BaseService {
 		handler: (data: TInput) => Promise<TResult>,
 		options: ExecuteOptions = {},
 	): Promise<AdminFormActionResult<TResult>> {
-		const { activity = "default", successMessage, errorMessage } = options;
+		const { activity = "default", successMessage } = options;
 		const context: ServiceContext<TInput, TResult> = { input };
 		try {
 			this.log(`execute:${activity}:start`, { input });
