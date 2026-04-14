@@ -273,7 +273,6 @@ export type ProfileWhereInput = {
   socialLinks?: Prisma.SocialLinkListRelationFilter
   workExperiences?: Prisma.WorkExperienceListRelationFilter
   educationEntries?: Prisma.EducationListRelationFilter
-  toolboxCategories?: Prisma.ToolboxCategoryListRelationFilter
   portfolioProjects?: Prisma.PortfolioProjectListRelationFilter
   achievements?: Prisma.AchievementListRelationFilter
   stats?: Prisma.XOR<Prisma.ProfileStatsNullableScalarRelationFilter, Prisma.ProfileStatsWhereInput> | null
@@ -302,7 +301,6 @@ export type ProfileOrderByWithRelationInput = {
   socialLinks?: Prisma.SocialLinkOrderByRelationAggregateInput
   workExperiences?: Prisma.WorkExperienceOrderByRelationAggregateInput
   educationEntries?: Prisma.EducationOrderByRelationAggregateInput
-  toolboxCategories?: Prisma.ToolboxCategoryOrderByRelationAggregateInput
   portfolioProjects?: Prisma.PortfolioProjectOrderByRelationAggregateInput
   achievements?: Prisma.AchievementOrderByRelationAggregateInput
   stats?: Prisma.ProfileStatsOrderByWithRelationInput
@@ -334,7 +332,6 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   socialLinks?: Prisma.SocialLinkListRelationFilter
   workExperiences?: Prisma.WorkExperienceListRelationFilter
   educationEntries?: Prisma.EducationListRelationFilter
-  toolboxCategories?: Prisma.ToolboxCategoryListRelationFilter
   portfolioProjects?: Prisma.PortfolioProjectListRelationFilter
   achievements?: Prisma.AchievementListRelationFilter
   stats?: Prisma.XOR<Prisma.ProfileStatsNullableScalarRelationFilter, Prisma.ProfileStatsWhereInput> | null
@@ -409,7 +406,6 @@ export type ProfileCreateInput = {
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
@@ -438,7 +434,6 @@ export type ProfileUncheckedCreateInput = {
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
@@ -467,7 +462,6 @@ export type ProfileUpdateInput = {
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
@@ -496,7 +490,6 @@ export type ProfileUncheckedUpdateInput = {
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
@@ -694,20 +687,6 @@ export type ProfileUpdateOneRequiredWithoutEducationEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutEducationEntriesInput, Prisma.ProfileUpdateWithoutEducationEntriesInput>, Prisma.ProfileUncheckedUpdateWithoutEducationEntriesInput>
 }
 
-export type ProfileCreateNestedOneWithoutToolboxCategoriesInput = {
-  create?: Prisma.XOR<Prisma.ProfileCreateWithoutToolboxCategoriesInput, Prisma.ProfileUncheckedCreateWithoutToolboxCategoriesInput>
-  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutToolboxCategoriesInput
-  connect?: Prisma.ProfileWhereUniqueInput
-}
-
-export type ProfileUpdateOneRequiredWithoutToolboxCategoriesNestedInput = {
-  create?: Prisma.XOR<Prisma.ProfileCreateWithoutToolboxCategoriesInput, Prisma.ProfileUncheckedCreateWithoutToolboxCategoriesInput>
-  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutToolboxCategoriesInput
-  upsert?: Prisma.ProfileUpsertWithoutToolboxCategoriesInput
-  connect?: Prisma.ProfileWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutToolboxCategoriesInput, Prisma.ProfileUpdateWithoutToolboxCategoriesInput>, Prisma.ProfileUncheckedUpdateWithoutToolboxCategoriesInput>
-}
-
 export type ProfileCreateNestedOneWithoutPortfolioProjectsInput = {
   create?: Prisma.XOR<Prisma.ProfileCreateWithoutPortfolioProjectsInput, Prisma.ProfileUncheckedCreateWithoutPortfolioProjectsInput>
   connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutPortfolioProjectsInput
@@ -787,7 +766,6 @@ export type ProfileCreateWithoutUsersInput = {
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
@@ -815,7 +793,6 @@ export type ProfileUncheckedCreateWithoutUsersInput = {
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
@@ -859,7 +836,6 @@ export type ProfileUpdateWithoutUsersInput = {
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
@@ -887,7 +863,6 @@ export type ProfileUncheckedUpdateWithoutUsersInput = {
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
@@ -914,7 +889,6 @@ export type ProfileCreateWithoutSocialLinksInput = {
   updatedAt?: Date | string
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
@@ -942,7 +916,6 @@ export type ProfileUncheckedCreateWithoutSocialLinksInput = {
   updatedAt?: Date | string
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
@@ -986,7 +959,6 @@ export type ProfileUpdateWithoutSocialLinksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
@@ -1014,7 +986,6 @@ export type ProfileUncheckedUpdateWithoutSocialLinksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
@@ -1042,7 +1013,6 @@ export type ProfileCreateWithoutWorkExperiencesInput = {
   updatedAt?: Date | string
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
@@ -1070,7 +1040,6 @@ export type ProfileUncheckedCreateWithoutWorkExperiencesInput = {
   updatedAt?: Date | string
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
@@ -1114,7 +1083,6 @@ export type ProfileUpdateWithoutWorkExperiencesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
@@ -1142,7 +1110,6 @@ export type ProfileUncheckedUpdateWithoutWorkExperiencesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
@@ -1170,7 +1137,6 @@ export type ProfileCreateWithoutEducationEntriesInput = {
   updatedAt?: Date | string
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
@@ -1198,7 +1164,6 @@ export type ProfileUncheckedCreateWithoutEducationEntriesInput = {
   updatedAt?: Date | string
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
@@ -1242,7 +1207,6 @@ export type ProfileUpdateWithoutEducationEntriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
@@ -1270,135 +1234,6 @@ export type ProfileUncheckedUpdateWithoutEducationEntriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
-  portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
-  achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
-  stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
-  tapeWords?: Prisma.TapeWordUncheckedUpdateManyWithoutProfileNestedInput
-  users?: Prisma.UserUncheckedUpdateManyWithoutProfileNestedInput
-}
-
-export type ProfileCreateWithoutToolboxCategoriesInput = {
-  id?: string
-  slug: string
-  userName?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  surName?: string | null
-  title: string
-  bio: string
-  email: string
-  phone: string
-  locationLabel: string
-  locationLink: string
-  availability: string
-  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  techStack?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
-  workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
-  educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
-  achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
-  stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
-  tapeWords?: Prisma.TapeWordCreateNestedManyWithoutProfileInput
-  users?: Prisma.UserCreateNestedManyWithoutProfileInput
-}
-
-export type ProfileUncheckedCreateWithoutToolboxCategoriesInput = {
-  id?: string
-  slug: string
-  userName?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  surName?: string | null
-  title: string
-  bio: string
-  email: string
-  phone: string
-  locationLabel: string
-  locationLink: string
-  availability: string
-  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  techStack?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
-  workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
-  educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
-  achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
-  stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
-  tapeWords?: Prisma.TapeWordUncheckedCreateNestedManyWithoutProfileInput
-  users?: Prisma.UserUncheckedCreateNestedManyWithoutProfileInput
-}
-
-export type ProfileCreateOrConnectWithoutToolboxCategoriesInput = {
-  where: Prisma.ProfileWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProfileCreateWithoutToolboxCategoriesInput, Prisma.ProfileUncheckedCreateWithoutToolboxCategoriesInput>
-}
-
-export type ProfileUpsertWithoutToolboxCategoriesInput = {
-  update: Prisma.XOR<Prisma.ProfileUpdateWithoutToolboxCategoriesInput, Prisma.ProfileUncheckedUpdateWithoutToolboxCategoriesInput>
-  create: Prisma.XOR<Prisma.ProfileCreateWithoutToolboxCategoriesInput, Prisma.ProfileUncheckedCreateWithoutToolboxCategoriesInput>
-  where?: Prisma.ProfileWhereInput
-}
-
-export type ProfileUpdateToOneWithWhereWithoutToolboxCategoriesInput = {
-  where?: Prisma.ProfileWhereInput
-  data: Prisma.XOR<Prisma.ProfileUpdateWithoutToolboxCategoriesInput, Prisma.ProfileUncheckedUpdateWithoutToolboxCategoriesInput>
-}
-
-export type ProfileUpdateWithoutToolboxCategoriesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  surName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  locationLabel?: Prisma.StringFieldUpdateOperationsInput | string
-  locationLink?: Prisma.StringFieldUpdateOperationsInput | string
-  availability?: Prisma.StringFieldUpdateOperationsInput | string
-  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  techStack?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
-  workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
-  educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
-  achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
-  stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
-  tapeWords?: Prisma.TapeWordUpdateManyWithoutProfileNestedInput
-  users?: Prisma.UserUpdateManyWithoutProfileNestedInput
-}
-
-export type ProfileUncheckedUpdateWithoutToolboxCategoriesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  surName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  locationLabel?: Prisma.StringFieldUpdateOperationsInput | string
-  locationLink?: Prisma.StringFieldUpdateOperationsInput | string
-  availability?: Prisma.StringFieldUpdateOperationsInput | string
-  skills?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  techStack?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
-  workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
-  educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
@@ -1427,7 +1262,6 @@ export type ProfileCreateWithoutPortfolioProjectsInput = {
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
   tapeWords?: Prisma.TapeWordCreateNestedManyWithoutProfileInput
@@ -1455,7 +1289,6 @@ export type ProfileUncheckedCreateWithoutPortfolioProjectsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
   tapeWords?: Prisma.TapeWordUncheckedCreateNestedManyWithoutProfileInput
@@ -1499,7 +1332,6 @@ export type ProfileUpdateWithoutPortfolioProjectsInput = {
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
   tapeWords?: Prisma.TapeWordUpdateManyWithoutProfileNestedInput
@@ -1527,7 +1359,6 @@ export type ProfileUncheckedUpdateWithoutPortfolioProjectsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
   tapeWords?: Prisma.TapeWordUncheckedUpdateManyWithoutProfileNestedInput
@@ -1555,7 +1386,6 @@ export type ProfileCreateWithoutStatsInput = {
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   tapeWords?: Prisma.TapeWordCreateNestedManyWithoutProfileInput
@@ -1583,7 +1413,6 @@ export type ProfileUncheckedCreateWithoutStatsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   tapeWords?: Prisma.TapeWordUncheckedCreateNestedManyWithoutProfileInput
@@ -1627,7 +1456,6 @@ export type ProfileUpdateWithoutStatsInput = {
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   tapeWords?: Prisma.TapeWordUpdateManyWithoutProfileNestedInput
@@ -1655,7 +1483,6 @@ export type ProfileUncheckedUpdateWithoutStatsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   tapeWords?: Prisma.TapeWordUncheckedUpdateManyWithoutProfileNestedInput
@@ -1683,7 +1510,6 @@ export type ProfileCreateWithoutAchievementsInput = {
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
   tapeWords?: Prisma.TapeWordCreateNestedManyWithoutProfileInput
@@ -1711,7 +1537,6 @@ export type ProfileUncheckedCreateWithoutAchievementsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
   tapeWords?: Prisma.TapeWordUncheckedCreateNestedManyWithoutProfileInput
@@ -1755,7 +1580,6 @@ export type ProfileUpdateWithoutAchievementsInput = {
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
   tapeWords?: Prisma.TapeWordUpdateManyWithoutProfileNestedInput
@@ -1783,7 +1607,6 @@ export type ProfileUncheckedUpdateWithoutAchievementsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
   tapeWords?: Prisma.TapeWordUncheckedUpdateManyWithoutProfileNestedInput
@@ -1811,7 +1634,6 @@ export type ProfileCreateWithoutTapeWordsInput = {
   socialLinks?: Prisma.SocialLinkCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsCreateNestedOneWithoutProfileInput
@@ -1839,7 +1661,6 @@ export type ProfileUncheckedCreateWithoutTapeWordsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutProfileInput
   workExperiences?: Prisma.WorkExperienceUncheckedCreateNestedManyWithoutProfileInput
   educationEntries?: Prisma.EducationUncheckedCreateNestedManyWithoutProfileInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedCreateNestedManyWithoutProfileInput
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutProfileInput
   stats?: Prisma.ProfileStatsUncheckedCreateNestedOneWithoutProfileInput
@@ -1883,7 +1704,6 @@ export type ProfileUpdateWithoutTapeWordsInput = {
   socialLinks?: Prisma.SocialLinkUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUpdateOneWithoutProfileNestedInput
@@ -1911,7 +1731,6 @@ export type ProfileUncheckedUpdateWithoutTapeWordsInput = {
   socialLinks?: Prisma.SocialLinkUncheckedUpdateManyWithoutProfileNestedInput
   workExperiences?: Prisma.WorkExperienceUncheckedUpdateManyWithoutProfileNestedInput
   educationEntries?: Prisma.EducationUncheckedUpdateManyWithoutProfileNestedInput
-  toolboxCategories?: Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput
   portfolioProjects?: Prisma.PortfolioProjectUncheckedUpdateManyWithoutProfileNestedInput
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutProfileNestedInput
   stats?: Prisma.ProfileStatsUncheckedUpdateOneWithoutProfileNestedInput
@@ -1927,7 +1746,6 @@ export type ProfileCountOutputType = {
   socialLinks: number
   workExperiences: number
   educationEntries: number
-  toolboxCategories: number
   portfolioProjects: number
   achievements: number
   tapeWords: number
@@ -1938,7 +1756,6 @@ export type ProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   socialLinks?: boolean | ProfileCountOutputTypeCountSocialLinksArgs
   workExperiences?: boolean | ProfileCountOutputTypeCountWorkExperiencesArgs
   educationEntries?: boolean | ProfileCountOutputTypeCountEducationEntriesArgs
-  toolboxCategories?: boolean | ProfileCountOutputTypeCountToolboxCategoriesArgs
   portfolioProjects?: boolean | ProfileCountOutputTypeCountPortfolioProjectsArgs
   achievements?: boolean | ProfileCountOutputTypeCountAchievementsArgs
   tapeWords?: boolean | ProfileCountOutputTypeCountTapeWordsArgs
@@ -1974,13 +1791,6 @@ export type ProfileCountOutputTypeCountWorkExperiencesArgs<ExtArgs extends runti
  */
 export type ProfileCountOutputTypeCountEducationEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EducationWhereInput
-}
-
-/**
- * ProfileCountOutputType without action
- */
-export type ProfileCountOutputTypeCountToolboxCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ToolboxCategoryWhereInput
 }
 
 /**
@@ -2033,7 +1843,6 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   socialLinks?: boolean | Prisma.Profile$socialLinksArgs<ExtArgs>
   workExperiences?: boolean | Prisma.Profile$workExperiencesArgs<ExtArgs>
   educationEntries?: boolean | Prisma.Profile$educationEntriesArgs<ExtArgs>
-  toolboxCategories?: boolean | Prisma.Profile$toolboxCategoriesArgs<ExtArgs>
   portfolioProjects?: boolean | Prisma.Profile$portfolioProjectsArgs<ExtArgs>
   achievements?: boolean | Prisma.Profile$achievementsArgs<ExtArgs>
   stats?: boolean | Prisma.Profile$statsArgs<ExtArgs>
@@ -2107,7 +1916,6 @@ export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   socialLinks?: boolean | Prisma.Profile$socialLinksArgs<ExtArgs>
   workExperiences?: boolean | Prisma.Profile$workExperiencesArgs<ExtArgs>
   educationEntries?: boolean | Prisma.Profile$educationEntriesArgs<ExtArgs>
-  toolboxCategories?: boolean | Prisma.Profile$toolboxCategoriesArgs<ExtArgs>
   portfolioProjects?: boolean | Prisma.Profile$portfolioProjectsArgs<ExtArgs>
   achievements?: boolean | Prisma.Profile$achievementsArgs<ExtArgs>
   stats?: boolean | Prisma.Profile$statsArgs<ExtArgs>
@@ -2127,7 +1935,6 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     socialLinks: Prisma.$SocialLinkPayload<ExtArgs>[]
     workExperiences: Prisma.$WorkExperiencePayload<ExtArgs>[]
     educationEntries: Prisma.$EducationPayload<ExtArgs>[]
-    toolboxCategories: Prisma.$ToolboxCategoryPayload<ExtArgs>[]
     portfolioProjects: Prisma.$PortfolioProjectPayload<ExtArgs>[]
     achievements: Prisma.$AchievementPayload<ExtArgs>[]
     stats: Prisma.$ProfileStatsPayload<ExtArgs> | null
@@ -2568,7 +2375,6 @@ export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.
   socialLinks<T extends Prisma.Profile$socialLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$socialLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SocialLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workExperiences<T extends Prisma.Profile$workExperiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$workExperiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   educationEntries<T extends Prisma.Profile$educationEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$educationEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EducationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  toolboxCategories<T extends Prisma.Profile$toolboxCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$toolboxCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ToolboxCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfolioProjects<T extends Prisma.Profile$portfolioProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$portfolioProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   achievements<T extends Prisma.Profile$achievementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$achievementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stats<T extends Prisma.Profile$statsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$statsArgs<ExtArgs>>): Prisma.Prisma__ProfileStatsClient<runtime.Types.Result.GetResult<Prisma.$ProfileStatsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3077,30 +2883,6 @@ export type Profile$educationEntriesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.EducationScalarFieldEnum | Prisma.EducationScalarFieldEnum[]
-}
-
-/**
- * Profile.toolboxCategories
- */
-export type Profile$toolboxCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ToolboxCategory
-   */
-  select?: Prisma.ToolboxCategorySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ToolboxCategory
-   */
-  omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
-  where?: Prisma.ToolboxCategoryWhereInput
-  orderBy?: Prisma.ToolboxCategoryOrderByWithRelationInput | Prisma.ToolboxCategoryOrderByWithRelationInput[]
-  cursor?: Prisma.ToolboxCategoryWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ToolboxCategoryScalarFieldEnum | Prisma.ToolboxCategoryScalarFieldEnum[]
 }
 
 /**

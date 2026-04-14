@@ -37,8 +37,6 @@ export type ToolboxCategorySumAggregateOutputType = {
 
 export type ToolboxCategoryMinAggregateOutputType = {
   id: string | null
-  profileId: string | null
-  slug: string | null
   title: string | null
   color: string | null
   isPublic: boolean | null
@@ -49,8 +47,6 @@ export type ToolboxCategoryMinAggregateOutputType = {
 
 export type ToolboxCategoryMaxAggregateOutputType = {
   id: string | null
-  profileId: string | null
-  slug: string | null
   title: string | null
   color: string | null
   isPublic: boolean | null
@@ -61,8 +57,6 @@ export type ToolboxCategoryMaxAggregateOutputType = {
 
 export type ToolboxCategoryCountAggregateOutputType = {
   id: number
-  profileId: number
-  slug: number
   title: number
   color: number
   items: number
@@ -84,8 +78,6 @@ export type ToolboxCategorySumAggregateInputType = {
 
 export type ToolboxCategoryMinAggregateInputType = {
   id?: true
-  profileId?: true
-  slug?: true
   title?: true
   color?: true
   isPublic?: true
@@ -96,8 +88,6 @@ export type ToolboxCategoryMinAggregateInputType = {
 
 export type ToolboxCategoryMaxAggregateInputType = {
   id?: true
-  profileId?: true
-  slug?: true
   title?: true
   color?: true
   isPublic?: true
@@ -108,8 +98,6 @@ export type ToolboxCategoryMaxAggregateInputType = {
 
 export type ToolboxCategoryCountAggregateInputType = {
   id?: true
-  profileId?: true
-  slug?: true
   title?: true
   color?: true
   items?: true
@@ -208,8 +196,6 @@ export type ToolboxCategoryGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 
 export type ToolboxCategoryGroupByOutputType = {
   id: string
-  profileId: string
-  slug: string
   title: string
   color: string | null
   items: runtime.JsonValue
@@ -244,8 +230,6 @@ export type ToolboxCategoryWhereInput = {
   OR?: Prisma.ToolboxCategoryWhereInput[]
   NOT?: Prisma.ToolboxCategoryWhereInput | Prisma.ToolboxCategoryWhereInput[]
   id?: Prisma.StringFilter<"ToolboxCategory"> | string
-  profileId?: Prisma.StringFilter<"ToolboxCategory"> | string
-  slug?: Prisma.StringFilter<"ToolboxCategory"> | string
   title?: Prisma.StringFilter<"ToolboxCategory"> | string
   color?: Prisma.StringNullableFilter<"ToolboxCategory"> | string | null
   items?: Prisma.JsonFilter<"ToolboxCategory">
@@ -253,13 +237,10 @@ export type ToolboxCategoryWhereInput = {
   sortOrder?: Prisma.IntFilter<"ToolboxCategory"> | number
   createdAt?: Prisma.DateTimeFilter<"ToolboxCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ToolboxCategory"> | Date | string
-  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
 }
 
 export type ToolboxCategoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  profileId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   items?: Prisma.SortOrder
@@ -267,17 +248,13 @@ export type ToolboxCategoryOrderByWithRelationInput = {
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  profile?: Prisma.ProfileOrderByWithRelationInput
 }
 
 export type ToolboxCategoryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  profileId_slug?: Prisma.ToolboxCategoryProfileIdSlugCompoundUniqueInput
   AND?: Prisma.ToolboxCategoryWhereInput | Prisma.ToolboxCategoryWhereInput[]
   OR?: Prisma.ToolboxCategoryWhereInput[]
   NOT?: Prisma.ToolboxCategoryWhereInput | Prisma.ToolboxCategoryWhereInput[]
-  profileId?: Prisma.StringFilter<"ToolboxCategory"> | string
-  slug?: Prisma.StringFilter<"ToolboxCategory"> | string
   title?: Prisma.StringFilter<"ToolboxCategory"> | string
   color?: Prisma.StringNullableFilter<"ToolboxCategory"> | string | null
   items?: Prisma.JsonFilter<"ToolboxCategory">
@@ -285,13 +262,10 @@ export type ToolboxCategoryWhereUniqueInput = Prisma.AtLeast<{
   sortOrder?: Prisma.IntFilter<"ToolboxCategory"> | number
   createdAt?: Prisma.DateTimeFilter<"ToolboxCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ToolboxCategory"> | Date | string
-  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
-}, "id" | "profileId_slug">
+}, "id">
 
 export type ToolboxCategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  profileId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   items?: Prisma.SortOrder
@@ -311,8 +285,6 @@ export type ToolboxCategoryScalarWhereWithAggregatesInput = {
   OR?: Prisma.ToolboxCategoryScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ToolboxCategoryScalarWhereWithAggregatesInput | Prisma.ToolboxCategoryScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ToolboxCategory"> | string
-  profileId?: Prisma.StringWithAggregatesFilter<"ToolboxCategory"> | string
-  slug?: Prisma.StringWithAggregatesFilter<"ToolboxCategory"> | string
   title?: Prisma.StringWithAggregatesFilter<"ToolboxCategory"> | string
   color?: Prisma.StringNullableWithAggregatesFilter<"ToolboxCategory"> | string | null
   items?: Prisma.JsonWithAggregatesFilter<"ToolboxCategory">
@@ -324,7 +296,6 @@ export type ToolboxCategoryScalarWhereWithAggregatesInput = {
 
 export type ToolboxCategoryCreateInput = {
   id?: string
-  slug: string
   title: string
   color?: string | null
   items: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -332,13 +303,10 @@ export type ToolboxCategoryCreateInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  profile: Prisma.ProfileCreateNestedOneWithoutToolboxCategoriesInput
 }
 
 export type ToolboxCategoryUncheckedCreateInput = {
   id?: string
-  profileId: string
-  slug: string
   title: string
   color?: string | null
   items: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -350,7 +318,6 @@ export type ToolboxCategoryUncheckedCreateInput = {
 
 export type ToolboxCategoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -358,13 +325,10 @@ export type ToolboxCategoryUpdateInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  profile?: Prisma.ProfileUpdateOneRequiredWithoutToolboxCategoriesNestedInput
 }
 
 export type ToolboxCategoryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  profileId?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -376,8 +340,6 @@ export type ToolboxCategoryUncheckedUpdateInput = {
 
 export type ToolboxCategoryCreateManyInput = {
   id?: string
-  profileId: string
-  slug: string
   title: string
   color?: string | null
   items: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -389,7 +351,6 @@ export type ToolboxCategoryCreateManyInput = {
 
 export type ToolboxCategoryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -401,8 +362,6 @@ export type ToolboxCategoryUpdateManyMutationInput = {
 
 export type ToolboxCategoryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  profileId?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -412,25 +371,8 @@ export type ToolboxCategoryUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ToolboxCategoryListRelationFilter = {
-  every?: Prisma.ToolboxCategoryWhereInput
-  some?: Prisma.ToolboxCategoryWhereInput
-  none?: Prisma.ToolboxCategoryWhereInput
-}
-
-export type ToolboxCategoryOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type ToolboxCategoryProfileIdSlugCompoundUniqueInput = {
-  profileId: string
-  slug: string
-}
-
 export type ToolboxCategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  profileId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   color?: Prisma.SortOrder
   items?: Prisma.SortOrder
@@ -446,8 +388,6 @@ export type ToolboxCategoryAvgOrderByAggregateInput = {
 
 export type ToolboxCategoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  profileId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
@@ -458,8 +398,6 @@ export type ToolboxCategoryMaxOrderByAggregateInput = {
 
 export type ToolboxCategoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  profileId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
@@ -472,168 +410,10 @@ export type ToolboxCategorySumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
 }
 
-export type ToolboxCategoryCreateNestedManyWithoutProfileInput = {
-  create?: Prisma.XOR<Prisma.ToolboxCategoryCreateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput> | Prisma.ToolboxCategoryCreateWithoutProfileInput[] | Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput[]
-  connectOrCreate?: Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput | Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput[]
-  createMany?: Prisma.ToolboxCategoryCreateManyProfileInputEnvelope
-  connect?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-}
-
-export type ToolboxCategoryUncheckedCreateNestedManyWithoutProfileInput = {
-  create?: Prisma.XOR<Prisma.ToolboxCategoryCreateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput> | Prisma.ToolboxCategoryCreateWithoutProfileInput[] | Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput[]
-  connectOrCreate?: Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput | Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput[]
-  createMany?: Prisma.ToolboxCategoryCreateManyProfileInputEnvelope
-  connect?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-}
-
-export type ToolboxCategoryUpdateManyWithoutProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.ToolboxCategoryCreateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput> | Prisma.ToolboxCategoryCreateWithoutProfileInput[] | Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput[]
-  connectOrCreate?: Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput | Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput[]
-  upsert?: Prisma.ToolboxCategoryUpsertWithWhereUniqueWithoutProfileInput | Prisma.ToolboxCategoryUpsertWithWhereUniqueWithoutProfileInput[]
-  createMany?: Prisma.ToolboxCategoryCreateManyProfileInputEnvelope
-  set?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  disconnect?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  delete?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  connect?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  update?: Prisma.ToolboxCategoryUpdateWithWhereUniqueWithoutProfileInput | Prisma.ToolboxCategoryUpdateWithWhereUniqueWithoutProfileInput[]
-  updateMany?: Prisma.ToolboxCategoryUpdateManyWithWhereWithoutProfileInput | Prisma.ToolboxCategoryUpdateManyWithWhereWithoutProfileInput[]
-  deleteMany?: Prisma.ToolboxCategoryScalarWhereInput | Prisma.ToolboxCategoryScalarWhereInput[]
-}
-
-export type ToolboxCategoryUncheckedUpdateManyWithoutProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.ToolboxCategoryCreateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput> | Prisma.ToolboxCategoryCreateWithoutProfileInput[] | Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput[]
-  connectOrCreate?: Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput | Prisma.ToolboxCategoryCreateOrConnectWithoutProfileInput[]
-  upsert?: Prisma.ToolboxCategoryUpsertWithWhereUniqueWithoutProfileInput | Prisma.ToolboxCategoryUpsertWithWhereUniqueWithoutProfileInput[]
-  createMany?: Prisma.ToolboxCategoryCreateManyProfileInputEnvelope
-  set?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  disconnect?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  delete?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  connect?: Prisma.ToolboxCategoryWhereUniqueInput | Prisma.ToolboxCategoryWhereUniqueInput[]
-  update?: Prisma.ToolboxCategoryUpdateWithWhereUniqueWithoutProfileInput | Prisma.ToolboxCategoryUpdateWithWhereUniqueWithoutProfileInput[]
-  updateMany?: Prisma.ToolboxCategoryUpdateManyWithWhereWithoutProfileInput | Prisma.ToolboxCategoryUpdateManyWithWhereWithoutProfileInput[]
-  deleteMany?: Prisma.ToolboxCategoryScalarWhereInput | Prisma.ToolboxCategoryScalarWhereInput[]
-}
-
-export type ToolboxCategoryCreateWithoutProfileInput = {
-  id?: string
-  slug: string
-  title: string
-  color?: string | null
-  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  isPublic?: boolean
-  sortOrder?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ToolboxCategoryUncheckedCreateWithoutProfileInput = {
-  id?: string
-  slug: string
-  title: string
-  color?: string | null
-  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  isPublic?: boolean
-  sortOrder?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ToolboxCategoryCreateOrConnectWithoutProfileInput = {
-  where: Prisma.ToolboxCategoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.ToolboxCategoryCreateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput>
-}
-
-export type ToolboxCategoryCreateManyProfileInputEnvelope = {
-  data: Prisma.ToolboxCategoryCreateManyProfileInput | Prisma.ToolboxCategoryCreateManyProfileInput[]
-  skipDuplicates?: boolean
-}
-
-export type ToolboxCategoryUpsertWithWhereUniqueWithoutProfileInput = {
-  where: Prisma.ToolboxCategoryWhereUniqueInput
-  update: Prisma.XOR<Prisma.ToolboxCategoryUpdateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedUpdateWithoutProfileInput>
-  create: Prisma.XOR<Prisma.ToolboxCategoryCreateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedCreateWithoutProfileInput>
-}
-
-export type ToolboxCategoryUpdateWithWhereUniqueWithoutProfileInput = {
-  where: Prisma.ToolboxCategoryWhereUniqueInput
-  data: Prisma.XOR<Prisma.ToolboxCategoryUpdateWithoutProfileInput, Prisma.ToolboxCategoryUncheckedUpdateWithoutProfileInput>
-}
-
-export type ToolboxCategoryUpdateManyWithWhereWithoutProfileInput = {
-  where: Prisma.ToolboxCategoryScalarWhereInput
-  data: Prisma.XOR<Prisma.ToolboxCategoryUpdateManyMutationInput, Prisma.ToolboxCategoryUncheckedUpdateManyWithoutProfileInput>
-}
-
-export type ToolboxCategoryScalarWhereInput = {
-  AND?: Prisma.ToolboxCategoryScalarWhereInput | Prisma.ToolboxCategoryScalarWhereInput[]
-  OR?: Prisma.ToolboxCategoryScalarWhereInput[]
-  NOT?: Prisma.ToolboxCategoryScalarWhereInput | Prisma.ToolboxCategoryScalarWhereInput[]
-  id?: Prisma.StringFilter<"ToolboxCategory"> | string
-  profileId?: Prisma.StringFilter<"ToolboxCategory"> | string
-  slug?: Prisma.StringFilter<"ToolboxCategory"> | string
-  title?: Prisma.StringFilter<"ToolboxCategory"> | string
-  color?: Prisma.StringNullableFilter<"ToolboxCategory"> | string | null
-  items?: Prisma.JsonFilter<"ToolboxCategory">
-  isPublic?: Prisma.BoolFilter<"ToolboxCategory"> | boolean
-  sortOrder?: Prisma.IntFilter<"ToolboxCategory"> | number
-  createdAt?: Prisma.DateTimeFilter<"ToolboxCategory"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ToolboxCategory"> | Date | string
-}
-
-export type ToolboxCategoryCreateManyProfileInput = {
-  id?: string
-  slug: string
-  title: string
-  color?: string | null
-  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  isPublic?: boolean
-  sortOrder?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ToolboxCategoryUpdateWithoutProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ToolboxCategoryUncheckedUpdateWithoutProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ToolboxCategoryUncheckedUpdateManyWithoutProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
 
 
 export type ToolboxCategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  profileId?: boolean
-  slug?: boolean
   title?: boolean
   color?: boolean
   items?: boolean
@@ -641,13 +421,10 @@ export type ToolboxCategorySelect<ExtArgs extends runtime.Types.Extensions.Inter
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["toolboxCategory"]>
 
 export type ToolboxCategorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  profileId?: boolean
-  slug?: boolean
   title?: boolean
   color?: boolean
   items?: boolean
@@ -655,13 +432,10 @@ export type ToolboxCategorySelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["toolboxCategory"]>
 
 export type ToolboxCategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  profileId?: boolean
-  slug?: boolean
   title?: boolean
   color?: boolean
   items?: boolean
@@ -669,13 +443,10 @@ export type ToolboxCategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["toolboxCategory"]>
 
 export type ToolboxCategorySelectScalar = {
   id?: boolean
-  profileId?: boolean
-  slug?: boolean
   title?: boolean
   color?: boolean
   items?: boolean
@@ -685,29 +456,16 @@ export type ToolboxCategorySelectScalar = {
   updatedAt?: boolean
 }
 
-export type ToolboxCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profileId" | "slug" | "title" | "color" | "items" | "isPublic" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["toolboxCategory"]>
-export type ToolboxCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
-}
-export type ToolboxCategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
-}
-export type ToolboxCategoryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
-}
+export type ToolboxCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "color" | "items" | "isPublic" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["toolboxCategory"]>
 
 export type $ToolboxCategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ToolboxCategory"
-  objects: {
-    profile: Prisma.$ProfilePayload<ExtArgs>
-  }
+  objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    profileId: string
     /**
      * Stable identifier used in the app (e.g. "languages", "frontend").
      */
-    slug: string
     title: string
     /**
      * Tailwind-ish color token (e.g. "emerald", "sky").
@@ -1115,7 +873,6 @@ readonly fields: ToolboxCategoryFieldRefs;
  */
 export interface Prisma__ToolboxCategoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  profile<T extends Prisma.ProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ProfileClient<runtime.Types.Result.GetResult<Prisma.$ProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1146,8 +903,6 @@ export interface Prisma__ToolboxCategoryClient<T, Null = never, ExtArgs extends 
  */
 export interface ToolboxCategoryFieldRefs {
   readonly id: Prisma.FieldRef<"ToolboxCategory", 'String'>
-  readonly profileId: Prisma.FieldRef<"ToolboxCategory", 'String'>
-  readonly slug: Prisma.FieldRef<"ToolboxCategory", 'String'>
   readonly title: Prisma.FieldRef<"ToolboxCategory", 'String'>
   readonly color: Prisma.FieldRef<"ToolboxCategory", 'String'>
   readonly items: Prisma.FieldRef<"ToolboxCategory", 'Json'>
@@ -1172,10 +927,6 @@ export type ToolboxCategoryFindUniqueArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
-  /**
    * Filter, which ToolboxCategory to fetch.
    */
   where: Prisma.ToolboxCategoryWhereUniqueInput
@@ -1194,10 +945,6 @@ export type ToolboxCategoryFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.E
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
-  /**
    * Filter, which ToolboxCategory to fetch.
    */
   where: Prisma.ToolboxCategoryWhereUniqueInput
@@ -1215,10 +962,6 @@ export type ToolboxCategoryFindFirstArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the ToolboxCategory
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
   /**
    * Filter, which ToolboxCategory to fetch.
    */
@@ -1268,10 +1011,6 @@ export type ToolboxCategoryFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
-  /**
    * Filter, which ToolboxCategory to fetch.
    */
   where?: Prisma.ToolboxCategoryWhereInput
@@ -1320,10 +1059,6 @@ export type ToolboxCategoryFindManyArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
-  /**
    * Filter, which ToolboxCategories to fetch.
    */
   where?: Prisma.ToolboxCategoryWhereInput
@@ -1367,10 +1102,6 @@ export type ToolboxCategoryCreateArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
-  /**
    * The data needed to create a ToolboxCategory.
    */
   data: Prisma.XOR<Prisma.ToolboxCategoryCreateInput, Prisma.ToolboxCategoryUncheckedCreateInput>
@@ -1404,10 +1135,6 @@ export type ToolboxCategoryCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    */
   data: Prisma.ToolboxCategoryCreateManyInput | Prisma.ToolboxCategoryCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1422,10 +1149,6 @@ export type ToolboxCategoryUpdateArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the ToolboxCategory
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
   /**
    * The data needed to update a ToolboxCategory.
    */
@@ -1478,10 +1201,6 @@ export type ToolboxCategoryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types
    * Limit how many ToolboxCategories to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1496,10 +1215,6 @@ export type ToolboxCategoryUpsertArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the ToolboxCategory
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
   /**
    * The filter to search for the ToolboxCategory to update in case it exists.
    */
@@ -1526,10 +1241,6 @@ export type ToolboxCategoryDeleteArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the ToolboxCategory
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
   /**
    * Filter which ToolboxCategory to delete.
    */
@@ -1562,8 +1273,4 @@ export type ToolboxCategoryDefaultArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the ToolboxCategory
    */
   omit?: Prisma.ToolboxCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolboxCategoryInclude<ExtArgs> | null
 }

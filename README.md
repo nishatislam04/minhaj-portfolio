@@ -18,13 +18,13 @@ My newest portfolio re-working. Built with Next.js 16 canary, TypeScript, Tailwi
 
    ```bash
    git clone git@github.com:nishatislam04/minhaj-portfolio.git
-   cd new-portfolio
+   cd minhaj-portfolio
    ```
 
 2. **Install dependencies**
 
    ```bash
-   npm install
+   bun install
    ```
 
 3. **Create .env.local file**
@@ -36,31 +36,23 @@ My newest portfolio re-working. Built with Next.js 16 canary, TypeScript, Tailwi
 4. **Start development server**
 
    ```bash
-   make dev
+   make dev-simple
    ```
 
 5. **Open in browser**
    Navigate to [http://192.168.1.105:3000](http://192.168.1.105:3000)
 
-## Deployment
 
-### Vercel (Recommended)
-
-1. **Prepare for Production in local development**
+### Prepare for Production in local development
 
    ```bash
    make lint:fix
    make type-check
    make build
+   make start
    ```
 
-2. **Deploy to Vercel**
+### Deploy to Vercel 
    - Push your code to GitHub
    - Set environment variables in Vercel dashboard
-
-### Manual Build & preview
-
-```bash
-make build
-make start
-```
+   - The site should be visible at [VERCEL LIVE LINK HERE]

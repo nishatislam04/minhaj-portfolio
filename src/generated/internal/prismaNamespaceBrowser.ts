@@ -166,8 +166,6 @@ export type EducationScalarFieldEnum = (typeof EducationScalarFieldEnum)[keyof t
 
 export const ToolboxCategoryScalarFieldEnum = {
   id: 'id',
-  profileId: 'profileId',
-  slug: 'slug',
   title: 'title',
   color: 'color',
   items: 'items',
